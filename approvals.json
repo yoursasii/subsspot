@@ -1,0 +1,67 @@
+{
+    "APP_68e3dfe42bdc9": {
+        "id": "APP_68e3dfe42bdc9",
+        "username": "asadkayani",
+        "amount": 502,
+        "transaction_id": "123456780906",
+        "status": "rejected",
+        "created_at": "2025-10-06T15:27:32+00:00",
+        "auto_approve_at": "2025-10-06T15:57:32+00:00",
+        "type": "wallet_recharge",
+        "rejected_at": "2025-10-06T15:28:04+00:00",
+        "rejected_by": "admin",
+        "rejection_reason": ""
+    },
+    "APP_68e3e41087216": {
+        "id": "APP_68e3e41087216",
+        "username": "asadkayani",
+        "amount": 502,
+        "transaction_id": "123456780906",
+        "status": "approved",
+        "created_at": "2025-10-06T15:45:20+00:00",
+        "auto_approve_at": "2025-10-06T16:15:20+00:00",
+        "type": "wallet_recharge",
+        "approved_at": "2025-10-06T15:45:40+00:00",
+        "approved_by": "admin",
+        "notes": ""
+    },
+    "APP_68e3eaaf61a54": {
+        "id": "APP_68e3eaaf61a54",
+        "username": "asadkayani",
+        "amount": 500,
+        "transaction_id": "123456780903",
+        "status": "approved",
+        "created_at": "2025-10-06T16:13:35+00:00",
+        "auto_approve_at": "2025-10-06T16:43:35+00:00",
+        "type": "wallet_recharge",
+        "approved_at": "2025-10-06T16:14:05+00:00",
+        "approved_by": "admin",
+        "notes": ""
+    },
+    "APP_68e3eb315533d": {
+        "id": "APP_68e3eb315533d",
+        "username": "asadkayani",
+        "amount": 500,
+        "transaction_id": "123456780903",
+        "status": "rejected",
+        "created_at": "2025-10-06T16:15:45+00:00",
+        "auto_approve_at": "2025-10-06T16:45:45+00:00",
+        "type": "wallet_recharge",
+        "rejected_at": "2025-10-06T16:16:12+00:00",
+        "rejected_by": "admin",
+        "rejection_reason": "Nah"
+    },
+    "APP_68e6422a26bd5": {
+        "id": "APP_68e6422a26bd5",
+        "username": "asadkayani",
+        "amount": 500,
+        "transaction_id": "123456780900",
+        "status": "approved",
+        "created_at": "2025-10-08T10:51:22+00:00",
+        "auto_approve_at": "2025-10-08T11:21:22+00:00",
+        "type": "wallet_recharge",
+        "approved_at": "2025-10-08T11:22:17+00:00",
+        "approved_by": "admin",
+        "notes": ""
+    }
+}

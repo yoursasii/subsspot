@@ -1,0 +1,1556 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title> Admin • Subscription Spot</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="format-detection" content="telephone=no,email=no,address=no" />
+<meta name="theme-color" content="#0a0a0a"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0a0a0a; --ink:#f7f5ef; --muted:#cbc3b0; --bd:#26231d;
+    --card:#12110f; --ring:rgba(250,204,21,.22);
+    --pri:#3b82f6; --ok:#16a34a; --warn:#f59e0b; --err:#ef4444; --gold:#facc15;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;color:var(--ink);font-family:Poppins,system-ui,Arial;
+    background:
+      radial-gradient(1000px 520px at 85% -10%, rgba(250,204,21,.12) 0%, rgba(0,0,0,0) 40%),
+      radial-gradient(800px 360px at -5% 0%, rgba(59,130,246,.18) 0%, rgba(0,0,0,0) 45%),
+      var(--bg);
+    touch-action: pan-y manipulation;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:640px;margin:0 auto;padding:0 14px calc(env(safe-area-inset-bottom) + 96px)}
+
+  header.hdr{ position:sticky;top:0;z-index:9000;border-bottom:1px solid var(--bd);
+    background:rgba(10,10,10,.75);backdrop-filter: blur(10px);}
+  .nav{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 14px}
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand .logo{width:28px;height:28px;border-radius:8px;background:
+    conic-gradient(from 220deg, #3b82f6, #16a34a, #facc15, #3b82f6);box-shadow:0 0 0 2px #000 inset, 0 8px 20px rgba(0,0,0,.45)}
+  .brand b{font:800 16px/1 Poppins;letter-spacing:.2px}
+  .mut{color:var(--muted)}
+  .sp{flex:1}
+  .ico-btn{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:12px;border:1px solid var(--bd);background:rgba(255,255,255,.05)}
+  .ico-btn svg{width:20px;height:20px;opacity:.95;stroke:var(--ink)}
+  
+  /* Additional styles for email status panel */
+  .status-badge {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .status-pending {
+    background-color: var(--warn);
+    color: #000;
+  }
+  .status-verified {
+    background-color: var(--ok);
+    color: #fff;
+  }
+  .email-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    border-bottom: 1px solid var(--bd);
+  }
+  .email-actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  label{display:block;font:800 12px/1.2 Poppins;margin:6px 0 6px;color:var(--muted)}
+  input,select,textarea,button{
+    width:100%;padding:12px;border-radius:14px;border:1px solid var(--bd);
+    background:#0d0c0a;color:var(--ink);font:600 16px Poppins;outline:none
+  }
+  input:focus,select:focus,textarea:focus,button:focus{box-shadow:0 0 0 4px var(--ring)}
+  textarea{min-height:140px;resize:vertical}
+  .btn{display:inline-flex;align-items:center;gap:8px;justify-content:center;padding:12px;border-radius:14px;border:1px solid var(--bd);background:rgba(255,255,255,.06);font:800 16px;color:var(--ink)}
+  .btn.pri{background:linear-gradient(90deg,var(--pri),var(--ok));border:0;color:#fff}
+  .btn.warn{background:linear-gradient(90deg,var(--warn),var(--err));border:0;color:#fff}
+  .btn.ghost{background:transparent;border:1px dashed var(--bd)}
+  .btn:disabled{opacity:.6}
+  .row{display:grid;grid-template-columns:1fr;gap:10px}
+  .card{border:1px solid var(--bd);border-radius:16px;background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));padding:12px}
+  .pill{display:inline-flex;gap:8px;align-items:center;padding:8px 10px;border-radius:999px;background:#171613;border:1px solid var(--bd);font:800 12px;color:var(--ink)}
+  .hint{font:600 12px;color:var(--muted)}
+
+  .panel{display:none}
+  .panel.show{display:block}
+
+  nav.bnav{
+    position:fixed;bottom:0;left:0;right:0;z-index:9500;
+    display:flex;align-items:center;justify-content:space-around;gap:4px;
+    background:rgba(10,10,10,.85);backdrop-filter:blur(14px);
+    border-top:1px solid var(--bd);
+    padding:8px max(10px, env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-right));
+  }
+  .bnav .item{
+    -webkit-appearance:none;appearance:none;border:0;background:transparent;
+    flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:4px; padding:8px 6px; border-radius:14px; color:var(--muted);
+  }
+  .bnav .item svg{ width:22px; height:22px; stroke:currentColor; }
+  .bnav .lbl{ font:800 11px Poppins }
+  .bnav .item.active{
+    color:var(--ink);
+    background:
+      radial-gradient(60% 100% at 50% 0%, rgba(59,130,246,.18), transparent 60%),
+      radial-gradient(60% 100% at 50% 100%, rgba(22,163,74,.18), transparent 60%);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.04), 0 8px 26px rgba(0,0,0,.35);
+  }
+  .bnav .item.active::after{
+    content:""; width:22px; height:3px; border-radius:3px; background:linear-gradient(90deg,var(--pri),var(--ok));
+  }
+
+  .backdrop{ position:fixed;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(2px);
+    opacity:0;pointer-events:none;transition:.25s;z-index:9599; }
+  .backdrop.show{opacity:1;pointer-events:auto}
+  .sheet{
+    position:fixed;left:0;right:0;bottom:0;z-index:9600;
+    transform:translateY(105%);transition:.3s;
+    background:rgba(15,14,12,.98);border-top:1px solid var(--bd);border-radius:18px 18px 0 0;
+    max-height:80vh;overflow:auto;
+  }
+  .sheet.show{transform:translateY(0)}
+  .sheet .hd{position:sticky;top:0;background:rgba(15,14,12,.98);backdrop-filter:blur(8px);display:flex;align-items:center;gap:10px;padding:12px;border-bottom:1px solid var(--bd)}
+  .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:12px}
+  .tile{display:flex;flex-direction:column;align-items:center;gap:6px;border:1px solid var(--bd);border-radius:12px;background:#0b0a09;padding:12px;color:var(--ink)}
+  .tile svg{width:26px;height:26px}
+  .tile .lbl{font:800 12px}
+
+  #gate{position:fixed;inset:0;background:rgba(0,0,0,.9);display:grid;place-items:center;z-index:9999}
+  #gate .box{width:94%;max-width:440px;border:1px solid var(--bd);border-radius:18px;background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));padding:16px}
+  #gate h1{margin:0 0 8px;font:900 18px/1.2 Poppins}
+  #gate p{margin:0 0 10px;color:var(--muted);font:600 13px}
+
+  .toast{position:fixed;bottom:86px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.8);border:1px solid var(--bd);color:var(--ink);padding:10px 12px;border-radius:12px;z-index:12000}
+  #offlineChip{position:fixed;bottom:86px;left:50%;transform:translateX(-50%);z-index:12000;display:none}
+
+  :root[data-theme="green"]{ --pri:#16a34a; --gold:#22c55e; }
+  :root[data-theme="red"]{ --pri:#ef4444; --gold:#f59e0b; }
+  :root[data-theme="purple"]{ --pri:#a855f7; --gold:#c084fc; }
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="nav">
+    <div class="brand">
+      <div class="logo"></div>
+      <b>Hero Admin</b>
+      <span id="ver" class="mut" style="margin-left:8px">v1</span>
+    </div>
+    <div class="sp"></div>
+    <button id="themeBtn" class="ico-btn" aria-label="Theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 3a9 9 0 1 0 9 9c0-4.97-4.03-9-9-9Z"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42"/>
+      </svg>
+    </button>
+    <button id="btnExportAll" class="btn" type="button" style="padding:10px 12px">Backup</button>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- TICKETS -->
+  <section id="pTickets" class="panel show">
+    <div class="card">
+      <div class="row">
+        <div><label>Search</label><input id="tkSearch" placeholder="ticket / email / service / id" /></div>
+        <div>
+          <label>Filter</label>
+          <select id="tkFilter">
+            <option value="">All</option>
+            <option value="active">Active</option>
+            <option value="expired">Expired</option>
+            <option value="banned">Banned</option>
+            <option value="email_pending">Email pending</option>
+          </select>
+        </div>
+        <div>
+          <label>Sort</label>
+          <select id="tkSort">
+            <option value="created_desc">Created (new→old)</option>
+            <option value="created_asc">Created (old→new)</option>
+            <option value="expires_asc">Expires (soonest)</option>
+            <option value="expires_desc">Expires (latest)</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button id="tkReload" class="btn" type="button">Reload</button>
+          <button id="tkCsv" class="btn" type="button">CSV</button>
+          <button id="tkIssue" class="btn pri" type="button">Issue</button>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:10px">
+      <div id="tkList" class="row"></div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="pServices" class="panel">
+    <div class="card">
+      <div class="row">
+        <div><label>Service Key</label><input id="svcKey" placeholder="netflix" /></div>
+        <div><label>Label</label><input id="svcLabel" placeholder="Netflix Premium" /></div>
+        <div><label>Price</label><input id="svcPrice" placeholder="PKR 499" /></div>
+        <div><label>Logo URL</label><input id="svcLogo" placeholder="https://…" /></div>
+        <div>
+          <label>Delivery Mode</label>
+          <select id="svcMode"><option>pool</option><option>shared</option><option>email</option></select>
+        </div>
+        <div>
+          <label>Email capture?</label>
+          <select id="svcEmailCap"><option value="false">No</option><option value="true">Yes</option></select>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button id="svcAdd" class="btn pri" type="button">Save</button>
+          <button id="svcDel" class="btn warn" type="button">Delete</button>
+        </div>
+      </div>
+      <p class="hint">Tip: set <b>mode</b> to <b>pool/shared/email</b> to control delivery. If "email capture" is on, verify.html will require an email.</p>
+    </div>
+
+    <div class="card" style="margin-top:10px">
+      <div id="svcList" class="row"></div>
+    </div>
+  </section>
+
+  <!-- CREDS (with placeholders/builder) -->
+  <section id="pCreds" class="panel">
+    <div class="card">
+      <div class="row">
+        <div><label>Service</label><select id="crSvc"></select></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button id="crReload" class="btn" type="button">Reload</button>
+          <button id="crSave" class="btn pri" type="button">Save</button>
+          <button id="crBulk" class="btn" type="button">CSV Import</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:10px">
+      <div class="row">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <label style="margin:0">Pool Credentials</label>
+          <div style="display:flex;gap:8px">
+            <button id="crAddRow" class="btn" type="button" style="width:auto">Add row</button>
+            <button id="crClearPool" class="btn ghost" type="button" style="width:auto">Clear</button>
+          </div>
+        </div>
+        <div id="crPoolWrap"></div>
+        <p class="hint">Use multiple rows for <b>pool</b> mode. Example placeholders are added automatically.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:10px">
+      <label>Shared Credentials</label>
+      <div class="row">
+        <input id="crSharedUser" placeholder="username (e.g., user@example.com)" />
+        <input id="crSharedPass" placeholder="password (e.g., pass123)" />
+        <input id="crSharedNotes" placeholder="notes (optional)" />
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:10px">
+      <details>
+        <summary class="hint">Advanced JSON (optional)</summary>
+        <label>Pool JSON</label>
+        <textarea id="crPoolRaw" placeholder='[{"username":"u","password":"p","notes":""}]'></textarea>
+        <label>Shared JSON</label>
+        <textarea id="crSharedRaw" placeholder='{"username":"u","password":"p","notes":""}'></textarea>
+      </details>
+    </div>
+  </section>
+
+  <!-- BANS -->
+  <section id="pBans" class="panel">
+    <div class="card">
+      <div class="row">
+        <div>
+          <label>Entity</label>
+          <select id="bnType"><option>ticket</option><option>service</option><option>global</option><option>ip</option></select>
+        </div>
+        <div><label>Value</label><input id="bnValue" placeholder="SUB-XXXX or service key or * or IP" /></div>
+        <div><label>Until</label><input id="bnUntil2" type="datetime-local" /></div>
+        <div><label>Reason</label><input id="bnReason2" placeholder="Reason…" /></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button id="bnAdd" class="btn pri" type="button">Save</button>
+          <button id="bnRemove" class="btn warn" type="button">Remove</button>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:10px">
+      <label>bans.json</label>
+      <textarea id="bnSnap" readonly></textarea>
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button id="bnReload" class="btn" type="button">Reload</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- IDs (kept for completeness) -->
+  <section id="pIds" class="panel">
+    <div class="card">
+      <div class="row">
+        <div><label>Search ID</label><input id="idQ" placeholder="11–12 digits or TESTID-…" /></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button id="idReload" class="btn" type="button">Reload</button>
+          <button id="idPrune" class="btn" type="button">Prune</button>
+        </div>
+        <div><label>Reserve / Use / Delete</label><input id="idVal" placeholder="12345678901" /></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button id="idReserve" class="btn" type="button">Reserve</button>
+          <button id="idUse" class="btn" type="button">Use</button>
+          <button id="idDelete" class="btn warn" type="button">Delete</button>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:10px">
+      <label>Auto-ban / Rate Limits</label>
+      <div class="row">
+        <input id="rtBadMax" placeholder="Max bad attempts (e.g., 3)" />
+        <input id="rtBlockHrs" placeholder="Block hours (e.g., 24)" />
+        <button id="rtSave" class="btn pri" type="button">Save</button>
+      </div>
+    </div>
+    <div class="card" style="margin-top:10px">
+      <label>IDs snapshot</label>
+      <textarea id="idsSnap" readonly></textarea>
+    </div>
+  </section>
+
+  <!-- MESSAGES -->
+  <section id="pMessages" class="panel">
+    <div class="card">
+      <div class="row">
+        <input id="msId" placeholder="id/key (e.g., promo-1)" />
+        <select id="msTarget">
+          <option value="both">both</option><option>index</option><option>verify</option><option>redeem</option><option>info</option>
+        </select>
+        <input id="msTitle" placeholder="Title" />
+        <textarea id="msText" placeholder="Message text…"></textarea>
+        <input id="msExpires" type="datetime-local" />
+        <input id="msPriority" placeholder="priority (1=high)" />
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button id="msAdd" class="btn pri" type="button">Save</button>
+          <button id="msDelete" class="btn warn" type="button">Delete</button>
+        </div>
+        <p class="hint">These show as tiny notification badges across pages. Auto-expire by <b>expiresAt</b>.</p>
+      </div>
+    </div>
+    <div class="card" style="margin-top:10px">
+      <label>messages.json (raw)</label>
+      <textarea id="msRaw"></textarea>
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button id="msSaveRaw" class="btn pri" type="button">Save</button>
+        <button id="msReload" class="btn" type="button">Reload</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- POPUPS (builder + raw) -->
+  <section id="pPopups" class="panel">
+    <div class="card">
+      <div class="row">
+        <div><label>ID</label><input id="popId" placeholder="welcome-1" /></div>
+        <div>
+          <label>Target</label>
+          <select id="popTarget">
+            <option value="both">both</option><option>index</option><option>verify</option><option>redeem</option><option>info</option>
+          </select>
+        </div>
+        <div><label>Title</label><input id="popTitle" placeholder="Welcome!" /></div>
+        <div><label>Text</label><textarea id="popText" placeholder="Get 10% off using code NEW10"></textarea></div>
+        <div><label>Link (optional)</label><input id="popLink" placeholder="https://example.com/offer" /></div>
+        <div><label>Expires</label><input id="popExpires" type="datetime-local" /></div>
+        <div>
+          <label>Priority</label>
+          <select id="popPriority"><option value="0">0</option><option value="1">1</option><option value="2">2</option></select>
+        </div>
+        <div>
+          <label>Dismissible</label>
+          <select id="popDismiss"><option value="true">Yes</option><option value="false">No</option></select>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button id="popAdd" class="btn pri" type="button">Add</button>
+          <button id="popClearForm" class="btn ghost" type="button">Clear</button>
+          <button id="popSaveAll" class="btn" type="button">Save All</button>
+          <button id="popReloadBtn" class="btn" type="button">Reload</button>
+        </div>
+        <p class="hint">Popups appear as modal banners on target pages. Use dismissible for "close" button. </p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:10px">
+      <label>Popups List</label>
+      <div id="popList" class="row"></div>
+    </div>
+
+    <div class="card" style="margin-top:10px">
+      <details>
+        <summary class="hint">Advanced: popups.json (raw)</summary>
+        <textarea id="popRaw"></textarea>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <button id="popSaveRaw" class="btn pri" type="button">Save Raw</button>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- PAYMENT (builder + raw) -->
+  <section id="pPayment" class="panel">
+    <div class="card">
+      <div class="row">
+        <div><label>Label</label><input id="payLabel" placeholder="JazzCash" /></div>
+        <div><label>Account</label><input id="payAccount" placeholder="03001234567" /></div>
+        <div><label>Note</label><input id="payNote" placeholder="Send screenshot after payment" /></div>
+        <div><label>Copy text</label><input id="payCopy" placeholder="JazzCash 03001234567, Name XYZ" /></div>
+        <div>
+          <label>QR Enabled</label>
+          <select id="payQR"><option value="false">No</option><option value="true">Yes</option></select>
+        </div>
+        <div>
+          <label>QR Source</label>
+          <select id="payQRType"><option value="text">qr_text</option><option value="url">qr_url</option></select>
+        </div>
+        <div><label>QR Value</label><input id="payQRVal" placeholder="jazzcash://pay?acc=03001234567" /></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button id="payAdd" class="btn pri" type="button">Add</button>
+          <button id="payClearForm" class="btn ghost" type="button">Clear</button>
+          <button id="paySaveAll" class="btn" type="button">Save All</button>
+          <button id="payReloadBtn" class="btn" type="button">Reload</button>
+        </div>
+        <p class="hint">Add multiple payment options. Toggle QR and provide <b>qr_text</b> or <b>qr_url</b>.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:10px">
+      <label>Payment Methods</label>
+      <div id="payList" class="row"></div>
+    </div>
+
+    <div class="card" style="margin-top:10px">
+      <details>
+        <summary class="hint">Advanced: payment.json (raw)</summary>
+        <textarea id="payRaw"></textarea>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <button id="paySaveRaw" class="btn pri" type="button">Save Raw</button>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ACTIVITY -->
+  <section id="pActivity" class="panel">
+    <div class="card">
+      <div class="row">
+        <input id="acQ" placeholder="ticket / action / actor" />
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button id="acReload" class="btn" type="button">Reload</button>
+          <button id="acCsv" class="btn" type="button">CSV</button>
+        </div>
+      </div>
+      <div id="acList" class="row" style="margin-top:10px"></div>
+    </div>
+  </section>
+
+  <!-- SITE -->
+  <section id="pSite" class="panel">
+    <div class="card">
+      <div class="row">
+        <div><label>Maintenance</label><select id="stMaint"><option value="false">Off</option><option value="true">On</option></select></div>
+        <div><label>Default Theme</label><select id="stTheme"><option>default</option><option>green</option><option>red</option><option>purple</option></select></div>
+        <div><label>QR Enabled</label><select id="stQr"><option value="false">Off</option><option value="true">On</option></select></div>
+        <div><label>Scan-to-Redeem</label><select id="stScan"><option value="false">Off</option><option value="true">On</option></select></div>
+        <div><label>Low-pool Threshold</label><input id="stLow" placeholder="e.g., 3" /></div>
+        <div><label>Schema</label><input id="stSchema" placeholder="v1" /></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button id="stSave" class="btn pri" type="button">Save</button>
+          <button id="stReload" class="btn" type="button">Reload</button>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:10px">
+      <label>site.json (raw)</label>
+      <textarea id="stRaw"></textarea>
+    </div>
+  </section>
+
+  <!-- BACKUP -->
+  <section id="pBackup" class="panel">
+    <div class="card">
+      <div class="row">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn" onclick="downloadJson('services')">services.json</button>
+          <button class="btn" onclick="downloadJson('creds')">creds.json</button>
+          <button class="btn" onclick="downloadJson('tickets')">tickets.json</button>
+          <button class="btn" onclick="downloadJson('ids')">ids.json</button>
+          <button class="btn" onclick="downloadJson('bans')">bans.json</button>
+          <button class="btn" onclick="downloadJson('attempts')">attempts.json</button>
+          <button class="btn" onclick="downloadJson('messages')">messages.json</button>
+          <button class="btn" onclick="downloadJson('activity')">activity.json</button>
+          <button class="btn" onclick="downloadJson('payment')">payment.json</button>
+          <button class="btn" onclick="downloadJson('popups')">popups.json</button>
+          <button class="btn" onclick="downloadJson('site')">site.json</button>
+          <button class="btn" onclick="downloadJson('contacts')">contacts.json</button>
+          <button class="btn" onclick="downloadJson('chatbot_kb')">chatbot_kb.json</button>
+          <button class="btn" onclick="downloadJson('wallet_transactions')">wallet_transactions.json</button>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:10px">
+      <label>Restore (paste JSON)</label>
+      <textarea id="rsText" placeholder="Paste JSON here…"></textarea>
+      <div class="row">
+        <select id="rsFile">
+          <option value="tickets">tickets.json</option>
+          <option value="ids">ids.json</option>
+          <option value="services">services.json</option>
+          <option value="creds">creds.json</option>
+          <option value="bans">bans.json</option>
+          <option value="messages">messages.json</option>
+          <option value="activity">activity.json</option>
+          <option value="payment">payment.json</option>
+          <option value="popups">popups.json</option>
+          <option value="site">site.json</option>
+          <option value="contacts">contacts.json</option>
+          <option value="chatbot_kb">chatbot_kb.json</option>
+          <option value="wallet_transactions">wallet_transactions.json</option>
+        </select>
+        <button id="rsApply" class="btn warn" type="button">Restore</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ASSIGN (NEW) -->
+  <section id="pAssign" class="panel">
+    <div class="card">
+      <div class="row">
+        <div><label>Service</label><select id="asSvc"></select></div>
+        <div><label>Ticket ID</label><input id="asTicket" placeholder="SUB-XXXX..." /></div>
+        <div><label>Credential ID (pool)</label><input id="asCred" placeholder="pool cred id (e.g., CRED-123)" /></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button id="asGo" class="btn pri" type="button">Assign →</button>
+          <button id="asUn" class="btn warn" type="button">Unassign</button>
+        </div>
+        <p class="hint">Assign links a <b>pool</b> credential to a ticket until its expiry. Unassign detaches it.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EMAIL STATUS (NEW) -->
+  <section id="pContacts" class="panel">
+    <div class="card">
+      <div class="row">
+        <div><label>Search</label><input id="ctSearch" placeholder="email or ticket" /></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button id="ctReload" class="btn" type="button">Reload</button>
+          <button id="ctCsv" class="btn" type="button">CSV</button>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:10px">
+      <div id="ctList" class="row"></div>
+    </div>
+    <div class="card" style="margin-top:10px">
+      <label>contacts.json (raw)</label>
+      <textarea id="ctRaw"></textarea>
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button id="ctSaveRaw" class="btn pri" type="button">Save Raw</button>
+        <button id="ctReloadRaw" class="btn" type="button">Reload</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHATBOT KB -->
+  <section id="pChatbot" class="panel">
+    <div class="card">
+      <div class="row">
+        <div><label>Fallback Message</label><textarea id="cbFallback" placeholder="Default response when no match found"></textarea></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button id="cbReload" class="btn" type="button">Reload</button>
+          <button id="cbSave" class="btn pri" type="button">Save</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:10px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <label style="margin:0">Knowledge Base Entries</label>
+        <button id="cbAddEntry" class="btn" type="button" style="width:auto">Add Entry</button>
+      </div>
+      <div id="cbEntries" class="row"></div>
+    </div>
+
+    <div class="card" style="margin-top:10px">
+      <details>
+        <summary class="hint">Advanced: chatbot_kb.json (raw)</summary>
+        <textarea id="cbRaw"></textarea>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <button id="cbSaveRaw" class="btn pri" type="button">Save Raw</button>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- WALLET TRANSACTIONS -->
+  <section id="pWalletTx" class="panel">
+    <div class="card">
+      <div class="row">
+        <div><label>Search</label><input id="wtSearch" placeholder="username, type, or transaction id" /></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button id="wtReload" class="btn" type="button">Reload</button>
+          <button id="wtCsv" class="btn" type="button">CSV</button>
+        </div>
+      </div>
+    </div>
+    
+    <div class="card" style="margin-top:10px">
+      <div id="wtList" class="row"></div>
+    </div>
+
+    <div class="card" style="margin-top:10px">
+      <label>wallet_transactions.json (raw)</label>
+      <textarea id="wtRaw"></textarea>
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button id="wtSaveRaw" class="btn pri" type="button">Save Raw</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- Bottom Nav: primary 4 + More -->
+<nav class="bnav" id="bnav">
+  <button class="item active" data-id="pTickets" type="button" aria-label="Tickets">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9h18v6H3z"/><path d="M8 9v6M16 9v6"/></svg>
+    <span class="lbl">Tickets</span>
+  </button>
+  <button class="item" data-id="pServices" type="button" aria-label="Services">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="5"/><path d="M12 2v4M6.9 5.5 4 8.4M17.1 5.5 20 8.4"/></svg>
+    <span class="lbl">Services</span>
+  </button>
+  <button class="item" data-id="pCreds" type="button" aria-label="Creds">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6"/></svg>
+    <span class="lbl">Creds</span>
+  </button>
+  <button class="item" data-id="pBans" type="button" aria-label="Bans">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m8 8 8 8"/></svg>
+    <span class="lbl">Bans</span>
+  </button>
+  <button class="item" id="moreBtn" type="button" aria-label="More">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>
+    <span class="lbl">More</span>
+  </button>
+</nav>
+
+<!-- Backdrop + More Sheet -->
+<div id="moreBackdrop" class="backdrop" aria-hidden="true"></div>
+<aside id="moreSheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="moreTitle">
+  <div class="hd">
+    <b id="moreTitle" style="font:800 16px Poppins">More</b>
+    <div class="sp"></div>
+    <button id="closeMore" class="btn ghost" style="width:auto;padding:8px 10px">Close</button>
+  </div>
+  <div class="tiles">
+    <button class="tile" data-id="pMessages" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15a4 4 0 0 1-4 4H7l-4 4V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/></svg>
+      <span class="lbl">Messages</span>
+    </button>
+    <button class="tile" data-id="pPopups" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h10M7 13h6"/></svg>
+      <span class="lbl">Popups</span>
+    </button>
+    <button class="tile" data-id="pPayment" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+      <span class="lbl">Payments</span>
+    </button>
+    <button class="tile" data-id="pActivity" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg>
+      <span class="lbl">Activity</span>
+    </button>
+    <button class="tile" data-id="pSite" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V22a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H2a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06A2 2 0 1 1 6.04 3.3l.06.06a1.65 1.65 0 0 0 1.82.33H8a1.65 1.65 0 0 0 1-1.51V2a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.08a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V8a1.65 1.65 0 0 0 1.51 1H22a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span class="lbl">Site</span>
+    </button>
+    <button class="tile" data-id="pBackup" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M19 21H5a2 2 0 0 1-2-2V7"/><path d="M7 3h14v14"/><path d="m7 3 6 6"/></svg>
+      <span class="lbl">Backup</span>
+    </button>
+    <button class="tile" data-id="pAssign" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14M5 12h14"/></svg>
+      <span class="lbl">Assign</span>
+    </button>
+    <!-- NEW tile for Email Status -->
+    <button class="tile" data-id="pContacts" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
+      <span class="lbl">Email Status</span>
+    </button>
+    <!-- NEW tile for Chatbot KB -->
+    <button class="tile" data-id="pChatbot" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15a4 4 0 0 1-4 4H7l-4 4V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/></svg>
+      <span class="lbl">Chatbot KB</span>
+    </button>
+    <!-- NEW tile for Wallet Transactions -->
+    <button class="tile" data-id="pWalletTx" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12H3M3 6h18M3 18h18"/></svg>
+      <span class="lbl">Wallet Tx</span>
+    </button>
+    <!-- NEW tile for Accounts -->
+<button class="tile" data-href="admin.html" type="button">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+    <path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+  </svg>
+  <span class="lbl">Accounts</span>
+</button>
+    
+  </div>
+</aside>
+
+<!-- Gate -->
+<div id="gate">
+  <div class="box">
+    <h1>Enter passphrase</h1>
+    <p>For your security. (Change server-side if needed.)</p>
+    <input id="gatePass" type="password" placeholder="Passphrase" />
+    <div class="row" style="margin-top:10px">
+      <button id="gateGo" class="btn pri" type="button">Unlock</button>
+      <button id="gateTheme" class="btn" type="button">Theme</button>
+    </div>
+  </div>
+</div>
+
+<div id="offlineChip" class="pill">You are offline. Changes will sync when connected.</div>
+
+<script>
+/* Utils */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+function toast(msg){ const d=document.createElement('div'); d.className='toast'; d.textContent=msg; document.body.appendChild(d); setTimeout(()=>d.remove(),1500); }
+function csv(rows){ return rows.map(r=>r.map(x=>`"${String(x??'').replace(/"/g,'""')}"`).join(',')).join('\n'); }
+function dl(name, text){ const a=document.createElement('a'); a.href='data:text/plain;charset=utf-8,'+encodeURIComponent(text); a.download=name; a.click(); }
+
+/* Theme */
+(function(){
+  const THEMES = ['default','green','red','purple'];
+  function apply(th){ if(th==='default') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', th); localStorage.setItem('theme_preset', th); }
+  apply(localStorage.getItem('theme_preset')||'default');
+  $('#themeBtn')?.addEventListener('click', ()=>{
+    const curr = localStorage.getItem('theme_preset')||'default';
+    const next = THEMES[(THEMES.indexOf(curr)+1)%THEMES.length];
+    apply(next); toast('Theme: ' + (next==='default'?'Default':next));
+  });
+  $('#gateTheme')?.addEventListener('click', ()=>{
+    const curr = localStorage.getItem('theme_preset')||'default';
+    const seq = ['default','green','red','purple'];
+    const next = seq[(seq.indexOf(curr)+1)%seq.length];
+    apply(next);
+  });
+})();
+
+/* Offline */
+(function(){
+  const chip = $('#offlineChip');
+  function upd(){ chip.style.display = navigator.onLine ? 'none' : 'inline-flex'; }
+  addEventListener('online',upd); addEventListener('offline',upd); upd();
+})();
+
+/* Gate → api.php?action=hello */
+let AUTH='';
+async function gateUnlock(){
+  const pass = $('#gatePass').value || '';
+  try{
+    const r = await fetch('api.php?action=hello', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ pass })});
+    const j = await r.json();
+    if(j && j.ok){ AUTH = j.token || pass; sessionStorage.setItem('hero_auth', AUTH); $('#gate').style.display='none'; loadAll(); restoreLast(); }
+    else { toast(j.error||'Denied'); }
+  }catch(e){ toast('API error'); }
+}
+$('#gateGo').addEventListener('click', gateUnlock);
+$('#gatePass').addEventListener('keydown', e=>{ if(e.key==='Enter') gateUnlock(); });
+
+/* API */
+async function call(action, payload={}){
+  const r = await fetch('api.php?action='+encodeURIComponent(action), {
+    method:'POST', headers:{'Content-Type':'application/json','X-Auth':AUTH||''},
+    body: JSON.stringify(payload||{})
+  });
+  return r.json();
+}
+
+/* Panel switching */
+function setPanel(id){
+  $$('.panel').forEach(p=>p.classList.remove('show'));
+  $('#'+id)?.classList.add('show');
+  $$('#bnav .item').forEach(x=>x.classList.toggle('active', x.getAttribute('data-id')===id));
+  localStorage.setItem('hero_last_panel', id);
+  window.scrollTo({ top:0, behavior:'instant' });
+}
+function restoreLast(){ setPanel(localStorage.getItem('hero_last_panel') || 'pTickets'); }
+$('#bnav').addEventListener('click', e=>{
+  const b = e.target.closest('.item'); if(!b) return;
+  const id = b.getAttribute('data-id'); if(id) setPanel(id);
+});
+
+/* More sheet controls */
+const sheet = $('#moreSheet'), backdrop = $('#moreBackdrop');
+function openMore(){ sheet.classList.add('show'); backdrop.classList.add('show'); }
+function closeMore(){ sheet.classList.remove('show'); backdrop.classList.remove('show'); }
+$('#moreBtn').addEventListener('click', openMore);
+$('#closeMore').addEventListener('click', closeMore);
+backdrop.addEventListener('click', closeMore);
+sheet.addEventListener('click', (e)=>{
+  const t = e.target.closest('.tile'); if(!t) return;
+  const id = t.getAttribute('data-id');
+  const href = t.getAttribute('data-href');
+  
+  if(id){ 
+    setPanel(id); 
+    closeMore(); 
+  } else if (href) {
+    // Redirect to the specified URL
+    window.location.href = href;
+  }
+});
+
+/* Tickets */
+let TICKETS=[];
+async function loadTickets(){
+  const q = $('#tkSearch').value||'';
+  const filter = $('#tkFilter').value||'';
+  const sort = $('#tkSort').value||'created_desc';
+  const res = await call('list_tickets', { q, filter, sort });
+  TICKETS = res.tickets||[];
+  const list = $('#tkList'); list.innerHTML='';
+  for(const t of TICKETS){
+    const banned = !!t.banned || t.status==='banned';
+    const emailChip = t.email ? `${t.email} (${t.email_status||'pending'})` : '—';
+    const assigned = t.assigned ? (t.assigned.key||t.assigned.id||'yes') : '—';
+    const card = document.createElement('div'); card.className='card';
+    card.innerHTML = `
+      <div class="row">
+        <div class="pill">Ticket: <b style="margin-left:6px">${t.ticket}</b></div>
+        <div class="pill">Service: <b style="margin-left:6px">${t.service||''}</b></div>
+        <div class="pill">Status: <b style="margin-left:6px">${banned?'banned':(t.status||'—')}</b></div>
+        <div class="pill">Expiry: <b style="margin-left:6px">${t.expiresAt||'—'}</b></div>
+        <div class="pill">Email: <b style="margin-left:6px">${emailChip}</b></div>
+        <div class="pill">Assigned: <b style="margin-left:6px">${assigned}</b></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn" data-a="renew" data-t="${t.ticket}">Renew</button>
+          <button class="btn" data-a="expire" data-t="${t.ticket}">Expire</button>
+          <button class="btn" data-a="revoke" data-t="${t.ticket}">Revoke</button>
+          <button class="btn warn" data-a="delete" data-t="${t.ticket}">Delete</button>
+        </div>
+      </div>
+    `;
+    list.appendChild(card);
+  }
+}
+$('#tkReload').addEventListener('click', loadTickets);
+$('#tkCsv').addEventListener('click', ()=>{
+  const rows = [['ticket','service','status','expiresAt','email','email_status']];
+  for(const t of TICKETS) rows.push([t.ticket,t.service,t.status,t.expiresAt,t.email||'',t.email_status||'']);
+  dl('tickets.csv', csv(rows));
+});
+$('#tkIssue').addEventListener('click', async ()=>{
+  const service = prompt('Service key?'); if(!service) return;
+  const days = prompt('Valid for how many days? (Default: 30)') || '30';
+  const email = prompt('Email (optional)?')||'';
+  const res = await call('issue_ticket_admin', { service, email: email||undefined, days: parseInt(days) });
+  toast(res.ok? ('Issued '+res.ticket): (res.error||'Failed'));
+  loadTickets();
+});
+$('#tkList').addEventListener('click', async (e)=>{
+  const b = e.target.closest('button'); if(!b) return;
+  const t = b.getAttribute('data-t'); const a = b.getAttribute('data-a'); let res;
+  if(a==='renew') res = await call('renew_ticket',{ticket:t});
+  if(a==='expire') res = await call('expire_ticket',{ticket:t});
+  if(a==='revoke') res = await call('revoke_ticket',{ticket:t});
+  if(a==='delete' && confirm('Delete ticket '+t+'?')) res = await call('delete_ticket',{ticket:t});
+  toast(res&&res.ok?'OK':(res&&res.error)||'Failed'); loadTickets();
+});
+
+/* Services */
+let SERVICES=[];
+async function loadServices(){
+  const res = await call('get_services', {});
+  SERVICES = res.services||[];
+  const list = $('#svcList'); list.innerHTML='';
+  $('#crSvc').innerHTML = SERVICES.map(s=>`<option value="${s.key}">${s.label||s.key}</option>`).join('');
+  /* also populate Assign panel service dropdown if present */
+  if($('#asSvc')){ $('#asSvc').innerHTML = SERVICES.map(s=>`<option value="${s.key}">${s.label||s.key}</option>`).join(''); }
+
+  for(const s of SERVICES){
+    const poolCount = s.pool_count!=null ? s.pool_count : (s.pool? s.pool.length : '-');
+    const card=document.createElement('div'); card.className='card';
+    card.innerHTML = `
+      <div class="row">
+        <div class="pill">Key: <b style="margin-left:6px">${s.key}</b></div>
+        <div class="pill">Label: <b style="margin-left:6px">${s.label||''}</b></div>
+        <div class="pill">Price: <b style="margin-left:6px">${s.price||''}</b></div>
+        <div class="pill">Mode: <b style="margin-left:6px">${s.mode||''}</b></div>
+        <div class="pill">Email: <b style="margin-left:6px">${s.email_capture?'yes':'no'}</b></div>
+        <div class="pill">Pool: <b style="margin-left:6px">${poolCount}</b></div>
+        <div style="display:flex;gap:8px">
+          <button class="btn" data-k="${s.key}" data-a="edit">Edit</button>
+        </div>
+      </div>
+    `;
+    list.appendChild(card);
+  }
+}
+$('#svcList').addEventListener('click', (e)=>{
+  const b = e.target.closest('button'); if(!b) return;
+  const k = b.getAttribute('data-k'); const s = SERVICES.find(x=>x.key===k); if(!s) return;
+  $('#svcKey').value = s.key||''; $('#svcLabel').value = s.label||''; $('#svcPrice').value = s.price||'';
+  $('#svcLogo').value = s.logo||''; $('#svcMode').value = s.mode||'pool';
+  $('#svcEmailCap').value = String(!!s.email_capture);
+});
+$('#svcAdd').addEventListener('click', async ()=>{
+  const s = {
+    key: $('#svcKey').value.trim(), label: $('#svcLabel').value.trim(),
+    price: $('#svcPrice').value.trim(), logo: $('#svcLogo').value.trim(),
+    mode: $('#svcMode').value, email_capture: ($('#svcEmailCap').value==='true')
+  };
+  if(!s.key){ toast('Key required'); return; }
+  const res = await call('save_services', { upsert: s });
+  toast(res.ok?'Saved':(res.error||'Failed')); loadServices();
+});
+$('#svcDel').addEventListener('click', async ()=>{
+  const key = $('#svcKey').value.trim(); if(!key){ toast('Key required'); return; }
+  if(!confirm('Delete service '+key+'?')) return;
+  const res = await call('save_services', { delete:key });
+  toast(res.ok?'Deleted':(res.error||'Failed')); loadServices();
+});
+
+/* Creds (builder) */
+let CUR_POOL = [];
+let CUR_SHARED = {};
+function poolRowTemplate(item={}, idx=0){
+  const u = item.username||'user@example.com';
+  const p = item.password||'pass123';
+  const n = item.notes||'';
+  const k = item.key||('C'+uid(8)); // Show existing key or generate placeholder
+  
+  return `
+    <div class="row" data-idx="${idx}" style="border:1px dashed var(--bd);padding:10px;border-radius:12px">
+      <div class="pill" style="margin-bottom:8px">Cred ID: <b>${k}</b></div>
+      <input class="pool-user" placeholder="username" value="${u}"/>
+      <input class="pool-pass" placeholder="password" value="${p}"/>
+      <input class="pool-notes" placeholder="notes (optional)" value="${n}"/>
+      <input class="pool-key" type="hidden" value="${k}"/>
+      <div style="display:flex;gap:8px">
+        <button class="btn" data-a="dup" type="button">Duplicate</button>
+        <button class="btn warn" data-a="del" type="button">Remove</button>
+      </div>
+    </div>
+  `;
+}
+function renderPool(){
+  const wrap = $('#crPoolWrap');
+  if(!CUR_POOL.length) CUR_POOL = [{username:'user@example.com',password:'pass123',notes:'',key:'C'+uid(8)}];
+  wrap.innerHTML = CUR_POOL.map((it,i)=>poolRowTemplate(it,i)).join('');
+}
+$('#crAddRow').addEventListener('click', ()=>{ CUR_POOL.push({username:'user@example.com',password:'pass123',notes:'',key:'C'+uid(8)}); renderPool(); });
+$('#crClearPool').addEventListener('click', ()=>{ if(confirm('Clear pool rows?')){ CUR_POOL=[]; renderPool(); }});
+$('#crPoolWrap').addEventListener('click', (e)=>{
+  const btn = e.target.closest('button'); if(!btn) return;
+  const row = e.target.closest('[data-idx]'); const idx = parseInt(row?.getAttribute('data-idx')||'-1',10);
+  if(idx<0) return;
+  if(btn.getAttribute('data-a')==='del'){ CUR_POOL.splice(idx,1); renderPool(); }
+  if(btn.getAttribute('data-a')==='dup'){ CUR_POOL.splice(idx+1,0, {...CUR_POOL[idx], key:'C'+uid(8)}); renderPool(); }
+});
+function syncPoolFromDOM(){
+  CUR_POOL = Array.from($('#crPoolWrap').querySelectorAll('[data-idx]')).map(row=>{
+    return {
+      username: row.querySelector('.pool-user').value.trim(),
+      password: row.querySelector('.pool-pass').value.trim(),
+      notes: row.querySelector('.pool-notes').value.trim(),
+      key: row.querySelector('.pool-key').value.trim() || ('C'+uid(8))
+    };
+  }).filter(r=>r.username||r.password);
+}
+$('#crBulk').addEventListener('click', ()=>{
+  const txt = prompt('Paste CSV: username,password,notes'); if(!txt) return;
+  const arr = txt.split(/\r?\n/).map(l=>l.trim()).filter(Boolean).map(l=>{
+    const [u,p,n] = l.split(','); return {username:u||'', password:p||'', notes:n||'', key:'C'+uid(8)};
+  });
+  CUR_POOL = CUR_POOL.concat(arr);
+  renderPool();
+});
+async function loadCreds(){
+  const svc = $('#crSvc').value;
+  const res = await call('get_creds', { service: svc });
+  CUR_POOL = res.pool||[];
+  CUR_SHARED = res.shared||{};
+  renderPool();
+  $('#crSharedUser').value = CUR_SHARED.username||'user@example.com';
+  $('#crSharedPass').value = CUR_SHARED.password||'pass123';
+  $('#crSharedNotes').value = CUR_SHARED.notes||'';
+  $('#crPoolRaw').value = JSON.stringify(CUR_POOL, null, 2);
+  $('#crSharedRaw').value = JSON.stringify(CUR_SHARED, null, 2);
+}
+$('#crSvc').addEventListener('change', loadCreds);
+$('#crReload').addEventListener('click', loadCreds);
+$('#crSave').addEventListener('click', async ()=>{
+  const svc = $('#crSvc').value; if(!svc){ toast('Pick a service'); return; }
+  syncPoolFromDOM();
+  CUR_SHARED = {
+    username: $('#crSharedUser').value.trim(),
+    password: $('#crSharedPass').value.trim(),
+    notes: $('#crSharedNotes').value.trim()
+  };
+  try{
+    const res = await call('save_creds', { service: svc, pool: CUR_POOL, shared: CUR_SHARED });
+    toast(res.ok?'Saved':(res.error||'Failed'));
+  }catch(e){ toast('Save error'); }
+});
+
+/* IDs */
+async function loadIds(){
+  const q = $('#idQ').value||'';
+  const res = await call('list_ids', { q });
+  $('#idsSnap').value = JSON.stringify(res||{}, null, 2);
+}
+$('#idReload').addEventListener('click', loadIds);
+$('#idPrune').addEventListener('click', async ()=>{ const r=await call('prune_attempts',{}); toast(r.ok?'Pruned':(r.error||'Failed')); loadIds(); });
+$('#idReserve').addEventListener('click', async ()=>{ const id=$('#idVal').value.trim(); if(!id){toast('Enter id');return;} const r=await call('save_id',{ id, status:'reserved' }); toast(r.ok?'Reserved':(r.error||'Failed')); loadIds(); });
+$('#idUse').addEventListener('click', async ()=>{ const id=$('#idVal').value.trim(); if(!id){toast('Enter id');return;} const r=await call('save_id',{ id, status:'used' }); toast(r.ok?'Marked used':(r.error||'Failed')); loadIds(); });
+$('#idDelete').addEventListener('click', async ()=>{ const id=$('#idVal').value.trim(); if(!id){toast('Enter id');return;} if(!confirm('Delete '+id+'?'))return; const r=await call('delete_id',{ id }); toast(r.ok?'Deleted':(r.error||'Failed')); loadIds(); });
+$('#rtSave').addEventListener('click', async ()=>{
+  const max = parseInt($('#rtBadMax').value||'3',10);
+  const hrs = parseInt($('#rtBlockHrs').value||'24',10);
+  const r = await call('rate_limits_save',{ max_bad:max, block_hours:hrs });
+  toast(r.ok?'Saved':(r.error||'Failed'));
+});
+
+/* Messages */
+async function msReload(){ const r=await call('get_messages',{}); $('#msRaw').value = JSON.stringify(r.messages||[], null, 2); }
+$('#msReload').addEventListener('click', msReload);
+$('#msSaveRaw').addEventListener('click', async ()=>{ try{ const arr=JSON.parse($('#msRaw').value||'[]'); const r=await call('save_messages',{ messages:arr }); toast(r.ok?'Saved':(r.error||'Failed')); }catch(e){ toast('Invalid JSON'); }});
+$('#msAdd').addEventListener('click', async ()=>{
+  const item = {
+    id: $('#msId').value||undefined, target: $('#msTarget').value||'both',
+    title: $('#msTitle').value||'', text: $('#msText').value||'',
+    expiresAt: $('#msExpires').value||undefined, priority: parseInt($('#msPriority').value||'0',10)||0
+  };
+  const r = await call('save_messages',{ upsert:item });
+  toast(r.ok?'Saved':(r.error||'Failed')); msReload();
+});
+$('#msDelete').addEventListener('click', async ()=>{
+  const id = $('#msId').value||''; if(!id){ toast('id required'); return; }
+  const r = await call('save_messages',{ delete:id });
+  toast(r.ok?'Deleted':(r.error||'Failed')); msReload();
+});
+
+/* Popups (builder) */
+let POPUPS=[];
+function popupCard(p, i){
+  const exp = p.expiresAt ? `<span class="pill">Expires: <b style="margin-left:6px">${p.expiresAt}</b></span>` : '';
+  return `
+    <div class="card" data-i="${i}">
+      <div class="row">
+        <span class="pill">ID: <b style="margin-left:6px">${p.id||p.key||'(none)'}</b></span>
+        <span class="pill">Target: <b style="margin-left:6px">${p.target||'both'}</b></span>
+        <span class="pill">Priority: <b style="margin-left:6px">${p.priority??0}</b></span>
+        ${exp}
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn" data-a="edit" type="button">Edit</button>
+          <button class="btn warn" data-a="del" type="button">Delete</button>
+        </div>
+      </div>
+    </div>`;
+}
+function renderPopups(){
+  $('#popList').innerHTML = POPUPS.map((p,i)=>popupCard(p,i)).join('');
+  $('#popRaw').value = JSON.stringify(POPUPS, null, 2);
+}
+async function popReload(){
+  const r=await call('get_popups',{}); POPUPS = r.popups||[];
+  if(!POPUPS.length){
+    POPUPS = [{
+      id:'welcome-1', target:'both', title:'Welcome!', text:'Use code NEW10',
+      link:'', priority:0, dismissible:true
+    }];
+  }
+  renderPopups();
+}
+$('#popReloadBtn').addEventListener('click', popReload);
+$('#popAdd').addEventListener('click', ()=>{
+  const p = {
+    id: $('#popId').value||('pop-'+Math.random().toString(36).slice(2,6)),
+    target: $('#popTarget').value||'both',
+    title: $('#popTitle').value||'Title',
+    text: $('#popText').value||'Message content',
+    link: $('#popLink').value||'',
+    expiresAt: $('#popExpires').value||undefined,
+    priority: parseInt($('#popPriority').value||'0',10)||0,
+    dismissible: ($('#popDismiss').value==='true')
+  };
+  POPUPS.push(p); renderPopups();
+  toast('Added popup');
+});
+$('#popClearForm').addEventListener('click', ()=>{
+  ['popId','popTitle','popText','popLink','popExpires'].forEach(id=>$('#'+id).value='');
+  $('#popPriority').value='0'; $('#popTarget').value='both'; $('#popDismiss').value='true';
+});
+$('#popList').addEventListener('click', (e)=>{
+  const card = e.target.closest('[data-i]'); if(!card) return;
+  const i = parseInt(card.getAttribute('data-i'),10);
+  const a = e.target.getAttribute('data-a');
+  if(a==='del'){ POPUPS.splice(i,1); renderPopups(); }
+  if(a==='edit'){
+    const p=POPUPS[i];
+    $('#popId').value=p.id||''; $('#popTarget').value=p.target||'both';
+    $('#popTitle').value=p.title||''; $('#popText').value=p.text||'';
+    $('#popLink').value=p.link||''; $('#popExpires').value=p.expiresAt||'';
+    $('#popPriority').value=String(p.priority??0); $('#popDismiss').value=String(!!p.dismissible);
+    // also remove from list so re-adding updates
+    POPUPS.splice(i,1); renderPopups();
+  }
+});
+$('#popSaveAll').addEventListener('click', async ()=>{
+  const r = await call('save_popups',{ popups: POPUPS });
+  toast(r.ok?'Saved':'Failed');
+});
+$('#popSaveRaw').addEventListener('click', async ()=>{
+  try{ POPUPS = JSON.parse($('#popRaw').value||'[]'); }catch(e){ toast('Invalid JSON'); return; }
+  const r = await call('save_popups',{ popups: POPUPS }); toast(r.ok?'Saved':'Failed');
+});
+
+/* Payment (builder) */
+let PAYMENT=[];
+function payCard(m,i){
+  const qr = m.show_qr ? (m.qr_url?'qr_url':'qr_text') : 'no-qr';
+  return `
+    <div class="card" data-i="${i}">
+      <div class="row">
+        <span class="pill">Label: <b style="margin-left:6px">${m.label||''}</b></span>
+        <span class="pill">Account: <b style="margin-left:6px">${m.account||''}</b></span>
+        <span class="pill">QR: <b style="margin-left:6px">${qr}</b></span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn" data-a="edit" type="button">Edit</button>
+          <button class="btn warn" data-a="del" type="button">Delete</button>
+        </div>
+      </div>
+    </div>`;
+}
+function renderPayment(){
+  $('#payList').innerHTML = PAYMENT.map((m,i)=>payCard(m,i)).join('');
+  $('#payRaw').value = JSON.stringify(PAYMENT, null, 2);
+}
+async function payReload(){
+  const r=await call('get_payment',{}); PAYMENT = r.payment||[];
+  if(!PAYMENT.length){
+    PAYMENT = [{
+      label:'JazzCash', account:'03001234567', note:'Send receipt', copy:'JazzCash 03001234567',
+      show_qr:true, qr_text:'jazzcash://pay?acc=03001234567'
+    }];
+  }
+  renderPayment();
+}
+$('#payReloadBtn').addEventListener('click', payReload);
+$('#payAdd').addEventListener('click', ()=>{
+  const useQR = ($('#payQR').value==='true');
+  const qrType = $('#payQRType').value;
+  const item = {
+    label: $('#payLabel').value||'Method',
+    account: $('#payAccount').value||'',
+    note: $('#payNote').value||'',
+    copy: $('#payCopy').value||'',
+    show_qr: useQR
+  };
+  if(useQR){
+    if(qrType==='text'){ item.qr_text = $('#payQRVal').value||''; item.qr_url = undefined; }
+    else { item.qr_url = $('#payQRVal').value||''; item.qr_text = undefined; }
+  }
+  PAYMENT.push(item); renderPayment(); toast('Added payment');
+});
+$('#payClearForm').addEventListener('click', ()=>{
+  ['payLabel','payAccount','payNote','payCopy','payQRVal'].forEach(id=>$('#'+id).value='');
+  $('#payQR').value='false'; $('#payQRType').value='text';
+});
+$('#payList').addEventListener('click', (e)=>{
+  const card = e.target.closest('[data-i]'); if(!card) return;
+  const i = parseInt(card.getAttribute('data-i'),10);
+  const a = e.target.getAttribute('data-a');
+  if(a==='del'){ PAYMENT.splice(i,1); renderPayment(); }
+  if(a==='edit'){
+    const m=PAYMENT[i];
+    $('#payLabel').value=m.label||''; $('#payAccount').value=m.account||'';
+    $('#payNote').value=m.note||''; $('#payCopy').value=m.copy||'';
+    $('#payQR').value = m.show_qr?'true':'false';
+    if(m.qr_url){ $('#payQRType').value='url'; $('#payQRVal').value=m.qr_url; }
+    else { $('#payQRType').value='text'; $('#payQRVal').value=m.qr_text||''; }
+    PAYMENT.splice(i,1); renderPayment();
+  }
+});
+$('#paySaveAll').addEventListener('click', async ()=>{
+  const r = await call('save_payment',{ payment: PAYMENT });
+  toast(r.ok?'Saved':'Failed');
+});
+$('#paySaveRaw').addEventListener('click', async ()=>{
+  try{ PAYMENT = JSON.parse($('#payRaw').value||'[]'); }catch(e){ toast('Invalid JSON'); return; }
+  const r = await call('save_payment',{ payment: PAYMENT }); toast(r.ok?'Saved':'Failed');
+});
+
+/* Bans */
+async function bnReload(){ const r=await call('list_bans',{}); $('#bnSnap').value = JSON.stringify(r.bans||[], null, 2); }
+$('#bnReload').addEventListener('click', bnReload);
+$('#bnAdd').addEventListener('click', async ()=>{
+  const type=$('#bnType').value, value=$('#bnValue').value, until=$('#bnUntil2').value, reason=$('#bnReason2').value;
+  const r=await call('ban_entity',{ type,value,until,reason }); toast(r.ok?'Saved':(r.error||'Failed')); bnReload();
+});
+$('#bnRemove').addEventListener('click', async ()=>{
+  const type=$('#bnType').value, value=$('#bnValue').value;
+  const r=await call('unban_entity',{ type,value }); toast(r.ok?'Removed':(r.error||'Failed')); bnReload();
+});
+
+/* Activity */
+let ACT=[];
+async function acReload(){
+  const q=$('#acQ').value||'';
+  const r=await call('recent_activity',{ q, limit:300 });
+  ACT=r.activity||[];
+  const list=$('#acList'); list.innerHTML='';
+  for(const a of ACT){
+    const card=document.createElement('div'); card.className='card';
+    card.innerHTML = `<div class="row">
+      <div class="pill">Time: <b style="margin-left:6px">${a.time||''}</b></div>
+      <div class="pill">Action: <b style="margin-left:6px">${a.action||''}</b></div>
+      <div class="pill">Ticket: <b style="margin-left:6px">${a.ticket||''}</b></div>
+      <div class="pill">Meta: <b style="margin-left:6px">${(a.meta?JSON.stringify(a.meta):'{}')}</b></div>
+    </div>`;
+    list.appendChild(card);
+  }
+}
+$('#acReload').addEventListener('click', acReload);
+$('#acCsv').addEventListener('click', ()=>{
+  const rows=[['time','action','ticket','meta']];
+  for(const a of ACT) rows.push([a.time||'',a.action||'',a.ticket||'',JSON.stringify(a.meta||{})]);
+  dl('activity.csv', csv(rows));
+});
+
+/* Site */
+async function stReload(){
+  const r = await call('get_site', {});
+  const s = r.site||{};
+  $('#stMaint').value = String(!!s.maintenance_mode);
+  $('#stTheme').value = s.default_theme||'default';
+  $('#stQr').value = String(!!s.qr_enabled);
+  $('#stScan').value = String(!!s.scan_redeem);
+  $('#stLow').value = s.low_pool_threshold ?? '';
+  $('#stSchema').value = s.schema||'v1';
+  $('#stRaw').value = JSON.stringify(s,null,2);
+}
+$('#stReload').addEventListener('click', stReload);
+$('#stSave').addEventListener('click', async ()=>{
+  try{
+    const s = JSON.parse($('#stRaw').value||'{}');
+    s.maintenance_mode = ($('#stMaint').value==='true');
+    s.default_theme = $('#stTheme').value;
+    s.qr_enabled = ($('#stQr').value==='true');
+    s.scan_redeem = ($('#stScan').value==='true');
+    s.low_pool_threshold = parseInt($('#stLow').value||'0',10)||0;
+    const r=await call('save_site', { site:s });
+    toast(r.ok?'Saved':(r.error||'Failed'));
+  }catch(e){ toast('Invalid JSON'); }
+});
+
+/* Backup */
+function downloadJson(type){ call('get_'+type,{}).then(d=> dl(type+'.json', JSON.stringify(d[Object.keys(d)[0]]||d, null, 2))); }
+$('#btnExportAll').addEventListener('click', async ()=>{
+  const files=['services','creds','tickets','ids','bans','attempts','messages','activity','payment','popups','site','contacts','chatbot_kb','wallet_transactions'];
+  const out={};
+  for(const f of files){ try{ const r=await call('get_'+f,{}); out[f]= r[Object.keys(r)[0]] || r; }catch(_){} }
+  dl('backup_all.json', JSON.stringify(out,null,2));
+});
+
+/* ASSIGN panel handlers (NEW) */
+$('#asGo')?.addEventListener('click', async ()=>{
+  const service = $('#asSvc').value;
+  const ticket = $('#asTicket').value.trim();
+  const cred_id = $('#asCred').value.trim();
+  if(!service||!ticket||!cred_id){ toast('Fill service, ticket, cred id'); return; }
+  const r = await call('assign_pool_cred', { service, ticket, cred_key: cred_id });
+  toast(r.ok?'Assigned':'Failed: ' + (r.error||''));
+  loadTickets();
+});
+$('#asUn')?.addEventListener('click', async ()=>{
+  const service = $('#asSvc').value;
+  const cred_id = $('#asCred').value.trim();
+  if(!service||!cred_id){ toast('Fill service and cred id'); return; }
+  const r = await call('unassign_pool_cred', { ticket });
+  toast(r.ok?'Unassigned':'Failed: ' + (r.error||''));
+  loadTickets();
+});
+
+/* CONTACTS/EMAIL STATUS panel handlers (NEW) */
+let CONTACTS = [];
+async function loadContacts() {
+  const q = $('#ctSearch').value || '';
+  const res = await call('get_contacts', { q });
+  CONTACTS = res.contacts || [];
+  const list = $('#ctList'); list.innerHTML = '';
+  
+  for (const c of CONTACTS) {
+    const card = document.createElement('div'); card.className = 'card';
+    card.innerHTML = `
+      <div class="row">
+        <div class="pill">Ticket: <b style="margin-left:6px">${c.ticket || 'N/A'}</b></div>
+        <div class="pill">Email: <b style="margin-left:6px">${c.email || 'N/A'}</b></div>
+        <div class="pill">Status: 
+          <select class="status-select" data-email="${c.email}" data-ticket="${c.ticket}">
+            <option value="pending" ${c.status === 'pending' ? 'selected' : ''}>Pending</option>
+            <option value="verified" ${c.status === 'verified' ? 'selected' : ''}>Verified</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn warn" data-email="${c.email}" data-ticket="${c.ticket}" data-action="delete">Delete</button>
+        </div>
+      </div>
+    `;
+    list.appendChild(card);
+  }
+  
+  // Add event listeners for status changes
+  document.querySelectorAll('.status-select').forEach(select => {
+    select.addEventListener('change', async (e) => {
+      const email = e.target.getAttribute('data-email');
+      const ticket = e.target.getAttribute('data-ticket');
+      const status = e.target.value;
+      
+      const res = await call('update_contact_status', { email, ticket, status });
+      if (res.ok) {
+        toast('Status updated');
+        loadContacts();
+      } else {
+        toast('Error: ' + (res.error || 'Failed'));
+      }
+    });
+  });
+  
+  $('#ctRaw').value = JSON.stringify(CONTACTS, null, 2);
+}
+
+$('#ctReload').addEventListener('click', loadContacts);
+$('#ctCsv').addEventListener('click', () => {
+  const rows = [['ticket', 'email', 'status', 'createdAt']];
+  for (const c of CONTACTS) rows.push([c.ticket, c.email, c.status, c.createdAt]);
+  dl('contacts.csv', csv(rows));
+});
+
+$('#ctSaveRaw').addEventListener('click', async () => {
+  try {
+    const data = JSON.parse($('#ctRaw').value || '[]');
+    const res = await call('save_contacts', { contacts: data });
+    toast(res.ok ? 'Saved' : 'Error');
+    loadContacts();
+  } catch(e) {
+    toast('Invalid JSON');
+  }
+});
+
+$('#ctReloadRaw').addEventListener('click', loadContacts);
+
+$('#ctList').addEventListener('click', async (e) => {
+  const btn = e.target.closest('button');
+  if (!btn) return;
+  
+  const email = btn.getAttribute('data-email');
+  const ticket = btn.getAttribute('data-ticket');
+  const action = btn.getAttribute('data-action');
+  
+  if (action === 'delete' && confirm('Delete contact ' + email + '?')) {
+    const res = await call('delete_contact', { email, ticket });
+    toast(res.ok ? 'Deleted' : 'Error');
+    loadContacts();
+  }
+});
+
+/* Chatbot KB Management */
+let CHATBOT_KB = { fallback: "", kb: [] };
+
+function chatbotEntryTemplate(entry, index) {
+  const keywords = Array.isArray(entry.keywords) ? entry.keywords.join(', ') : (entry.keywords || '');
+  return `
+    <div class="card" data-index="${index}">
+      <div class="row">
+        <input class="cb-keywords" placeholder="keywords (comma separated)" value="${keywords}" />
+        <textarea class="cb-answer" placeholder="answer">${entry.answer || ''}</textarea>
+        <div style="display:flex;gap:8px">
+          <button class="btn warn" data-action="delete">Delete</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderChatbotKB() {
+  $('#cbFallback').value = CHATBOT_KB.fallback || '';
+  $('#cbEntries').innerHTML = CHATBOT_KB.kb.map((entry, i) => chatbotEntryTemplate(entry, i)).join('');
+  $('#cbRaw').value = JSON.stringify(CHATBOT_KB, null, 2);
+}
+
+async function loadChatbotKB() {
+  try {
+    const res = await call('get_chatbot_kb', {});
+    CHATBOT_KB = res.chatbot_kb || { fallback: '', kb: [] };
+    if (!CHATBOT_KB.kb) CHATBOT_KB.kb = [];
+    renderChatbotKB();
+  } catch (e) {
+    CHATBOT_KB = { fallback: '', kb: [] };
+    renderChatbotKB();
+  }
+}
+
+$('#cbReload').addEventListener('click', loadChatbotKB);
+$('#cbSave').addEventListener('click', async () => {
+  CHATBOT_KB.fallback = $('#cbFallback').value.trim();
+  
+  // Update from form
+  const entries = Array.from($('#cbEntries').querySelectorAll('[data-index]'));
+  CHATBOT_KB.kb = entries.map(card => {
+    const index = parseInt(card.getAttribute('data-index'));
+    const keywords = card.querySelector('.cb-keywords').value.split(',').map(k => k.trim()).filter(Boolean);
+    const answer = card.querySelector('.cb-answer').value.trim();
+    return { keywords, answer };
+  }).filter(entry => entry.keywords.length > 0 && entry.answer);
+  
+  const res = await call('save_chatbot_kb', { chatbot_kb: CHATBOT_KB });
+  toast(res.ok ? 'Saved' : 'Error');
+});
+
+$('#cbAddEntry').addEventListener('click', () => {
+  CHATBOT_KB.kb.push({ keywords: [], answer: '' });
+  renderChatbotKB();
+});
+
+$('#cbEntries').addEventListener('click', (e) => {
+  const btn = e.target.closest('button');
+  if (!btn) return;
+  
+  const card = btn.closest('[data-index]');
+  const index = parseInt(card.getAttribute('data-index'));
+  
+  if (btn.getAttribute('data-action') === 'delete') {
+    CHATBOT_KB.kb.splice(index, 1);
+    renderChatbotKB();
+  }
+});
+
+$('#cbSaveRaw').addEventListener('click', async () => {
+  try {
+    CHATBOT_KB = JSON.parse($('#cbRaw').value);
+    const res = await call('save_chatbot_kb', { chatbot_kb: CHATBOT_KB });
+    toast(res.ok ? 'Saved' : 'Error');
+    loadChatbotKB();
+  } catch (e) {
+    toast('Invalid JSON');
+  }
+});
+
+/* Wallet Transactions */
+let WALLET_TX = [];
+
+function walletTxCard(tx) {
+  return `
+    <div class="card">
+      <div class="row">
+        <div class="pill">User: <b>${tx.username || 'N/A'}</b></div>
+        <div class="pill">Type: <b>${tx.type || ''}</b></div>
+        <div class="pill">Amount: <b>${tx.amount || 0}</b></div>
+        <div class="pill">Balance: <b>${tx.new_balance || 0}</b></div>
+        <div class="pill">Date: <b>${tx.created_at || ''}</b></div>
+        <div style="flex:1;min-width:100%">
+          <small class="hint">${tx.description || ''} ${tx.transaction_id ? `(ID: ${tx.transaction_id})` : ''}</small>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+async function loadWalletTx() {
+  const q = $('#wtSearch').value || '';
+  const res = await call('get_wallet_transactions', { q });
+  WALLET_TX = res.wallet_transactions || [];
+  
+  const list = $('#wtList');
+  list.innerHTML = '';
+  
+  WALLET_TX.forEach(tx => {
+    list.innerHTML += walletTxCard(tx);
+  });
+  
+  $('#wtRaw').value = JSON.stringify(WALLET_TX, null, 2);
+}
+
+$('#wtReload').addEventListener('click', loadWalletTx);
+$('#wtCsv').addEventListener('click', () => {
+  const rows = [['id', 'username', 'type', 'amount', 'previous_balance', 'new_balance', 'transaction_id', 'description', 'created_at']];
+  WALLET_TX.forEach(tx => {
+    rows.push([
+      tx.id || '',
+      tx.username || '',
+      tx.type || '',
+      tx.amount || 0,
+      tx.previous_balance || 0,
+      tx.new_balance || 0,
+      tx.transaction_id || '',
+      tx.description || '',
+      tx.created_at || ''
+    ]);
+  });
+  dl('wallet_transactions.csv', csv(rows));
+});
+
+$('#wtSaveRaw').addEventListener('click', async () => {
+  try {
+    const data = JSON.parse($('#wtRaw').value || '[]');
+    const res = await call('save_wallet_transactions', { wallet_transactions: data });
+    toast(res.ok ? 'Saved' : 'Error');
+    loadWalletTx();
+  } catch (e) {
+    toast('Invalid JSON');
+  }
+});
+
+/* Helper function for generating unique IDs */
+function uid(len=6){ return Math.random().toString(36).substr(2, len).toUpperCase(); }
+
+/* Load after unlock */
+async function loadAll(){
+  loadTickets();
+  loadServices();
+  $('#crSvc').dispatchEvent(new Event('change'));
+  msReload();
+  popReload();
+  payReload();
+  bnReload();
+  acReload();
+  stReload();
+  loadContacts();
+  loadChatbotKB();
+  loadWalletTx();
+}
+
+/* Auto-unlock if token cached */
+try{
+  const cached = sessionStorage.getItem('hero_auth');
+  if(cached){ AUTH=cached; $('#gate').style.display='none'; loadAll(); restoreLast(); }
+}catch(e){}
+</script>
+</body>
+</html>

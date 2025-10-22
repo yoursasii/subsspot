@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Transfer Funds | Subscription Spot - Secure Wallet Transfers</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#090807"/>
+
+  <!-- ====== FAVICON ====== -->
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" href="https://i.ibb.co/r2MZCh7x/Black-White-and-Yellow-Bold-Sports-Club-Logo-20251009-183712-0000.png" sizes="48x48" />
+  <link rel="apple-touch-icon" href="https://i.ibb.co/r2MZCh7x/Black-White-and-Yellow-Bold-Sports-Club-Logo-20251009-183712-0000.png" />
+  <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#facc15" />
+
+  <!-- ====== SEO & SOCIAL META ====== -->
+  <meta name="description" content="Transfer wallet funds securely with Subscription Spot. Instantly send credits between wallets with bank-grade encryption. Fast, reliable money transfers in Pakistan.">
+  <meta name="keywords" content="wallet transfer, send money, digital wallet, Pakistan, secure transfer, credit transfer, subscription spot">
+  <meta property="og:title" content="Secure Wallet Transfers | Subscription Spot">
+  <meta property="og:description" content="Transfer wallet funds instantly and securely with Subscription Spot. Send credits between wallets with full encryption and 24/7 reliability.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Wallet Transfer Service",
+    "provider": {
+      "@type": "Organization",
+      "name": "Subscription Spot"
+    },
+    "description": "Secure instant wallet-to-wallet transfers for subscription credits",
+    "areaServed": "Pakistan"
+  }
+  </script>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  /* Add the same styles as accounts.html but with transfer-specific styles */
+  :root{
+    --bg:#090807; --card:#11100e; --ink:#fff; --muted:#d7ccb6;
+    --bd:#2a261d; --gold:#facc15; --ring:rgba(250,204,21,.22);
+    --ok:#16a34a; --err:#ef4444; --warn:#f59e0b; --pri:#1d4ed8;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 600px at 85% -10%, rgba(250,204,21,.12) 0%, rgba(0,0,0,0) 40%),
+      radial-gradient(900px 450px at -5% 0%, rgba(29,78,216,.18) 0%, rgba(0,0,0,0) 45%),
+      var(--bg);
+    color:var(--ink);
+    font-family:Poppins,system-ui,Arial;
+    touch-action: pan-y manipulation;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:860px;margin:0 auto;padding:0 12px calc(env(safe-area-inset-bottom) + 110px)}
+
+  /* Security Banner Styles */
+  .security-banner {
+    background: linear-gradient(135deg, rgba(245,158,11,.15), rgba(245,158,11,.05));
+    border: 1px solid rgba(245,158,11,.3);
+    border-radius: 14px;
+    padding: 16px;
+    margin: 15px 0;
+  }
+  .security-banner.banned {
+    background: linear-gradient(135deg, rgba(239,68,68,.15), rgba(239,68,68,.05));
+    border: 1px solid rgba(239,68,68,.3);
+  }
+  .security-banner.suspended {
+    background: linear-gradient(135deg, rgba(245,158,11,.15), rgba(245,158,11,.05));
+    border: 1px solid rgba(245,158,11,.3);
+  }
+  .security-banner.held {
+    background: linear-gradient(135deg, rgba(59,130,246,.15), rgba(59,130,246,.05));
+    border: 1px solid rgba(59,130,246,.3);
+  }
+  .warning-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .warning-icon {
+    color: var(--warn);
+  }
+  .security-banner.banned .warning-icon {
+    color: var(--err);
+  }
+  .security-banner.held .warning-icon {
+    color: var(--pri);
+  }
+  .warning-title {
+    font: 900 14px Poppins;
+    color: var(--warn);
+  }
+  .security-banner.banned .warning-title {
+    color: var(--err);
+  }
+  .security-banner.held .warning-title {
+    color: var(--pri);
+  }
+  .warning-content {
+    font: 600 12px Poppins;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  /* Header and common styles from accounts.html */
+  header.hdr{position:sticky;top:0;z-index:9000;border-bottom:1px solid var(--bd);background:linear-gradient(180deg, rgba(0,0,0,.6), rgba(0,0,0,.2));-webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px)}
+  .nav{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:6px;padding:6px 10px}
+  .brand{display:flex;align-items:center;gap:8px}
+  .brand .logo{width:22px;height:22px;border-radius:7px;background:conic-gradient(from 220deg,#1d4ed8,#16a34a,#facc15,#1d4ed8);box-shadow:0 0 0 2px #000 inset,0 6px 16px rgba(0,0,0,.45)}
+  .brand b{font:900 16px/1 Poppins;letter-spacing:.2px}
+  .sp{flex:1}
+  .ico-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;border:1px solid var(--bd);background:rgba(255,255,255,.06);color:#fff;transition:all 0.2s ease}
+  .ico-btn:hover{background:rgba(255,255,255,.1);transform:translateY(-1px)}
+
+  /* Transfer specific styles */
+  .hero{margin:20px 0 15px}
+  h1{margin:8px 0 4px;font:900 22px/1.15 Poppins}
+  p.mut{color:var(--muted);margin:0;font-weight:800;font-size:13px}
+
+  .card{background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01)); border:1px solid var(--bd); border-radius:18px;margin:15px 0}
+  .pane{padding:18px}
+  
+  .balance-display{text-align:center; padding:15px; background:linear-gradient(90deg, rgba(250,204,21,.1), rgba(34,197,94,.1)); border:1px solid var(--bd); border-radius:12px; margin:15px 0}
+  .balance-amount{font:900 32px Poppins; color:var(--gold)}
+  .balance-label{font:800 12px Poppins; color:var(--muted)}
+  
+  .input-group{margin:15px 0}
+  label{display:block; font:900 12px Poppins; color:var(--muted); margin-bottom:8px}
+  .inp{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--bd);background:#141311;color:#fff;font:900 13px Poppins;transition:all 0.2s ease}
+  .inp:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 2px rgba(250,204,21,.15)}
+  .inp:disabled{opacity:0.5; cursor:not-allowed}
+  
+  .btn{position:relative;display:inline-flex;align-items:center;gap:10px;justify-content:center;padding:14px 16px;border-radius:14px;border:1px solid var(--bd);background:rgba(255,255,255,.06);font:900 14px/1 Poppins;color:#fff;min-height:48px;text-transform:uppercase;letter-spacing:.35px;transition:all 0.2s ease;cursor:pointer;width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 5px 15px rgba(0,0,0,.2)}
+  .btn:active{transform:translateY(0)}
+  .btn.pri{background:linear-gradient(90deg,#3b82f6,#22c55e);border:0;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+  .btn.pri:hover{box-shadow:0 10px 25px rgba(59,130,246,.3)}
+  .btn:disabled{opacity:0.6; cursor:not-allowed; transform:none; background:rgba(255,255,255,.1)}
+  .btn.pri:disabled{background:rgba(255,255,255,.1); box-shadow:none}
+  
+  /* Transfer Animation */
+  .transfer-animation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(9,8,7,0.95);
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    backdrop-filter: blur(10px);
+  }
+  .transfer-animation.active {
+    display: flex;
+  }
+  .airplane-container {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    margin-bottom: 40px;
+  }
+  .airplane {
+    position: absolute;
+    font-size: 40px;
+    animation: fly 2s ease-in-out infinite;
+    transform-origin: center;
+  }
+  .sending-text {
+    font: 900 24px Poppins;
+    color: var(--gold);
+    margin-bottom: 20px;
+    text-align: center;
+  }
+  .progress-bar {
+    width: 200px;
+    height: 6px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--pri), var(--ok));
+    width: 0%;
+    animation: progress 2s ease-in-out;
+    border-radius: 3px;
+  }
+  @keyframes fly {
+    0%, 100% { transform: translateX(-100px) rotate(0deg); }
+    50% { transform: translateX(100px) rotate(5deg); }
+  }
+  @keyframes progress {
+    0% { width: 0%; }
+    100% { width: 100%; }
+  }
+
+  /* AI Assistant Section */
+  .ai-assistant {
+    margin-top: 20px;
+    padding: 15px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 12px;
+    border: 1px solid var(--bd);
+  }
+  .ai-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .ai-icon {
+    width: 24px;
+    height: 24px;
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ai-title {
+    font: 900 14px Poppins;
+    color: var(--gold);
+  }
+  .ai-suggestion {
+    font: 600 12px Poppins;
+    color: var(--muted);
+    line-height: 1.4;
+    margin-bottom: 10px;
+  }
+  .ai-action {
+    background: rgba(59,130,246,0.1);
+    border: 1px solid rgba(59,130,246,0.3);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font: 700 11px Poppins;
+    color: #3b82f6;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .ai-action:hover {
+    background: rgba(59,130,246,0.2);
+  }
+
+  /* Bottom nav - same as accounts.html */
+  nav.bnav{position:fixed;bottom:0;left:0;right:0;z-index:9500;display:flex;align-items:center;justify-content:space-around;gap:4px;background:rgba(10,10,10,.85);backdrop-filter:blur(14px);border-top:1px solid var(--bd);padding:8px max(10px, env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-right))}
+  .bnav .item{appearance:none;border:0;background:transparent;flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 6px;border-radius:14px;color:#fff;transition:all 0.2s ease}
+  .bnav .item svg{width:22px;height:22px;stroke:currentColor;transition:all 0.2s ease}
+  .bnav .lbl{font:900 11px Poppins}
+  .bnav .item.active{color:#fff;background:radial-gradient(60% 100% at 50% 0%, rgba(59,130,246,.25), transparent 60%), radial-gradient(60% 100% at 50% 100%, rgba(34,197,94,.25), transparent 60%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06), 0 8px 26px rgba(0,0,0,.35)}
+  .bnav .item.active::after{content:"";width:22px;height:3px;border-radius:3px;background:#fff}
+  .bnav .item:hover{background:rgba(255,255,255,.1)}
+
+  /* Toast Messages */
+  .toast{position:fixed;bottom:88px;left:50%;transform:translateX(-50%) translateY(20px);background:rgba(0,0,0,.9);border:1px solid var(--bd);color:#fff;padding:12px 16px;border-radius:14px;z-index:14000;max-width:92vw;text-align:center;font-weight:900;opacity:0;transition:all 0.3s ease;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+  .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+  .toast.success{background:var(--ok);border-color:rgba(22,163,74,.5);}
+  .toast.error{background:var(--err);border-color:rgba(239,68,68,.5);}
+  .toast.warning{background:var(--warn);border-color:rgba(245,158,11,.5);}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <div class="nav">
+    <div class="brand">
+      <div class="logo"></div>
+      <b>Transfer Funds</b>
+    </div>
+    <div class="sp"></div>
+    <button class="ico-btn" onclick="history.back()" title="Back">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M19 12H5M12 19l-7-7 7-7" stroke-width="2"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- Security Banner will be inserted here -->
+  
+  <section class="hero">
+    <h1>Transfer Credits</h1>
+    <p class="mut">Send funds securely to another wallet</p>
+  </section>
+
+  <!-- Balance Display -->
+  <div class="balance-display">
+    <div class="balance-amount" id="currentBalance">PKR 0</div>
+    <div class="balance-label">Available Balance</div>
+  </div>
+
+  <!-- Transfer Form -->
+  <div class="card">
+    <div class="pane">
+      <div class="input-group">
+        <label for="targetWallet">Recipient Wallet Number</label>
+        <input class="inp" id="targetWallet" placeholder="WLT-PK-XX-XXXX-XXXX" />
+        <div style="font:800 11px Poppins; color:var(--muted); margin-top:6px">
+          Enter the complete wallet number of the recipient
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label for="transferAmount">Amount (PKR)</label>
+        <input class="inp" id="transferAmount" type="number" placeholder="0.00" inputmode="decimal" min="10" step="10" />
+        <div style="font:800 11px Poppins; color:var(--muted); margin-top:6px">
+          Minimum transfer amount: PKR 10
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label for="transferNote">Note (Optional)</label>
+        <input class="inp" id="transferNote" placeholder="Add a note for this transfer" />
+      </div>
+
+      <!-- AI Assistant Section -->
+      <div class="ai-assistant" id="aiAssistant" style="display: none;">
+        <div class="ai-header">
+          <div class="ai-icon">🤖</div>
+          <div class="ai-title">AI Transfer Assistant</div>
+        </div>
+        <div class="ai-suggestion" id="aiSuggestion"></div>
+        <button class="ai-action" id="applyAiSuggestion">Apply Suggestion</button>
+      </div>
+
+      <button class="btn pri" id="submitTransfer" style="margin-top:20px">
+        <svg viewBox="0 0 24 24" fill="none" style="width:18px;height:18px">
+          <path d="M12 5v14m0 0l-4-4m4 4l4-4" stroke="currentColor" stroke-width="2"/>
+        </svg>
+        Transfer Now
+      </button>
+    </div>
+  </div>
+
+  <!-- Recent Transfers -->
+  <div class="card">
+    <div class="pane">
+      <div style="display:flex;align-items:center;gap:8px;margin:0 0 15px 0;font:900 16px Poppins">
+        <svg viewBox="0 0 24 24" fill="none" style="width:18px;height:18px">
+          <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5.586a1 1 0 0 1 .707.293l5.414 5.414a1 1 0 0 1 .293.707V19a2 2 0 0 1-2 2z" stroke="currentColor" stroke-width="2"/>
+        </svg>
+        Recent Transfers
+      </div>
+      <div id="recentTransfers">
+        <div style="text-align:center; padding:20px; color:var(--muted);">
+          <div style="font:600 14px Poppins;">No recent transfers</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Transfer Animation -->
+<div class="transfer-animation" id="transferAnimation">
+  <div class="sending-text">Sending Funds...</div>
+  <div class="airplane-container">
+    <div class="airplane">✈️</div>
+  </div>
+  <div class="progress-bar">
+    <div class="progress-fill"></div>
+  </div>
+</div>
+
+<!-- Bottom Nav -->
+<nav class="bnav" id="bnav">
+  <button class="item" data-href="./index.html" type="button" aria-label="Home">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l9-8 9 8v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+    <span class="lbl">Home</span>
+  </button>
+  <button class="item" data-href="./verify.html" type="button" aria-label="Verify">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" stroke-width="2"/><path d="M12 6v6l4 2" stroke-width="2"/></svg>
+    <span class="lbl">Verify</span>
+  </button>
+  <button class="item" data-href="./redeem.html" type="button" aria-label="Redeem">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 12h14" stroke-width="2"/></svg>
+    <span class="lbl">Redeem</span>
+  </button>
+  <button class="item" data-href="./wallet.html" type="button" aria-label="Wallet">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M21 12V7H5a2 2 0 0 1-2-2 2 2 0 0 1 2-2h14v4"/>
+      <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/>
+      <path d="M18 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/>
+    </svg>
+    <span class="lbl">Wallet</span>
+  </button>
+  <button class="item" data-href="./accounts.html" type="button" aria-label="Account">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    <span class="lbl">Account</span>
+  </button>
+</nav>
+
+<script>
+const $ = s => document.querySelector(s);
+
+/* Security Status Tracking */
+let currentWalletHeld = false;
+let currentAccountStatus = 'active';
+let currentSuspensionReason = '';
+let currentBanReason = '';
+
+/* Load Wallet Data */
+async function loadWalletData() {
+  try {
+    const response = await fetch('./get_wallet.php');
+    const result = await response.json();
+
+    if (result.success) {
+      $('#currentBalance').textContent = `PKR ${result.wallet.balance.toLocaleString()}`;
+      
+      // Update security status
+      currentWalletHeld = result.wallet_held || false;
+      currentAccountStatus = result.account_status || 'active';
+      currentSuspensionReason = result.suspension_reason || '';
+      currentBanReason = result.ban_reason || '';
+      
+      // Disable transfer if wallet is held or account is suspended/banned
+      if (currentWalletHeld || currentAccountStatus !== 'active') {
+        disableTransferForm();
+      }
+    }
+  } catch (error) {
+    console.error('Failed to load wallet data:', error);
+  }
+}
+
+/* Disable Transfer Form when wallet is held or account is suspended/banned */
+function disableTransferForm() {
+  const submitBtn = $('#submitTransfer');
+  const targetWallet = $('#targetWallet');
+  const transferAmount = $('#transferAmount');
+  const transferNote = $('#transferNote');
+  
+  // Disable form inputs
+  if (targetWallet) targetWallet.disabled = true;
+  if (transferAmount) transferAmount.disabled = true;
+  if (transferNote) transferNote.disabled = true;
+  
+  // Update button text and disable it
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    
+    if (currentWalletHeld) {
+      submitBtn.innerHTML = `
+        <svg viewBox="0 0 24 24" fill="none" style="width:18px;height:18px">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+        WALLET HELD
+      `;
+    } else if (currentAccountStatus === 'suspended') {
+      submitBtn.innerHTML = `
+        <svg viewBox="0 0 24 24" fill="none" style="width:18px;height:18px">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+        ACCOUNT SUSPENDED
+      `;
+    } else if (currentAccountStatus === 'banned') {
+      submitBtn.innerHTML = `
+        <svg viewBox="0 0 24 24" fill="none" style="width:18px;height:18px">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+        ACCOUNT BANNED
+      `;
+    }
+  }
+  
+  // Show security banner
+  showSecurityBanner();
+}
+
+// Show security banner for held wallet or suspended/banned account
+function showSecurityBanner() {
+  // Remove existing banner if any
+  const existingBanner = document.querySelector('.security-banner');
+  if (existingBanner) {
+    existingBanner.remove();
+  }
+  
+  let bannerHTML = '';
+  let bannerClass = '';
+  
+  if (currentAccountStatus === 'banned') {
+    bannerHTML = `
+      <div class="warning-header">
+        <svg class="warning-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:20px;height:20px">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        <div class="warning-title">Account Banned</div>
+      </div>
+      <div class="warning-content">
+        Your account has been permanently banned. Reason: ${currentBanReason || 'Violation of terms'}. You cannot make any transfers.
+      </div>
+    `;
+    bannerClass = 'security-banner banned';
+  } else if (currentAccountStatus === 'suspended') {
+    bannerHTML = `
+      <div class="warning-header">
+        <svg class="warning-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:20px;height:20px">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        <div class="warning-title">Account Suspended</div>
+      </div>
+      <div class="warning-content">
+        Your account is temporarily suspended. Reason: ${currentSuspensionReason || 'Security concerns'}. You cannot make any transfers until the suspension is lifted.
+      </div>
+    `;
+    bannerClass = 'security-banner suspended';
+  } else if (currentWalletHeld) {
+    bannerHTML = `
+      <div class="warning-header">
+        <svg class="warning-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:20px;height:20px">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        <div class="warning-title">Wallet Restricted</div>
+      </div>
+      <div class="warning-content">
+        Your wallet funds are currently held by administration. You cannot make any transfers until this restriction is lifted.
+      </div>
+    `;
+    bannerClass = 'security-banner held';
+  }
+  
+  if (bannerHTML) {
+    const banner = document.createElement('div');
+    banner.className = bannerClass;
+    banner.style.margin = '15px 0';
+    banner.innerHTML = bannerHTML;
+    
+    // Insert at the top of the main content (after header, before hero)
+    const wrap = document.querySelector('.wrap');
+    const hero = document.querySelector('.hero');
+    wrap.insertBefore(banner, hero);
+  }
+}
+
+/* Load Recent Transfers */
+async function loadRecentTransfers() {
+  try {
+    const response = await fetch('./get_wallet_transactions.php');
+    const result = await response.json();
+
+    if (result.success) {
+      displayRecentTransfers(result.transactions);
+    }
+  } catch (error) {
+    console.error('Failed to load recent transfers:', error);
+  }
+}
+
+/* Display Recent Transfers */
+function displayRecentTransfers(transactions) {
+  const container = $('#recentTransfers');
+  const transfers = transactions.filter(t => t.type.includes('transfer')).slice(0, 5);
+  
+  if (transfers.length === 0) {
+    container.innerHTML = `
+      <div style="text-align:center; padding:20px; color:var(--muted);">
+        <div style="font:600 14px Poppins;">No recent transfers</div>
+      </div>
+    `;
+    return;
+  }
+
+  let html = '';
+  
+  transfers.forEach(transfer => {
+    const amount = parseFloat(transfer.amount);
+    const isSent = transfer.type === 'transfer_sent';
+    const target = isSent ? transfer.target_wallet : transfer.source_wallet;
+    
+    html += `
+      <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:1px solid rgba(255,255,255,.1)}">
+        <div>
+          <div style="font:900 13px Poppins">${isSent ? 'To: ' : 'From: '}${target}</div>
+          <div style="font:600 11px Poppins; color:var(--muted)">${new Date(transfer.created_at).toLocaleDateString()}</div>
+        </div>
+        <div style="font:900 14px Poppins; color:${isSent ? 'var(--err)' : 'var(--ok)'}">
+          ${isSent ? '-' : '+'}PKR ${Math.abs(amount).toLocaleString()}
+        </div>
+      </div>
+    `;
+  });
+
+  container.innerHTML = html;
+}
+
+/* AI Transfer Assistant */
+async function getAiTransferSuggestion(amount, targetWallet) {
+  try {
+    const apiKey = "tvZrJhoQIDVT8Xtaf6uRBYmZWqZTXq54";
+    const apiUrl = `https://api.mistral.ai/v1/chat/completions`;
+    
+    const prompt = `As a financial AI assistant, analyze this wallet transfer:
+    - Amount: PKR ${amount}
+    - Target Wallet: ${targetWallet}
+    - Context: User is transferring funds between digital wallets
+    
+    Provide a helpful suggestion about:
+    1. Whether this is a typical transfer amount
+    2. Any security considerations
+    3. Recommended note for the transfer
+    
+    Keep response under 100 words. Be friendly and helpful.`;
+    
+    const payload = {
+      model: "mistral-small-latest",
+      messages: [
+        { role: "system", content: "You are a helpful financial assistant for wallet transfers." },
+        { role: "user", content: prompt }
+      ]
+    };
+    
+    const response = await fetch(apiUrl, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${apiKey}`
+      },
+      body: JSON.stringify(payload)
+    });
+    
+    if (!response.ok) throw new Error('AI service unavailable');
+    
+    const result = await response.json();
+    return result.choices?.[0]?.message?.content || 'Proceed with your transfer securely.';
+  } catch (error) {
+    console.error('AI suggestion failed:', error);
+    return 'Transfer securely. Double-check wallet details before sending.';
+  }
+}
+
+/* Show Transfer Animation */
+function showTransferAnimation() {
+  const animation = $('#transferAnimation');
+  animation.classList.add('active');
+  
+  // Reset progress bar animation
+  const progressFill = animation.querySelector('.progress-fill');
+  progressFill.style.animation = 'none';
+  setTimeout(() => {
+    progressFill.style.animation = 'progress 2s ease-in-out';
+  }, 10);
+}
+
+/* Hide Transfer Animation */
+function hideTransferAnimation() {
+  const animation = $('#transferAnimation');
+  animation.classList.remove('active');
+}
+
+/* Handle Transfer */
+$('#submitTransfer').addEventListener('click', async () => {
+  // Check security status before processing
+  if (currentWalletHeld || currentAccountStatus !== 'active') {
+    toast('Wallet transactions are currently restricted', 'error');
+    return;
+  }
+
+  const targetWallet = $('#targetWallet').value.trim();
+  const amount = parseFloat($('#transferAmount').value);
+  const note = $('#transferNote').value.trim();
+
+  if (!targetWallet) {
+    toast('Please enter recipient wallet number', 'error');
+    return;
+  }
+
+  if (!targetWallet.startsWith('WLT-')) {
+    toast('Please enter a valid wallet number', 'error');
+    return;
+  }
+
+  if (!amount || amount < 10) {
+    toast('Minimum transfer amount is PKR 10', 'error');
+    return;
+  }
+
+  // Show transfer animation
+  showTransferAnimation();
+
+  // Disable button and show loading
+  const btn = $('#submitTransfer');
+  btn.disabled = true;
+  btn.innerHTML = 'Processing Transfer...';
+
+  try {
+    const response = await fetch('./transfer_wallet.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        target_wallet: targetWallet,
+        amount: amount
+      })
+    });
+
+    const result = await response.json();
+
+    // Hide animation after 2 seconds (minimum show time)
+    setTimeout(() => {
+      hideTransferAnimation();
+      
+      if (result.success) {
+        toast('Transfer completed successfully!', 'success');
+        $('#targetWallet').value = '';
+        $('#transferAmount').value = '';
+        $('#transferNote').value = '';
+        
+        // Reload data
+        loadWalletData();
+        loadRecentTransfers();
+      } else {
+        toast(result.message || 'Transfer failed', 'error');
+      }
+
+      // Re-enable button (if not restricted by security)
+      if (!currentWalletHeld && currentAccountStatus === 'active') {
+        btn.disabled = false;
+        btn.innerHTML = `
+          <svg viewBox="0 0 24 24" fill="none" style="width:18px;height:18px">
+            <path d="M12 5v14m0 0l-4-4m4 4l4-4" stroke="currentColor" stroke-width="2"/>
+          </svg>
+          Transfer Now
+        `;
+      }
+    }, 2000);
+
+  } catch (error) {
+    hideTransferAnimation();
+    toast('Transfer failed. Please try again.', 'error');
+    
+    // Re-enable button
+    if (!currentWalletHeld && currentAccountStatus === 'active') {
+      btn.disabled = false;
+      btn.innerHTML = `
+        <svg viewBox="0 0 24 24" fill="none" style="width:18px;height:18px">
+          <path d="M12 5v14m0 0l-4-4m4 4l4-4" stroke="currentColor" stroke-width="2"/>
+        </svg>
+        Transfer Now
+      `;
+    }
+  }
+});
+
+/* AI Assistant for Transfer Amount */
+$('#transferAmount').addEventListener('input', async function() {
+  const amount = parseFloat(this.value);
+  const targetWallet = $('#targetWallet').value.trim();
+  
+  if (amount >= 100 && targetWallet.startsWith('WLT-')) {
+    // Show AI assistant
+    $('#aiAssistant').style.display = 'block';
+    $('#aiSuggestion').textContent = 'Analyzing transfer...';
+    
+    const suggestion = await getAiTransferSuggestion(amount, targetWallet);
+    $('#aiSuggestion').textContent = suggestion;
+  } else {
+    $('#aiAssistant').style.display = 'none';
+  }
+});
+
+/* Apply AI Suggestion */
+$('#applyAiSuggestion').addEventListener('click', function() {
+  const suggestion = $('#aiSuggestion').textContent;
+  if (suggestion.includes('note') || suggestion.includes('Note')) {
+    // Extract suggested note from AI response
+    const noteMatch = suggestion.match(/note[:\s]*([^\.]+)/i);
+    if (noteMatch) {
+      $('#transferNote').value = noteMatch[1].trim();
+      toast('AI suggestion applied to note!');
+    }
+  }
+});
+
+/* Bottom nav */
+$('#bnav').addEventListener('click', e => { 
+  const btn = e.target.closest('button.item');
+  if (!btn) return;
+  
+  document.querySelectorAll('.bnav .item').forEach(x => x.classList.remove('active'));
+  btn.classList.add('active');
+  
+  const href = btn.getAttribute('data-href');
+  if (href && !window.location.pathname.endsWith(href)) {
+    window.location.href = href;
+  }
+});
+
+/* Helper Functions */
+function toast(msg, type = '') {
+  const d = document.createElement('div');
+  d.className = `toast ${type}`;
+  d.textContent = msg;
+  document.body.appendChild(d);
+  
+  setTimeout(() => d.classList.add('show'), 10);
+  
+  setTimeout(() => {
+    d.classList.remove('show');
+    setTimeout(() => d.remove(), 300);
+  }, 2800);
+}
+
+// Initialize page
+document.addEventListener('DOMContentLoaded', function() {
+  loadWalletData();
+  loadRecentTransfers();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+[
+    {
+        "username": "admin",
+        "password": "$2y$10$wevnPdMex5IIZ9h8Ejq8mu/91YIsXTGXgS7Im4GG1C7u.KnidWICy",
+        "permissions": [
+            "all"
+        ]
+    }
+]

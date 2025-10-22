@@ -1,0 +1,26 @@
+[
+    {
+        "id": "BE SCAM PROTECTED",
+        "target": "both",
+        "title": "Security Alert",
+        "text": "Always verify payment details match 'Account Holder'. Never share OTP codes.",
+        "expiresAt": "2030-12-12T12:22",
+        "priority": 1
+    },
+    {
+        "id": "welcome-verify",
+        "target": "verify", 
+        "title": "Welcome to Verify",
+        "text": "Upload clear receipt images for faster verification. Minimum width: 420px.",
+        "expiresAt": "2025-12-31T23:59",
+        "priority": 1
+    },
+    {
+        "id": "service-update",
+        "target": "both",
+        "title": "Service Update",
+        "text": "New wallet payment feature available! Check your balance above.",
+        "expiresAt": "2025-012-30T18:00",
+        "priority": 1
+    }
+]

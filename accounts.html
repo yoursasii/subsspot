@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Account Management | Subscription Spot</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#090807"/>
+
+  <!-- ====== FAVICON ====== -->
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" href="https://i.ibb.co/r2MZCh7x/Black-White-and-Yellow-Bold-Sports-Club-Logo-20251009-183712-0000.png" sizes="48x48" />
+  <link rel="apple-touch-icon" href="https://i.ibb.co/r2MZCh7x/Black-White-and-Yellow-Bold-Sports-Club-Logo-20251009-183712-0000.png" />
+  <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#facc15" />
+
+  <!-- ====== SEO & SOCIAL META ====== -->
+  <meta name="description" content="Manage your Subscription Spot account effortlessly. Update your details, view active subscriptions, and track your redemption history. Secure, simple, and available 24/7.">
+  <meta property="og:title" content="Account Management | Subscription Spot">
+  <meta property="og:description" content="Manage your Subscription Spot account effortlessly. Update your details, view active subscriptions, and track your redemption history. Secure, simple, and available 24/7.">
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Redeem Subs",
+  "alternateName": "Subscription Spot",
+  "url": "https://subspots.com/accounts.html",
+  "logo": "https://i.ibb.co/r2MZCh7x/Black-White-and-Yellow-Bold-Sports-Club-Logo-20251009-183712-0000.png"
+}
+</script>
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#090807; --card:#11100e; --ink:#fff; --muted:#d7ccb6;
+    --bd:#2a261d; --gold:#facc15; --ring:rgba(250,204,21,.22);
+    --ok:#16a34a; --err:#ef4444; --warn:#f59e0b; --pri:#1d4ed8;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 600px at 85% -10%, rgba(250,204,21,.12) 0%, rgba(0,0,0,0) 40%),
+      radial-gradient(900px 450px at -5% 0%, rgba(29,78,216,.18) 0%, rgba(0,0,0,0) 45%),
+      var(--bg);
+    color:var(--ink);
+    font-family:Poppins,system-ui,Arial;
+    touch-action: pan-y manipulation;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:860px;margin:0 auto;padding:0 12px calc(env(safe-area-inset-bottom) + 110px)}
+
+  /* Guest Welcome Section */
+  .guest-welcome {
+    background: linear-gradient(135deg, rgba(59,130,246,.15), rgba(59,130,246,.05));
+    border: 1px solid rgba(59,130,246,.3);
+    border-radius: 18px;
+    padding: 24px;
+    margin: 15px 0;
+    text-align: center;
+  }
+  .guest-icon {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font: 900 24px Poppins;
+    color: white;
+  }
+  .guest-title {
+    font: 900 20px Poppins;
+    margin: 0 0 8px;
+  }
+  .guest-text {
+    color: var(--muted);
+    font: 600 14px Poppins;
+    margin: 0 0 20px;
+    line-height: 1.5;
+  }
+  .guest-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+  }
+  .guest-actions .btn {
+    width: auto;
+    padding: 12px 24px;
+  }
+
+  /* Warning Banner */
+  .warning-banner {
+    background: linear-gradient(135deg, rgba(245,158,11,.15), rgba(245,158,11,.05));
+    border: 1px solid rgba(245,158,11,.3);
+    border-radius: 14px;
+    padding: 16px;
+    margin: 15px 0;
+    display: none;
+  }
+  .warning-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .warning-icon {
+    color: var(--warn);
+  }
+  .warning-title {
+    font: 900 14px Poppins;
+    color: var(--warn);
+  }
+  .warning-content {
+    font: 600 12px Poppins;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+  .warning-actions {
+    margin-top: 10px;
+    display: flex;
+    gap: 10px;
+  }
+
+  /* Wallet Held State */
+  .wallet-held {
+    opacity: 0.6;
+    position: relative;
+  }
+  .wallet-held::after {
+    content: "WALLET HELD";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-15deg);
+    background: rgba(239,68,68,.9);
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font: 900 16px Poppins;
+    letter-spacing: 1px;
+    z-index: 10;
+  }
+
+  /* Disabled State */
+  .disabled {
+    opacity: 0.5;
+    pointer-events: none;
+    cursor: not-allowed;
+  }
+
+  /* Existing styles remain the same */
+  header.hdr{position:sticky;top:0;z-index:9000;border-bottom:1px solid var(--bd);background:linear-gradient(180deg, rgba(0,0,0,.6), rgba(0,0,0,.2));-webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px)}
+  .nav{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:6px;padding:6px 10px}
+  .brand{display:flex;align-items:center;gap:8px}
+  .brand .logo{width:22px;height:22px;border-radius:7px;background:conic-gradient(from 220deg,#1d4ed8,#16a34a,#facc15,#1d4ed8);box-shadow:0 0 0 2px #000 inset,0 6px 16px rgba(0,0,0,.45)}
+  .brand b{font:900 16px/1 Poppins;letter-spacing:.2px}
+  .sp{flex:1}
+  .ico-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;border:1px solid var(--bd);background:rgba(255,255,255,.06);color:#fff;transition:all 0.2s ease}
+  .ico-btn:hover{background:rgba(255,255,255,.1);transform:translateY(-1px)}
+  
+  /* Login overlay - Keep only banned/suspended */
+  .login-overlay{position:fixed;inset:0;z-index:13000;background:rgba(9,8,7,.95);display:flex;align-items:center;justify-content:center;padding:20px}
+  .login-card{background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));border:1px solid var(--bd);border-radius:20px;padding:30px;max-width:400px;width:100%;text-align:center}
+  .login-icon{width:80px;height:80px;margin:0 auto 20px;border-radius:20px;background:linear-gradient(135deg,#3b82f6,#8b5cf6);display:flex;align-items:center;justify-content:center}
+  .login-icon svg{width:40px;height:40px;stroke:#fff}
+  .login-title{font:900 22px Poppins;margin:0 0 10px;background:linear-gradient(90deg, #facc15, #f59e0b);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .login-text{color:var(--muted);font:600 14px Poppins;margin:0 0 25px}
+  .login-buttons{display:flex;gap:12px}
+  .login-buttons .btn{flex:1}
+
+  /* Main content */
+  .hero{margin:20px 0 15px}
+  h1{margin:8px 0 4px;font:900 22px/1.15 Poppins}
+  p.mut{color:var(--muted);margin:0;font-weight:800;font-size:13px}
+
+  .card{background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01)); border:1px solid var(--bd); border-radius:18px;margin:15px 0}
+  .pane{padding:18px}
+  
+  /* Wallet Section */
+  .wallet-section{text-align:center; padding:20px 0; cursor: pointer; transition: all 0.3s ease;}
+  .wallet-section:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,0,0,.25); }
+  .wallet-amount{font:900 42px Poppins; color:var(--gold); margin:10px 0; transition: all 0.3s ease;}
+  .wallet-number{font:900 16px Poppins; color:var(--muted); letter-spacing:1px; display:flex; align-items:center; justify-content:center; gap:10px}
+  .copy-btn{background:rgba(255,255,255,.1); border:1px solid var(--bd); border-radius:8px; padding:4px 8px; font:900 10px Poppins; color:var(--muted); cursor:pointer; transition:all 0.2s ease}
+  .copy-btn:hover{background:rgba(255,255,255,.15); color:#fff}
+  
+  /* Ticket Stats Grid */
+  .stats-grid{display:grid; grid-template-columns:repeat(2, 1fr); gap:12px; margin:20px 0}
+  .stat-card{padding:16px; border-radius:14px; background:linear-gradient(135deg, rgba(255,255,255,.05), rgba(255,255,255,.02)); border:1px solid var(--bd); text-align:center; transition:all 0.3s ease}
+  .stat-card:hover{transform:translateY(-3px); box-shadow:0 8px 25px rgba(0,0,0,.25)}
+  .stat-card.active{background:linear-gradient(135deg, rgba(34,197,94,.15), rgba(34,197,94,.05)); border-color:rgba(34,197,94,.3)}
+  .stat-card.expiring{background:linear-gradient(135deg, rgba(245,158,11,.15), rgba(245,158,11,.05)); border-color:rgba(245,158,11,.3)}
+  .stat-card.expired{background:linear-gradient(135deg, rgba(239,68,68,.15), rgba(239,68,68,.05)); border-color:rgba(239,68,68,.3)}
+  .stat-card.total{background:linear-gradient(135deg, rgba(59,130,246,.15), rgba(59,130,246,.05)); border-color:rgba(59,130,246,.3)}
+  .stat-number{font:900 28px Poppins; margin:0}
+  .stat-card.active .stat-number{color:var(--ok)}
+  .stat-card.expiring .stat-number{color:var(--warn)}
+  .stat-card.expired .stat-number{color:var(--err)}
+  .stat-card.total .stat-number{color:var(--pri)}
+  .stat-label{font:800 11px Poppins; color:var(--muted); margin:4px 0 0; text-transform:uppercase; letter-spacing:0.5px}
+  
+  /* Quick Actions - Removed */
+  
+  /* Tickets List */
+  .tickets-section{margin:25px 0 0}
+  .section-header{display:flex; align-items:center; justify-content:space-between; margin:0 0 15px}
+  .section-title{font:900 16px Poppins; display:flex; align-items:center; gap:8px}
+  .ticket-filters{display:flex; gap:8px}
+  .filter-btn{padding:6px 12px; border-radius:10px; background:rgba(255,255,255,.05); border:1px solid var(--bd); color:var(--muted); font:900 11px Poppins; cursor:pointer; transition:all 0.2s ease}
+  .filter-btn.active{background:var(--pri); color:#fff; border-color:var(--pri)}
+  
+  .ticket-list{display:grid; gap:10px}
+  .ticket-item{padding:14px; border-radius:14px; background:linear-gradient(135deg, rgba(255,255,255,.04), rgba(255,255,255,.01)); border:1px solid var(--bd); transition:all 0.3s ease}
+  .ticket-item:hover{transform:translateX(5px); border-color:var(--gold)}
+  .ticket-item.expired{opacity:0.6; background:linear-gradient(135deg, rgba(239,68,68,.05), rgba(239,68,68,.02))}
+  .ticket-item.expiring{border-color:var(--warn); background:linear-gradient(135deg, rgba(245,158,11,.08), rgba(245,158,11,.03))}
+  .ticket-header{display:flex; align-items:center; justify-content:space-between; margin:0 0 8px}
+  .ticket-id{font:900 15px Poppins; color:var(--gold)}
+  .ticket-status{padding:4px 8px; border-radius:6px; font:900 10px Poppins; text-transform:uppercase}
+  .status-active{background:rgba(34,197,94,.15); color:var(--ok)}
+  .status-expired{background:rgba(239,68,68,.15); color:var(--err)}
+  .ticket-details{display:grid; grid-template-columns:1fr auto; gap:8px}
+  .ticket-service{font:900 13px Poppins}
+  .ticket-date{font:800 11px Poppins; color:var(--muted)}
+  .ticket-expiry{font:800 11px Poppins; color:var(--warn)}
+  
+  /* User Info */
+  .user-info{display:grid; gap:12px; margin:20px 0}
+  .info-item{display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:1px solid rgba(255,255,255,.1)}
+  .info-item:last-child{border-bottom:none}
+  .info-label{font:900 13px Poppins; color:var(--muted)}
+  .info-value{font:900 14px Poppins}
+  
+  /* Buttons */
+  .btn{position:relative;display:inline-flex;align-items:center;gap:10px;justify-content:center;padding:12px 16px;border-radius:14px;border:1px solid var(--bd);background:rgba(255,255,255,.06);font:900 13px/1 Poppins;color:#fff;min-height:44px;text-transform:uppercase;letter-spacing:.35px;transition:all 0.2s ease;cursor:pointer;width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 5px 15px rgba(0,0,0,.2)}
+  .btn:active{transform:translateY(0)}
+  .btn.pri{background:linear-gradient(90deg,#3b82f6,#22c55e);border:0;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+  .btn.pri:hover{box-shadow:0 10px 25px rgba(59,130,246,.3)}
+  .btn.ghost{background:rgba(255,255,255,.08)}
+  .btn.ghost:hover{background:rgba(255,255,255,.12)}
+  
+  /* Bottom nav */
+  nav.bnav{position:fixed;bottom:0;left:0;right:0;z-index:9500;display:flex;align-items:center;justify-content:space-around;gap:4px;background:rgba(10,10,10,.85);backdrop-filter:blur(14px);border-top:1px solid var(--bd);padding:8px max(10px, env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-right))}
+  .bnav .item{appearance:none;border:0;background:transparent;flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 6px;border-radius:14px;color:#fff;transition:all 0.2s ease}
+  .bnav .item svg{width:22px;height:22px;stroke:currentColor;transition:all 0.2s ease}
+  .bnav .lbl{font:900 11px Poppins}
+  .bnav .item.active{color:#fff;background:radial-gradient(60% 100% at 50% 0%, rgba(59,130,246,.25), transparent 60%), radial-gradient(60% 100% at 50% 100%, rgba(34,197,94,.25), transparent 60%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06), 0 8px 26px rgba(0,0,0,.35)}
+  .bnav .item.active::after{content:"";width:22px;height:3px;border-radius:3px;background:#fff}
+  .bnav .item:hover{background:rgba(255,255,255,.1)}
+  
+  /* Empty State */
+  .empty-state{text-align:center; padding:40px 20px; color:var(--muted)}
+  .empty-icon{width:60px;height:60px; margin:0 auto 15px; opacity:0.5}
+  .empty-state .title{font:900 16px Poppins; margin:0 0 8px}
+  .empty-state .subtitle{font:600 13px Poppins; opacity:0.7}
+
+  /* NEW STYLES FOR EXPANDABLE SECTIONS AND MODALS */
+  
+  /* Section Cards with Expandable Functionality */
+  .section-card {
+    background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));
+    border: 1px solid var(--bd);
+    border-radius: 18px;
+    margin: 15px 0;
+    overflow: hidden;
+    transition: all 0.3s ease;
+  }
+  
+  .section-card-header {
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  
+  .section-card-header:hover {
+    background: rgba(255,255,255,.02);
+  }
+  
+  .section-card-title {
+    font: 900 16px Poppins;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .section-card-icon {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: rgba(255,255,255,.05);
+  }
+  
+  .section-card-arrow {
+    transition: transform 0.3s ease;
+  }
+  
+  .section-card.expanded .section-card-arrow {
+    transform: rotate(180deg);
+  }
+  
+  .section-card-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+  
+  .section-card.expanded .section-card-content {
+    max-height: 1000px;
+  }
+  
+  /* Modal Sheets */
+  .modal-sheet {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 12000;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(5px);
+  }
+  
+  .modal-sheet.active {
+    display: flex;
+  }
+  
+  .modal-content {
+    background: var(--card);
+    border: 1px solid var(--bd);
+    border-radius: 24px 24px 0 0;
+    width: 100%;
+    max-width: 600px;
+    max-height: 85vh;
+    overflow-y: auto;
+    transform: translateY(100%);
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    position: relative;
+  }
+  
+  .modal-sheet.active .modal-content {
+    transform: translateY(0);
+  }
+  
+  .modal-header {
+    padding: 20px;
+    border-bottom: 1px solid var(--bd);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    background: var(--card);
+    z-index: 10;
+    border-radius: 24px 24px 0 0;
+  }
+  
+  .modal-title {
+    font: 900 18px Poppins;
+    margin: 0;
+  }
+  
+  .modal-close {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid var(--bd);
+    background: rgba(255,255,255,.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  
+  .modal-close:hover {
+    background: rgba(255,255,255,.1);
+  }
+  
+  .modal-body {
+    padding: 20px;
+  }
+  
+  /* Profile Modal Specific Styles */
+  .profile-header {
+    text-align: center;
+    padding: 20px 0;
+    margin-bottom: 20px;
+  }
+  
+  .profile-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    margin: 0 auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font: 900 28px Poppins;
+    color: white;
+  }
+  
+  .profile-name {
+    font: 900 22px Poppins;
+    margin: 0 0 5px;
+  }
+  
+  .profile-email {
+    color: var(--muted);
+    font: 600 14px Poppins;
+    margin: 0;
+  }
+  
+  .profile-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 20px 0;
+  }
+  
+  .profile-stat {
+    text-align: center;
+    padding: 15px;
+    border-radius: 14px;
+    background: rgba(255,255,255,.03);
+    border: 1px solid var(--bd);
+  }
+  
+  .profile-stat-value {
+    font: 900 20px Poppins;
+    color: var(--gold);
+    margin: 0 0 5px;
+  }
+  
+  .profile-stat-label {
+    font: 800 11px Poppins;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  
+  /* Enhanced Ticket Item for Modal */
+  .ticket-modal-item {
+    padding: 16px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(255,255,255,.04), rgba(255,255,255,.01));
+    border: 1px solid var(--bd);
+    margin-bottom: 12px;
+    transition: all 0.3s ease;
+  }
+  
+  .ticket-modal-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0,0,0,.25);
+  }
+  
+  .ticket-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  
+  .ticket-modal-service {
+    font: 900 16px Poppins;
+    color: var(--gold);
+  }
+  
+  .ticket-modal-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  
+  .ticket-modal-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  
+  .ticket-modal-label {
+    font: 800 11px Poppins;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  
+  .ticket-modal-value {
+    font: 900 13px Poppins;
+  }
+  
+  /* Toast Styles */
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 12px 18px;
+    border-radius: 12px;
+    background: var(--card);
+    border: 1px solid var(--bd);
+    color: #fff;
+    font: 900 13px Poppins;
+    z-index: 10001;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 0.3s ease;
+  }
+  
+  .toast.show {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  
+  .toast.success {
+    background: rgba(22,163,74,.15);
+    border-color: rgba(22,163,74,.3);
+    color: #4ade80;
+  }
+  
+  .toast.error {
+    background: rgba(239,68,68,.15);
+    border-color: rgba(239,68,68,.3);
+    color: #f87171;
+  }
+
+  /* Animation classes */
+  .fade-in {
+    animation: fadeIn 0.5s ease forwards;
+  }
+  
+  .slide-up {
+    animation: slideUp 0.5s ease forwards;
+  }
+  
+  .pulse {
+    animation: pulse 2s infinite;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  
+  @keyframes slideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  
+  @keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+  }
+</style>
+</head>
+<body>
+
+<!-- Account Banned Overlay -->
+<div class="login-overlay" id="bannedOverlay" style="display: none;">
+  <div class="login-card">
+    <div class="login-icon" style="background: linear-gradient(135deg, #ef4444, #dc2626);">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke-width="2"/>
+        <path d="M9 9l6 6m0-6l-6 6" stroke-width="2"/>
+      </svg>
+    </div>
+    <div class="login-title" style="background: linear-gradient(90deg, #ef4444, #dc2626);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">Account Banned</div>
+    <div class="login-text" id="banReason">Your account has been permanently banned.</div>
+    <div class="login-buttons">
+      <button class="btn ghost" id="bannedContactBtn">Contact Support</button>
+      <button class="btn" style="background: #ef4444; border-color: #ef4444;" id="bannedLogoutBtn">Logout</button>
+    </div>
+  </div>
+</div>
+
+<!-- Account Suspended Overlay -->
+<div class="login-overlay" id="suspendedOverlay" style="display: none;">
+  <div class="login-card">
+    <div class="login-icon" style="background: linear-gradient(135deg, #f59e0b, #d97706);">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke-width="2"/>
+        <path d="M12 8v4M12 16h.01" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="login-title" style="background: linear-gradient(90deg, #f59e0b, #d97706);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">Account Suspended</div>
+    <div class="login-text" id="suspensionDetails">Your account has been temporarily suspended.</div>
+    <div class="login-text" id="suspensionTimer" style="margin-top: 10px;"></div>
+    <div class="login-buttons">
+      <button class="btn ghost" id="suspendedContactBtn">Contact Support</button>
+      <button class="btn" style="background: #f59e0b; border-color: #f59e0b;" id="suspendedLogoutBtn">Logout</button>
+    </div>
+  </div>
+</div>
+
+<!-- My Profile Modal Sheet -->
+<div class="modal-sheet" id="profileModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2 class="modal-title">My Profile</h2>
+      <button class="modal-close" id="closeProfileModal">
+        <svg viewBox="0 0 24 24" fill="none" width="20" height="20">
+          <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="profile-header">
+        <div class="profile-avatar" id="profileAvatar">U</div>
+        <h3 class="profile-name" id="profileName">User Name</h3>
+        <p class="profile-email" id="profileEmail">user@example.com</p>
+      </div>
+      
+      <div class="profile-stats">
+        <div class="profile-stat">
+          <div class="profile-stat-value" id="profileTotalTickets">0</div>
+          <div class="profile-stat-label">Total Tickets</div>
+        </div>
+        <div class="profile-stat">
+          <div class="profile-stat-value" id="profileActiveTickets">0</div>
+          <div class="profile-stat-label">Active</div>
+        </div>
+        <div class="profile-stat">
+          <div class="profile-stat-value" id="profileTransactions">0</div>
+          <div class="profile-stat-label">Transactions</div>
+        </div>
+      </div>
+      
+      <div class="user-info">
+        <div class="info-item">
+          <span class="info-label">Username</span>
+          <span class="info-value" id="profileUsername">-</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Email</span>
+          <span class="info-value" id="profileEmailValue">-</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Member Since</span>
+          <span class="info-value" id="profileMemberSince">-</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Account Status</span>
+          <span class="info-value" id="profileStatus">-</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Last Login</span>
+          <span class="info-value" id="profileLastLogin">-</span>
+        </div>
+      </div>
+      
+      <div style="margin-top: 20px;">
+        <button class="btn ghost" id="editProfileBtn">
+          <svg viewBox="0 0 24 24" fill="none" width="16" height="16">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" stroke="currentColor" stroke-width="2"/>
+            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" stroke="currentColor" stroke-width="2"/>
+          </svg>
+          Edit Profile
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- My Tickets Modal Sheet -->
+<div class="modal-sheet" id="ticketsModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2 class="modal-title">My Subscriptions</h2>
+      <button class="modal-close" id="closeTicketsModal">
+        <svg viewBox="0 0 24 24" fill="none" width="20" height="20">
+          <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="ticket-filters" style="margin-bottom: 20px;">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="active">Active</button>
+        <button class="filter-btn" data-filter="expired">Expired</button>
+      </div>
+      
+      <div class="ticket-list" id="ticketsModalList">
+        <div class="empty-state">
+          <svg class="empty-icon" viewBox="0 0 24 24" fill="none">
+            <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5.586a1 1 0 0 1 .707.293l5.414 5.414a1 1 0 0 1 .293.707V19a2 2 0 0 1-2 2z" stroke="currentColor" stroke-width="1"/>
+          </svg>
+          <div class="title">No subscriptions yet</div>
+          <div class="subtitle">Your active subscriptions will appear here</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<header class="hdr">
+  <div class="nav">
+    <div class="brand">
+      <div class="logo">
+        <svg viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="2"/>
+          <path d="M20 12v8m0 0v8m0-8h8m-8 0h-8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <b>My Account</b>
+    </div>
+    <div class="sp"></div>
+    <div style="display: flex; gap: 8px;">
+      <button class="ico-btn" id="loginBtn" title="Login">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <polyline points="10 17 15 12 10 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="15" y1="12" x2="3" y2="12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <button class="ico-btn" id="logoutBtn" title="Logout" style="display: none;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <polyline points="16 17 21 12 16 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="21" y1="12" x2="9" y2="12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+
+<div class="wrap">
+  <!-- Guest Welcome Section -->
+  <div class="guest-welcome" id="guestWelcome">
+    <div class="guest-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="30" height="30">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke-width="2"/>
+        <circle cx="12" cy="7" r="4" stroke-width="2"/>
+      </svg>
+    </div>
+    <div class="guest-title">Welcome to Account Management</div>
+    <div class="guest-text">
+      Log in to access your personal account dashboard, view your subscriptions, manage your wallet, and track your redemption history.
+    </div>
+    <div class="guest-actions">
+      <button class="btn ghost" id="guestLoginBtn">Login</button>
+      <button class="btn pri" id="guestSignupBtn">Sign Up</button>
+    </div>
+  </div>
+
+  <!-- Warning Banner -->
+  <div class="warning-banner" id="warningBanner">
+    <div class="warning-header">
+      <svg class="warning-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:20px;height:20px">
+        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+        <path d="M12 9v4"/>
+        <path d="M12 17h.01"/>
+      </svg>
+      <div class="warning-title">Administrative Warning</div>
+    </div>
+    <div class="warning-content" id="warningContent"></div>
+    <div class="warning-actions">
+      <button class="btn btn-sm" id="acknowledgeWarningBtn" style="padding: 8px 12px; font-size: 11px;">Acknowledge</button>
+      <button class="btn btn-sm ghost" id="contactSupportBtn" style="padding: 8px 12px; font-size: 11px;">Contact Support</button>
+    </div>
+  </div>
+
+  <section class="hero">
+    <h1>Account Dashboard</h1>
+    <p class="mut">Manage your VVIP account, wallet, and subscriptions</p>
+  </section>
+
+  <!-- Wallet Section -->
+  <div class="card" id="walletCard">
+    <div class="pane">
+      <div class="wallet-section" id="walletSection">
+        <div class="wallet-amount" id="walletBalance">PKR 0</div>
+        <div class="wallet-number">
+          <span id="walletNumber">WLT-PK-25-4F9X-7Q2D</span>
+          <button class="copy-btn" id="copyWalletNumber">COPY</button>
+        </div>
+        <div style="font:800 12px Poppins; color:var(--muted); margin-top:8px">Available Balance</div>
+        <div id="walletHoldMessage" style="display: none; font:800 12px Poppins; color:var(--err); margin-top:8px">
+          ⚠️ Wallet funds are currently held by administration
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Expandable My Profile Section -->
+  <div class="section-card" id="profileSection">
+    <div class="section-card-header">
+      <div class="section-card-title">
+        <div class="section-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" width="16" height="16">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="2"/>
+            <circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="2"/>
+          </svg>
+        </div>
+        My Profile
+      </div>
+      <div class="section-card-arrow">
+        <svg viewBox="0 0 24 24" fill="none" width="20" height="20">
+          <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+    <div class="section-card-content">
+      <div class="pane">
+        <div class="user-info">
+          <div class="info-item">
+            <span class="info-label">Username</span>
+            <span class="info-value" id="userUsername">-</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Email</span>
+            <span class="info-value" id="userEmail">-</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Member Since</span>
+            <span class="info-value" id="userSince">-</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Account Status</span>
+            <span class="info-value" id="userStatus">-</span>
+          </div>
+        </div>
+        <button class="btn ghost" id="viewFullProfileBtn" style="margin-top: 15px;">
+          View Full Profile
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Expandable Subscription Overview Section -->
+  <div class="section-card" id="subscriptionOverviewSection">
+    <div class="section-card-header">
+      <div class="section-card-title">
+        <div class="section-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" width="16" height="16">
+            <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5.586a1 1 0 0 1 .707.293l5.414 5.414a1 1 0 0 1 .293.707V19a2 2 0 0 1-2 2z" stroke="currentColor" stroke-width="2"/>
+          </svg>
+        </div>
+        Subscription Overview
+      </div>
+      <div class="section-card-arrow">
+        <svg viewBox="0 0 24 24" fill="none" width="20" height="20">
+          <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+    <div class="section-card-content">
+      <div class="pane">
+        <div class="stats-grid">
+          <div class="stat-card total">
+            <div class="stat-number" id="statTotal">0</div>
+            <div class="stat-label">Total Tickets</div>
+          </div>
+          <div class="stat-card active">
+            <div class="stat-number" id="statActive">0</div>
+            <div class="stat-label">Active</div>
+          </div>
+          <div class="stat-card expiring">
+            <div class="stat-number" id="statExpiring">0</div>
+            <div class="stat-label">Expiring Soon</div>
+          </div>
+          <div class="stat-card expired">
+            <div class="stat-number" id="statExpired">0</div>
+            <div class="stat-label">Expired</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Expandable My Tickets Section -->
+  <div class="section-card" id="ticketsSection">
+    <div class="section-card-header">
+      <div class="section-card-title">
+        <div class="section-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" width="16" height="16">
+            <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5.586a1 1 0 0 1 .707.293l5.414 5.414a1 1 0 0 1 .293.707V19a2 2 0 0 1-2 2z" stroke="currentColor" stroke-width="2"/>
+          </svg>
+        </div>
+        My Subscriptions
+      </div>
+      <div class="section-card-arrow">
+        <svg viewBox="0 0 24 24" fill="none" width="20" height="20">
+          <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+    <div class="section-card-content">
+      <div class="pane">
+        <div class="ticket-list" id="ticketsList">
+          <div class="empty-state">
+            <svg class="empty-icon" viewBox="0 0 24 24" fill="none">
+              <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5.586a1 1 0 0 1 .707.293l5.414 5.414a1 1 0 0 1 .293.707V19a2 2 0 0 1-2 2z" stroke="currentColor" stroke-width="1"/>
+            </svg>
+            <div class="title">No subscriptions yet</div>
+            <div class="subtitle">Your active subscriptions will appear here</div>
+          </div>
+        </div>
+        <button class="btn ghost" id="viewAllTicketsBtn" style="margin-top: 15px;">
+          View All Subscriptions
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bottom Nav -->
+<nav class="bnav" id="bnav">
+  <button class="item" data-href="./index.html" type="button" aria-label="Home">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l9-8 9 8v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+    <span class="lbl">Home</span>
+  </button>
+  <button class="item" data-href="./verify.html" type="button" aria-label="Verify">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" stroke-width="2"/><path d="M12 6v6l4 2" stroke-width="2"/></svg>
+    <span class="lbl">Verify</span>
+  </button>
+  <button class="item" data-href="./redeem.html" type="button" aria-label="Redeem">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 12h14" stroke-width="2"/></svg>
+    <span class="lbl">Redeem</span>
+  </button>
+  <button class="item" data-href="./wallet.html" type="button" aria-label="Wallet">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M21 12V7H5a2 2 0 0 1-2-2 2 2 0 0 1 2-2h14v4"/>
+      <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/>
+      <path d="M18 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/>
+    </svg>
+    <span class="lbl">Wallet</span>
+  </button>
+  <button class="item active" data-href="./accounts.html" type="button" aria-label="Account">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    <span class="lbl">Account</span>
+  </button>
+</nav>
+
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+
+/* Guest-Friendly Authentication */
+let currentUser = null;
+let authChecked = false;
+let allTickets = [];
+let userSecurityInfo = null;
+
+async function checkAuth() {
+  try {
+    const response = await fetch('./check_auth.php');
+    const result = await response.json();
+    
+    if (result.valid) {
+      currentUser = result.user;
+      authChecked = true;
+      
+      // Check account status
+      await checkAccountStatus();
+      
+      // Update UI for logged-in user
+      updateUIForLoggedInUser();
+    } else {
+      currentUser = null;
+      authChecked = true;
+      updateUIForGuest();
+    }
+  } catch (error) {
+    console.error('Auth check failed:', error);
+    currentUser = null;
+    authChecked = true;
+    updateUIForGuest();
+  }
+}
+
+/* Update UI for Logged-in User */
+function updateUIForLoggedInUser() {
+  // Hide guest welcome
+  $('#guestWelcome').style.display = 'none';
+  
+  // Show logout button, hide login
+  $('#loginBtn').style.display = 'none';
+  $('#logoutBtn').style.display = 'flex';
+  
+  // Load user data
+  loadUserData();
+}
+
+/* Update UI for Guest */
+function updateUIForGuest() {
+  // Show guest welcome
+  $('#guestWelcome').style.display = 'block';
+  
+  // Show login button, hide logout
+  $('#loginBtn').style.display = 'flex';
+  $('#logoutBtn').style.display = 'none';
+  
+  // Hide user-specific sections
+  $('#profileSection').style.display = 'none';
+  $('#subscriptionOverviewSection').style.display = 'none';
+  $('#ticketsSection').style.display = 'none';
+  $('#walletCard').style.display = 'none';
+}
+
+/* Check Account Status */
+async function checkAccountStatus() {
+  try {
+    const response = await fetch('./check_account_status.php');
+    const result = await response.json();
+    
+    if (result.success) {
+      userSecurityInfo = result.security_info;
+      
+      if (result.status === 'banned') {
+        $('#bannedOverlay').style.display = 'flex';
+        $('#banReason').textContent = result.message || 'Your account has been permanently banned.';
+        return;
+      }
+      
+      if (result.status === 'suspended') {
+        $('#suspendedOverlay').style.display = 'flex';
+        $('#suspensionDetails').textContent = result.message || 'Your account has been temporarily suspended.';
+        
+        // Show suspension timer if available
+        if (result.suspended_until) {
+          showSuspensionTimer(result.suspended_until);
+        }
+        return;
+      }
+      
+      // Account is active - continue with normal flow
+    }
+  } catch (error) {
+    console.error('Failed to check account status:', error);
+  }
+}
+
+/* Show Suspension Timer */
+function showSuspensionTimer(suspendedUntil) {
+  const timerElement = $('#suspensionTimer');
+  const suspendedDate = new Date(suspendedUntil);
+  
+  function updateTimer() {
+    const now = new Date();
+    const timeLeft = suspendedDate - now;
+    
+    if (timeLeft <= 0) {
+      timerElement.textContent = 'Suspension period has ended. Please refresh the page.';
+      return;
+    }
+    
+    const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+    
+    timerElement.textContent = `Suspension ends in: ${days} days, ${hours} hours, ${minutes} minutes`;
+  }
+  
+  // Update timer immediately and every minute
+  updateTimer();
+  setInterval(updateTimer, 60000);
+}
+
+// Check auth immediately on page load
+document.addEventListener('DOMContentLoaded', function() {
+  checkAuth();
+});
+
+/* Guest Login/Signup Actions */
+$('#guestLoginBtn').addEventListener('click', () => {
+  window.location.href = 'login.html';
+});
+
+$('#guestSignupBtn').addEventListener('click', () => {
+  window.location.href = 'register.html';
+});
+
+$('#loginBtn').addEventListener('click', () => {
+  window.location.href = 'login.html';
+});
+
+// Banned overlay handlers
+$('#bannedContactBtn').addEventListener('click', () => {
+  alert('Please contact support at support@vvip.com for assistance with your banned account.');
+});
+
+$('#bannedLogoutBtn').addEventListener('click', () => {
+  logout();
+});
+
+// Suspended overlay handlers
+$('#suspendedContactBtn').addEventListener('click', () => {
+  alert('Please contact support at support@vvip.com for assistance with your suspended account.');
+});
+
+$('#suspendedLogoutBtn').addEventListener('click', () => {
+  logout();
+});
+
+/* Load User Data */
+async function loadUserData() {
+  if (!currentUser) return;
+
+  try {
+    // Load wallet data
+    const walletResponse = await fetch('./get_wallet.php');
+    const walletResult = await walletResponse.json();
+
+    if (walletResult.success) {
+      $('#walletBalance').textContent = `PKR ${walletResult.wallet.balance.toLocaleString()}`;
+      $('#walletNumber').textContent = walletResult.wallet.wallet_number;
+      
+      // Check if wallet is held
+      if (userSecurityInfo && userSecurityInfo.wallet_held) {
+        $('#walletCard').classList.add('wallet-held');
+        $('#walletHoldMessage').style.display = 'block';
+      }
+    }
+
+    // Load user info
+    $('#userUsername').textContent = currentUser.username;
+    $('#userEmail').textContent = currentUser.email || 'Not set';
+    $('#userSince').textContent = new Date(currentUser.created_at).toLocaleDateString();
+    $('#userStatus').textContent = userSecurityInfo ? userSecurityInfo.status.toUpperCase() : 'ACTIVE';
+    $('#userStatus').style.color = userSecurityInfo && userSecurityInfo.status === 'active' ? 'var(--ok)' : 'var(--warn)';
+
+    // Load profile modal data
+    $('#profileName').textContent = currentUser.username;
+    $('#profileEmail').textContent = currentUser.email || 'Not set';
+    $('#profileUsername').textContent = currentUser.username;
+    $('#profileEmailValue').textContent = currentUser.email || 'Not set';
+    $('#profileMemberSince').textContent = new Date(currentUser.created_at).toLocaleDateString();
+    $('#profileStatus').textContent = userSecurityInfo ? userSecurityInfo.status.toUpperCase() : 'ACTIVE';
+    $('#profileStatus').style.color = userSecurityInfo && userSecurityInfo.status === 'active' ? 'var(--ok)' : 'var(--warn)';
+    $('#profileLastLogin').textContent = new Date().toLocaleDateString();
+    $('#profileAvatar').textContent = currentUser.username.charAt(0).toUpperCase();
+
+    // Show warnings if any
+    if (currentUser.warnings && currentUser.warnings.length > 0) {
+      showWarnings(currentUser.warnings);
+    }
+
+    // Load ticket statistics
+    await loadTicketStats();
+    
+    // Add animations
+    addAnimations();
+  } catch (error) {
+    console.error('Failed to load user data:', error);
+  }
+}
+
+/* Add animations to elements */
+function addAnimations() {
+  // Animate wallet section
+  $('#walletSection').classList.add('fade-in');
+  
+  // Animate expandable sections with delay
+  setTimeout(() => {
+    $('#profileSection').classList.add('slide-up');
+  }, 100);
+  
+  setTimeout(() => {
+    $('#subscriptionOverviewSection').classList.add('slide-up');
+  }, 200);
+  
+  setTimeout(() => {
+    $('#ticketsSection').classList.add('slide-up');
+  }, 300);
+  
+  // Add pulse animation to wallet balance
+  if ($('#walletBalance').textContent !== 'PKR 0') {
+    $('#walletBalance').classList.add('pulse');
+  }
+}
+
+/* Show Warnings */
+function showWarnings(warnings) {
+  const banner = $('#warningBanner');
+  const content = $('#warningContent');
+  
+  let warningHTML = '';
+  warnings.forEach((warning, index) => {
+    if (!warning.acknowledged) {
+      const date = new Date(warning.issued_at).toLocaleDateString();
+      warningHTML += `<div style="margin-bottom: 8px;">
+        <strong>Warning ${index + 1}:</strong> ${warning.reason}
+        <div style="font-size: 11px; color: var(--muted);">Issued: ${date}</div>
+      </div>`;
+    }
+  });
+  
+  content.innerHTML = warningHTML;
+  banner.style.display = 'block';
+}
+
+/* Acknowledge Warning */
+$('#acknowledgeWarningBtn').addEventListener('click', async () => {
+  try {
+    const response = await fetch('./acknowledge_warnings.php', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      }
+    });
+    
+    const result = await response.json();
+    
+    if (result.success) {
+      $('#warningBanner').style.display = 'none';
+      toast('Warnings acknowledged', 'success');
+    }
+  } catch (error) {
+    console.error('Failed to acknowledge warnings:', error);
+    toast('Failed to acknowledge warnings', 'error');
+  }
+});
+
+/* Contact Support */
+$('#contactSupportBtn').addEventListener('click', () => {
+  alert('Please contact our support team at support@vvip.com for assistance.');
+});
+
+/* Load Ticket Statistics */
+async function loadTicketStats() {
+  try {
+    const response = await fetch('./get_ticket_stats.php');
+    const result = await response.json();
+
+    if (result.success) {
+      // Update statistics
+      $('#statTotal').textContent = result.stats.total;
+      $('#statActive').textContent = result.stats.active;
+      $('#statExpiring').textContent = result.stats.expiring_soon;
+      $('#statExpired').textContent = result.stats.expired;
+      
+      // Update profile stats
+      $('#profileTotalTickets').textContent = result.stats.total;
+      $('#profileActiveTickets').textContent = result.stats.active;
+      $('#profileTransactions').textContent = result.tickets.length;
+      
+      // Store tickets for filtering
+      allTickets = result.tickets;
+      $('#userTransactions').textContent = result.tickets.length;
+      
+      // Don't display tickets initially - only when section is expanded
+      // We'll handle this in the section expansion logic
+    }
+  } catch (error) {
+    console.error('Failed to load ticket stats:', error);
+  }
+}
+
+/* Display Tickets with Filtering */
+function displayTickets(filter) {
+  const container = $('#ticketsList');
+  
+  let filteredTickets = allTickets;
+  
+  if (filter === 'active') {
+    filteredTickets = allTickets.filter(ticket => 
+      ticket.status === 'active' && new Date(ticket.expiresAt) > new Date()
+    );
+  } else if (filter === 'expired') {
+    filteredTickets = allTickets.filter(ticket => 
+      ticket.status !== 'active' || new Date(ticket.expiresAt) <= new Date()
+    );
+  }
+  
+  if (filteredTickets.length === 0) {
+    let message = '';
+    if (filter === 'all') message = 'No subscriptions yet';
+    else if (filter === 'active') message = 'No active subscriptions';
+    else if (filter === 'expired') message = 'No expired subscriptions';
+    
+    container.innerHTML = `
+      <div class="empty-state">
+        <svg class="empty-icon" viewBox="0 0 24 24" fill="none">
+          <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5.586a1 1 0 0 1 .707.293l5.414 5.414a1 1 0 0 1 .293.707V19a2 2 0 0 1-2 2z" stroke="currentColor" stroke-width="1"/>
+        </svg>
+        <div class="title">${message}</div>
+        <div class="subtitle">${filter === 'active' ? 'Purchase new subscriptions to see them here' : ''}</div>
+      </div>
+    `;
+    return;
+  }
+
+  // Show only 3 tickets in the main view
+  const displayTickets = filteredTickets.slice(0, 3);
+  let html = '';
+  
+  displayTickets.forEach(ticket => {
+    const now = new Date();
+    const expiresAt = new Date(ticket.expiresAt);
+    const isExpired = expiresAt <= now;
+    const daysLeft = Math.ceil((expiresAt - now) / (1000 * 60 * 60 * 24));
+    const isExpiringSoon = !isExpired && daysLeft <= 3;
+    
+    let statusClass = 'status-active';
+    let itemClass = '';
+    
+    if (isExpired) {
+      statusClass = 'status-expired';
+      itemClass = 'expired';
+    } else if (isExpiringSoon) {
+      itemClass = 'expiring';
+    }
+    
+    const createdDate = new Date(ticket.createdAt).toLocaleDateString();
+    const expiryDate = expiresAt.toLocaleDateString();
+    
+    html += `
+      <div class="ticket-item ${itemClass}">
+        <div class="ticket-header">
+          <div class="ticket-id">${ticket.ticket}</div>
+          <div class="ticket-status ${statusClass}">
+            ${isExpired ? 'EXPIRED' : isExpiringSoon ? 'EXPIRING SOON' : 'ACTIVE'}
+          </div>
+        </div>
+        <div class="ticket-details">
+          <div>
+            <div class="ticket-service">${ticket.service.toUpperCase()} Subscription</div>
+            <div class="ticket-date">Created: ${createdDate}</div>
+          </div>
+          <div style="text-align:right">
+            <div class="ticket-expiry">Expires: ${expiryDate}</div>
+            ${!isExpired ? `<div style="font:800 11px Poppins; color:var(--${isExpiringSoon ? 'warn' : 'ok'})">${daysLeft} days left</div>` : ''}
+          </div>
+        </div>
+      </div>
+    `;
+  });
+
+  // Show "show more" message if there are more tickets
+  if (filteredTickets.length > 3) {
+    html += `<div style="text-align:center; padding:10px; color:var(--muted); font:800 12px Poppins;">
+      +${filteredTickets.length - 3} more subscriptions
+    </div>`;
+  }
+
+  container.innerHTML = html;
+}
+
+/* Display Tickets in Modal */
+function displayModalTickets(filter) {
+  const container = $('#ticketsModalList');
+  
+  let filteredTickets = allTickets;
+  
+  if (filter === 'active') {
+    filteredTickets = allTickets.filter(ticket => 
+      ticket.status === 'active' && new Date(ticket.expiresAt) > new Date()
+    );
+  } else if (filter === 'expired') {
+    filteredTickets = allTickets.filter(ticket => 
+      ticket.status !== 'active' || new Date(ticket.expiresAt) <= new Date()
+    );
+  }
+  
+  if (filteredTickets.length === 0) {
+    let message = '';
+    if (filter === 'all') message = 'No subscriptions found';
+    else if (filter === 'active') message = 'No active subscriptions';
+    else if (filter === 'expired') message = 'No expired subscriptions';
+    
+    container.innerHTML = `
+      <div class="empty-state">
+        <svg class="empty-icon" viewBox="0 0 24 24" fill="none">
+          <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5.586a1 1 0 0 1 .707.293l5.414 5.414a1 1 0 0 1 .293.707V19a2 2 0 0 1-2 2z" stroke="currentColor" stroke-width="1"/>
+        </svg>
+        <div class="title">${message}</div>
+        <div class="subtitle">${filter === 'active' ? 'Purchase new subscriptions to see them here' : ''}</div>
+      </div>
+    `;
+    return;
+  }
+
+  let html = '';
+  
+  filteredTickets.forEach(ticket => {
+    const now = new Date();
+    const expiresAt = new Date(ticket.expiresAt);
+    const isExpired = expiresAt <= now;
+    const daysLeft = Math.ceil((expiresAt - now) / (1000 * 60 * 60 * 24));
+    const isExpiringSoon = !isExpired && daysLeft <= 3;
+    
+    let statusClass = 'status-active';
+    let itemClass = '';
+    
+    if (isExpired) {
+      statusClass = 'status-expired';
+      itemClass = 'expired';
+    } else if (isExpiringSoon) {
+      itemClass = 'expiring';
+    }
+    
+    const createdDate = new Date(ticket.createdAt).toLocaleDateString();
+    const expiryDate = expiresAt.toLocaleDateString();
+    
+    html += `
+      <div class="ticket-modal-item ${itemClass}">
+        <div class="ticket-modal-header">
+          <div class="ticket-modal-service">${ticket.service.toUpperCase()} Subscription</div>
+          <div class="ticket-status ${statusClass}">
+            ${isExpired ? 'EXPIRED' : isExpiringSoon ? 'EXPIRING SOON' : 'ACTIVE'}
+          </div>
+        </div>
+        <div class="ticket-modal-details">
+          <div class="ticket-modal-detail">
+            <div class="ticket-modal-label">Ticket ID</div>
+            <div class="ticket-modal-value">${ticket.ticket}</div>
+          </div>
+          <div class="ticket-modal-detail">
+            <div class="ticket-modal-label">Created</div>
+            <div class="ticket-modal-value">${createdDate}</div>
+          </div>
+          <div class="ticket-modal-detail">
+            <div class="ticket-modal-label">Expires</div>
+            <div class="ticket-modal-value">${expiryDate}</div>
+          </div>
+          <div class="ticket-modal-detail">
+            <div class="ticket-modal-label">Status</div>
+            <div class="ticket-modal-value" style="color:var(--${isExpired ? 'err' : isExpiringSoon ? 'warn' : 'ok'})">
+              ${isExpired ? 'Expired' : isExpiringSoon ? 'Expiring Soon' : 'Active'}
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  });
+
+  container.innerHTML = html;
+}
+
+/* Expandable Section Functionality */
+$$('.section-card-header').forEach(header => {
+  header.addEventListener('click', () => {
+    const section = header.closest('.section-card');
+    const wasExpanded = section.classList.contains('expanded');
+    section.classList.toggle('expanded');
+    
+    // If we're expanding the tickets section and it wasn't expanded before, load tickets
+    if (section.id === 'ticketsSection' && !wasExpanded && section.classList.contains('expanded')) {
+      displayTickets('all');
+    }
+  });
+});
+
+/* Modal Functionality */
+function openModal(modalId) {
+  $(modalId).classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(modalId) {
+  $(modalId).classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+// Profile Modal
+$('#viewFullProfileBtn').addEventListener('click', () => {
+  openModal('#profileModal');
+});
+
+$('#closeProfileModal').addEventListener('click', () => {
+  closeModal('#profileModal');
+});
+
+// Tickets Modal
+$('#viewAllTicketsBtn').addEventListener('click', () => {
+  // Display active tickets by default in modal
+  displayModalTickets('active');
+  openModal('#ticketsModal');
+});
+
+$('#closeTicketsModal').addEventListener('click', () => {
+  closeModal('#ticketsModal');
+});
+
+// Close modals when clicking outside content
+$$('.modal-sheet').forEach(modal => {
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) {
+      closeModal(`#${modal.id}`);
+    }
+  });
+});
+
+/* Ticket Filtering */
+$$('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    $$('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.getAttribute('data-filter');
+    displayTickets(filter);
+    displayModalTickets(filter);
+  });
+});
+
+/* Copy Wallet Number */
+$('#copyWalletNumber').addEventListener('click', () => {
+  const walletNumber = $('#walletNumber').textContent;
+  navigator.clipboard.writeText(walletNumber);
+  
+  // Show feedback
+  const originalText = $('#copyWalletNumber').textContent;
+  $('#copyWalletNumber').textContent = 'COPIED!';
+  $('#copyWalletNumber').style.background = 'var(--ok)';
+  $('#copyWalletNumber').style.color = '#fff';
+  
+  setTimeout(() => {
+    $('#copyWalletNumber').textContent = originalText;
+    $('#copyWalletNumber').style.background = '';
+    $('#copyWalletNumber').style.color = '';
+  }, 2000);
+});
+
+/* Wallet Balance Click - Redirect to Wallet */
+$('#walletSection').addEventListener('click', () => {
+  window.location.href = 'wallet.html';
+});
+
+/* Bottom nav */
+$('#bnav').addEventListener('click', e => { 
+  const btn = e.target.closest('button.item');
+  if (!btn) return;
+  
+  document.querySelectorAll('.bnav .item').forEach(x => x.classList.remove('active'));
+  btn.classList.add('active');
+  
+  const href = btn.getAttribute('data-href');
+  if (href && !window.location.pathname.endsWith(href)) {
+    window.location.href = href;
+  }
+});
+
+/* Logout */
+async function logout() {
+  try {
+    const response = await fetch('./logout.php');
+    const result = await response.json();
+    
+    if (result.success) {
+      window.location.href = 'login.html';
+    }
+  } catch (error) {
+    console.error('Logout failed:', error);
+    window.location.href = 'login.html';
+  }
+}
+
+$('#logoutBtn').addEventListener('click', logout);
+
+/* Helper Functions */
+function toast(msg, type = '') {
+  const d = document.createElement('div');
+  d.className = `toast ${type}`;
+  d.textContent = msg;
+  document.body.appendChild(d);
+  
+  setTimeout(() => d.classList.add('show'), 10);
+  
+  setTimeout(() => {
+    d.classList.remove('show');
+    setTimeout(() => d.remove(), 300);
+  }, 2800);
+}
+
+// Add toast styles (already in CSS)
+
+// Periodic session validation
+function startSessionMonitor() {
+  setInterval(async () => {
+    if (window.location.pathname.includes('accounts.html') && currentUser) {
+      try {
+        const response = await fetch('./check_auth.php');
+        const result = await response.json();
+        if (!result.valid) {
+          window.location.href = 'login.html?session=expired';
+        }
+      } catch (error) {
+        console.error('Session check failed:', error);
+      }
+    }
+  }, 300000); // 5 minutes
+}
+
+// Start session monitoring
+startSessionMonitor();
+</script>
+</body>
+</html>

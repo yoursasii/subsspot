@@ -1,0 +1,33 @@
+{
+    "123456789120": {
+        "status": "used",
+        "ts": "2025-09-28T11:37:16+00:00"
+    },
+    "123456780904": {
+        "status": "used",
+        "ts": "2025-09-28T14:10:50+00:00"
+    },
+    "123456778913": {
+        "status": "used",
+        "ts": "2025-10-01T19:40:36+00:00",
+        "type": "wallet_recharge",
+        "amount": 500,
+        "username": "asadkayani"
+    },
+    "123456780903": {
+        "status": "pending_approval",
+        "ts": "2025-10-06T16:15:45+00:00",
+        "type": "wallet_recharge",
+        "amount": 500,
+        "username": "asadkayani",
+        "approval_id": "APP_68e3eb315533d"
+    },
+    "123456780900": {
+        "status": "used",
+        "ts": "2025-10-08T11:22:17+00:00",
+        "type": "wallet_recharge",
+        "amount": 500,
+        "username": "asadkayani",
+        "approved_by": "admin"
+    }
+}

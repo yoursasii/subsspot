@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Elite Redemption Wallet | Subscription Spot</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  
+  <!-- Prevent browser caching (good for dynamic wallet data) -->
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+
+  <meta name="theme-color" content="#090807"/>
+
+  <!-- ====== FAVICON ====== -->
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" href="https://i.ibb.co/r2MZCh7x/Black-White-and-Yellow-Bold-Sports-Club-Logo-20251009-183712-0000.png" sizes="48x48" />
+  <link rel="apple-touch-icon" href="https://i.ibb.co/r2MZCh7x/Black-White-and-Yellow-Bold-Sports-Club-Logo-20251009-183712-0000.png" />
+  <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#facc15" />
+
+  <!-- ====== SEO & SOCIAL META ====== -->
+  <meta name="description" content="Access your Elite Redemption Wallet on Subscription Spot. Manage balances, view transaction history, and redeem services securely. Instant access and 24/7 reliability.">
+  <meta property="og:title" content="Elite Redemption Wallet | Subscription Spot">
+  <meta property="og:description" content="Access your Elite Redemption Wallet on Subscription Spot. Manage balances, view transaction history, and redeem services securely. Instant access and 24/7 reliability.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#090807; --card:#11100e; --ink:#fff; --muted:#d7ccb6;
+    --bd:#2a261d; --gold:#facc15; --ring:rgba(250,204,21,.22);
+    --ok:#16a34a; --err:#ef4444; --warn:#f59e0b; --pri:#1d4ed8;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 600px at 85% -10%, rgba(250,204,21,.12) 0%, rgba(0,0,0,0) 40%),
+      radial-gradient(900px 450px at -5% 0%, rgba(29,78,216,.18) 0%, rgba(0,0,0,0) 45%),
+      var(--bg);
+    color:var(--ink);
+    font-family:Poppins,system-ui,Arial;
+    touch-action: pan-y manipulation;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:860px;margin:0 auto;padding:0 12px calc(env(safe-area-inset-bottom) + 110px)}
+
+  /* Header */
+  header.hdr{position:sticky;top:0;z-index:9000;border-bottom:1px solid var(--bd);background:linear-gradient(180deg, rgba(0,0,0,.6), rgba(0,0,0,.2));-webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px)}
+  .nav{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:6px;padding:6px 10px}
+  .brand{display:flex;align-items:center;gap:8px}
+  .brand .logo{width:22px;height:22px;border-radius:7px;background:conic-gradient(from 220deg,#1d4ed8,#16a34a,#facc15,#1d4ed8);box-shadow:0 0 0 2px #000 inset,0 6px 16px rgba(0,0,0,.45)}
+  .brand b{font:900 16px/1 Poppins;letter-spacing:.2px}
+  .sp{flex:1}
+  .ico-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;border:1px solid var(--bd);background:rgba(255,255,255,.06);color:#fff;transition:all 0.2s ease}
+  .ico-btn:hover{background:rgba(255,255,255,.1);transform:translateY(-1px)}
+
+  /* Login overlay - REMOVED */
+  /* Security Banner Styles */
+  .security-banner {
+    background: linear-gradient(135deg, rgba(245,158,11,.15), rgba(245,158,11,.05));
+    border: 1px solid rgba(245,158,11,.3);
+    border-radius: 14px;
+    padding: 16px;
+    margin: 15px 0;
+  }
+  .security-banner.banned {
+    background: linear-gradient(135deg, rgba(239,68,68,.15), rgba(239,68,68,.05));
+    border: 1px solid rgba(239,68,68,.3);
+  }
+  .security-banner.suspended {
+    background: linear-gradient(135deg, rgba(245,158,11,.15), rgba(245,158,11,.05));
+    border: 1px solid rgba(245,158,11,.3);
+  }
+  .security-banner.held {
+    background: linear-gradient(135deg, rgba(59,130,246,.15), rgba(59,130,246,.05));
+    border: 1px solid rgba(59,130,246,.3);
+  }
+  .security-banner.guest {
+    background: linear-gradient(135deg, rgba(59,130,246,.15), rgba(59,130,246,.05));
+    border: 1px solid rgba(59,130,246,.3);
+  }
+  .warning-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .warning-icon {
+    color: var(--warn);
+  }
+  .security-banner.banned .warning-icon {
+    color: var(--err);
+  }
+  .security-banner.held .warning-icon,
+  .security-banner.guest .warning-icon {
+    color: var(--pri);
+  }
+  .warning-title {
+    font: 900 14px Poppins;
+    color: var(--warn);
+  }
+  .security-banner.banned .warning-title {
+    color: var(--err);
+  }
+  .security-banner.held .warning-title,
+  .security-banner.guest .warning-title {
+    color: var(--pri);
+  }
+  .warning-content {
+    font: 600 12px Poppins;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+  .warning-action {
+    margin-top: 10px;
+  }
+  .warning-action .btn {
+    width: auto;
+    padding: 8px 16px;
+    font-size: 12px;
+  }
+
+  /* Main content */
+  .hero{margin:20px 0 15px}
+  h1{margin:8px 0 4px;font:900 22px/1.15 Poppins}
+  p.mut{color:var(--muted);margin:0;font-weight:800;font-size:13px}
+
+  .card{background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01)); border:1px solid var(--bd); border-radius:18px;margin:15px 0}
+  .pane{padding:18px}
+  
+  /* Wallet Header */
+  .wallet-header{text-align:center; padding:20px 0}
+  .wallet-amount{font:900 42px Poppins; color:var(--gold); margin:10px 0; transition: color 0.3s ease;}
+  .wallet-number{font:900 16px Poppins; color:var(--muted); letter-spacing:1px}
+  
+  /* Quick Actions */
+  .quick-actions{display:grid; grid-template-columns: repeat(3, 1fr); gap:12px; margin:20px 0}
+  .action-btn{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; padding:15px; border-radius:14px; background:rgba(255,255,255,.05); border:1px solid var(--bd); color:#fff; transition:all 0.2s ease; cursor:pointer}
+  .action-btn:hover{transform:translateY(-2px); background:rgba(255,255,255,.08)}
+  .action-btn:disabled{opacity:0.5; cursor:not-allowed; transform:none}
+  .action-btn:disabled:hover{transform:none; background:rgba(255,255,255,.05)}
+  .action-btn svg{width:24px;height:24px; stroke:currentColor}
+  .action-label{font:900 12px Poppins; text-align: center;}
+  
+  /* UPDATED: Modern Transaction History with Advanced Arrow Icons */
+  .transaction-item{display:flex; align-items:center; gap:12px; padding:12px 0; border-bottom:1px solid rgba(255,255,255,.1)}
+  .transaction-item:last-child{border-bottom:none}
+  .transaction-icon{width:42px;height:42px; border-radius:12px; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden}
+  .transaction-icon::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(135deg, rgba(255,255,255,.1), rgba(255,255,255,.05));opacity:0;transition:opacity 0.3s ease}
+  .transaction-icon:hover::before{opacity:1}
+  .transaction-icon.recharge{background:linear-gradient(135deg,#22c55e,#16a34a);box-shadow:0 4px 12px rgba(34,197,94,.3)}
+  .transaction-icon.payment{background:linear-gradient(135deg,#ef4444,#dc2626);box-shadow:0 4px 12px rgba(239,68,68,.3)}
+  .transaction-icon.transfer{background:linear-gradient(135deg,#3b82f6,#1d4ed8);box-shadow:0 4px 12px rgba(59,130,246,.3)}
+  .transaction-icon.receive{background:linear-gradient(135deg,#f59e0b,#facc15);box-shadow:0 4px 12px rgba(245,158,11,.3)}
+  .transaction-icon.service{background:linear-gradient(135deg,#8b5cf6,#7c3aed);box-shadow:0 4px 12px rgba(139,92,246,.3)}
+  .transaction-info{flex:1}
+  .transaction-title{font:900 14px Poppins; margin:0 0 2px}
+  .transaction-desc{font:600 11px Poppins; color:var(--muted); margin:0}
+  .transaction-amount{font:900 14px Poppins; text-align:right}
+  .amount-positive{color:var(--ok)}
+  .amount-negative{color:var(--err)}
+  
+  /* Buttons */
+  .btn{position:relative;display:inline-flex;align-items:center;gap:10px;justify-content:center;padding:12px 16px;border-radius:14px;border:1px solid var(--bd);background:rgba(255,255,255,.06);font:900 13px/1 Poppins;color:#fff;min-height:44px;text-transform:uppercase;letter-spacing:.35px;transition:all 0.2s ease;cursor:pointer;width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 5px 15px rgba(0,0,0,.2)}
+  .btn:active{transform:translateY(0)}
+  .btn:disabled{opacity:0.5; cursor:not-allowed; transform:none}
+  .btn:disabled:hover{transform:none; box-shadow:none}
+  .btn.pri{background:linear-gradient(90deg,#3b82f6,#22c55e);border:0;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+  .btn.pri:hover{box-shadow:0 10px 25px rgba(59,130,246,.3)}
+  .btn.pri:disabled{background:rgba(255,255,255,.1); box-shadow:none}
+  
+  /* Bottom nav */
+  nav.bnav{position:fixed;bottom:0;left:0;right:0;z-index:9500;display:flex;align-items:center;justify-content:space-around;gap:4px;background:rgba(10,10,10,.85);backdrop-filter:blur(14px);border-top:1px solid var(--bd);padding:8px max(10px, env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-right))}
+  .bnav .item{appearance:none;border:0;background:transparent;flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 6px;border-radius:14px;color:#fff;transition:all 0.2s ease}
+  .bnav .item svg{width:22px;height:22px;stroke:currentColor;transition:all 0.2s ease}
+  .bnav .lbl{font:900 11px Poppins}
+  .bnav .item.active{color:#fff;background:radial-gradient(60% 100% at 50% 0%, rgba(59,130,246,.25), transparent 60%), radial-gradient(60% 100% at 50% 100%, rgba(34,197,94,.25), transparent 60%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06), 0 8px 26px rgba(0,0,0,.35)}
+  .bnav .item.active::after{content:"";width:22px;height:3px;border-radius:3px;background:#fff}
+  .bnav .item:hover{background:rgba(255,255,255,.1)}
+  
+  /* Sheet Styles */
+  .sheet{position:fixed;top:0;left:0;right:0;bottom:0;z-index:11000;background:var(--bg);display:none;flex-direction:column;animation:slideUp 0.3s ease}
+  .sheet.active{display:flex}
+  @keyframes slideUp{from{transform:translateY(100%)} to{transform:translateY(0)}}
+  .sheet-header{display:flex;align-items:center;gap:12px;padding:10px 15px;border-bottom:1px solid var(--bd);background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .sheet-back{background:none;border:none;color:var(--ink);font-size:20px;cursor:pointer;padding:5px}
+  .sheet-title{font:900 18px Poppins;margin:0}
+  .sheet-content{flex:1;overflow-y:auto;padding:15px}
+
+  /* Inputs */
+  .inp{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--bd);background:#141311;color:#fff;font:900 13px Poppins;transition:all 0.2s ease}
+  .inp:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 2px rgba(250,204,21,.15)}
+  .inp:disabled{opacity:0.5; cursor:not-allowed}
+
+  /* Toast Messages */
+  .toast{position:fixed;bottom:88px;left:50%;transform:translateX(-50%) translateY(20px);background:rgba(0,0,0,.9);border:1px solid var(--bd);color:#fff;padding:12px 16px;border-radius:14px;z-index:14000;max-width:92vw;text-align:center;font-weight:900;opacity:0;transition:all 0.3s ease;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+  .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+  .toast.success{background:var(--ok);border-color:rgba(22,163,74,.5);}
+  .toast.error{background:var(--err);border-color:rgba(239,68,68,.5);}
+  .toast.warning{background:var(--warn);border-color:rgba(245,158,11,.5);}
+
+  /* Drag & Drop upload */
+  .drop{position:relative;border:2px dashed rgba(255,255,255,.25);border-radius:16px;padding:16px;text-align:center;background:rgba(255,255,255,.05);color:#fff;transition:all 0.2s ease}
+  .drop:hover{background:rgba(255,255,255,.08)}
+  .drop.active{border-color:var(--gold);box-shadow:0 0 0 3px rgba(250,204,21,.15) inset}
+  .drop input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+  .drop .ph{font:900 13px Poppins;margin:3px 0 6px}
+  .drop .hint{color:var(--muted);font:800 11px Poppins}
+  .prev{margin-top:8px;display:none}
+  .prev img{max-width:100%;border-radius:12px;border:1px solid var(--bd);display:block}
+
+  /* Financial Assistant */
+    .assistant-content {
+        padding: 10px;
+    }
+    #assistantResult {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 12px;
+        padding: 15px;
+        margin-top: 15px;
+        min-height: 200px;
+        white-space: pre-wrap;
+        line-height: 1.6;
+        font-size: 14px;
+        color: var(--muted);
+    }
+    .loading-spinner {
+        border: 4px solid rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        border-top: 4px solid var(--gold);
+        width: 40px;
+        height: 40px;
+        animation: spin 1s linear infinite;
+        margin: 40px auto;
+    }
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+</style>
+</head>
+<body>
+<!-- Loading Screen - Hidden by default -->
+<div class="login-overlay" id="loadingOverlay" style="display: none;">
+  <div class="login-card">
+    <div class="login-icon">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="login-title">Loading...</div>
+    <div class="login-text">Checking authentication</div>
+  </div>
+</div>
+
+<!-- REMOVED: Login Required Overlay -->
+
+<header class="hdr">
+  <div class="nav">
+    <div class="brand">
+      <div class="logo">
+        <svg viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="2"/>
+          <path d="M20 12v8m0 0v8m0-8h8m-8 0h-8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <b>My Account</b>
+    </div>
+    <div class="sp"></div>
+    <button class="ico-btn" id="logoutBtn" title="Logout">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <polyline points="16 17 21 12 16 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="21" y1="12" x2="9" y2="12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- Guest Banner will be inserted here for non-logged in users -->
+  
+  <section class="hero">
+    <h1>Wallet Dashboard</h1>
+    <p class="mut">Manage your VVIP wallet and transactions</p>
+  </section>
+
+  <!-- Wallet Balance -->
+  <div class="card">
+    <div class="pane">
+      <div class="wallet-header">
+        <div class="wallet-amount" id="walletBalance">PKR 0</div>
+        <div class="wallet-number" id="walletNumber">WAL-GUEST</div>
+        <div style="font:800 12px Poppins; color:var(--muted); margin-top:8px">Available Balance</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="quick-actions">
+    <button class="action-btn" id="rechargeBtn">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83" stroke-width="2"/>
+      </svg>
+      <span class="action-label">Recharge</span>
+    </button>
+    <button class="action-btn" id="transferBtn">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M12 5v14m0 0l-4-4m4 4l4-4" stroke-width="2"/>
+      </svg>
+      <span class="action-label">Transfer</span>
+    </button>
+     <button class="action-btn" id="assistantBtn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/></svg>
+        <span class="action-label">Financial Assistant</span>
+    </button>
+  </div>
+
+  <!-- Recent Transactions -->
+  <div class="card">
+    <div class="pane">
+      <div class="section-title" style="display:flex;align-items:center;gap:8px;margin:0 0 15px 0;font:900 16px Poppins">
+        <svg viewBox="0 0 24 24" fill="none" style="width:18px;height:18px">
+          <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5.586a1 1 0 0 1 .707.293l5.414 5.414a1 1 0 0 1 .293.707V19a2 2 0 0 1-2 2z" stroke="currentColor" stroke-width="2"/>
+        </svg>
+        Recent Transactions
+      </div>
+      <div id="transactionsList">
+        <div style="text-align:center; padding:20px; color:var(--muted);">
+          <div style="font:600 14px Poppins;">Login to view your transactions</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Recharge Sheet -->
+<div class="sheet" id="rechargeSheet">
+  <div class="sheet-header">
+    <button class="sheet-back" data-sheet="rechargeSheet">←</button>
+    <div class="sheet-title">Recharge Wallet</div>
+  </div>
+  <div class="sheet-content">
+    <div class="card">
+      <div class="pane">
+        <label for="rechargeAmount">Amount (PKR)</label>
+        <input class="inp" id="rechargeAmount" placeholder="Enter amount" inputmode="numeric" type="number" min="100" />
+        
+        <label for="rechargeTxn" style="margin-top:15px">Transaction ID</label>
+        <input class="inp" id="rechargeTxn" placeholder="Payment transaction ID" inputmode="numeric" />
+        
+        <label for="rechargeImage" style="margin-top:15px">Receipt Image</label>
+        <div class="drop" id="rechargeDrop">
+          <input type="file" id="rechargeImage" accept="image/*">
+          <div class="ph">Upload payment receipt</div>
+          <div class="hint">JPG/PNG/WEBP, ≤ 8 MB</div>
+          <div class="prev" id="rechargePrev"><img id="rechargePreview" alt="preview" /></div>
+        </div>
+        
+        <button class="btn pri" id="submitRecharge" style="margin-top:20px">Verify & Recharge</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Transfer Sheet -->
+<div class="sheet" id="transferSheet">
+  <div class="sheet-header">
+    <button class="sheet-back" data-sheet="transferSheet">←</button>
+    <div class="sheet-title">Transfer Credits</div>
+  </div>
+  <div class="sheet-content">
+    <div class="card">
+      <div class="pane">
+        <label for="targetWallet">Recipient Wallet Number</label>
+        <input class="inp" id="targetWallet" placeholder="WAL-XXXXXX" />
+        
+        <label for="transferAmount" style="margin-top:15px">Amount (PKR)</label>
+        <input class="inp" id="transferAmount" placeholder="Enter amount" inputmode="numeric" type="number" min="10" />
+        
+        <div style="margin:15px 0; padding:12px; background:rgba(255,255,255,.05); border-radius:12px">
+          <div style="font:900 12px Poppins; color:var(--muted)">Current Balance</div>
+          <div style="font:900 18px Poppins; color:var(--gold)" id="transferBalance">PKR 0</div>
+        </div>
+        
+        <button class="btn pri" id="submitTransfer" style="margin-top:10px">Transfer Now</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Financial Assistant Sheet -->
+<div class="sheet" id="assistantSheet">
+    <div class="sheet-header">
+        <button class="sheet-back" data-sheet="assistantSheet">←</button>
+        <div class="sheet-title">✨ Financial Assistant</div>
+    </div>
+    <div class="sheet-content assistant-content">
+        <p class="mut">Get personalized insights on your spending and savings tips based on your transaction history.</p>
+        <button class="btn pri" id="generateReportBtn" style="margin-top:10px;">✨ Generate Analysis</button>
+        <div id="assistantResult">
+            Click the button above to generate your financial report.
+        </div>
+    </div>
+</div>
+
+
+<!-- Bottom Nav -->
+<nav class="bnav" id="bnav">
+  <button class="item" data-href="./index.html" type="button" aria-label="Home">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l9-8 9 8v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+    <span class="lbl">Home</span>
+  </button>
+  <button class="item" data-href="./verify.html" type="button" aria-label="Verify">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" stroke-width="2"/><path d="M12 6v6l4 2" stroke-width="2"/></svg>
+    <span class="lbl">Verify</span>
+  </button>
+  <button class="item" data-href="./redeem.html" type="button" aria-label="Redeem">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 12h14" stroke-width="2"/></svg>
+    <span class="lbl">Redeem</span>
+  </button>
+   <button class="item" data-href="./info.html" type="button" aria-label="Info">
+    <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke-width="2"/><path d="M12 8h.01M11 12h1v4h1" stroke-width="2"/></svg>
+    <span class="lbl">Info</span>
+  </button>
+  <button class="item active" data-href="./wallet.html" type="button" aria-label="Wallet">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M21 12V7H5a2 2 0 0 1-2-2 2 2 0 0 1 2-2h14v4"/>
+      <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/>
+      <path d="M18 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/>
+    </svg>
+    <span class="lbl">Wallet</span>
+  </button>
+  <button class="item" data-href="./accounts.html" type="button" aria-label="Account">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    <span class="lbl">Account</span>
+  </button>
+</nav>
+
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+
+let userTransactions = [];
+
+// Persistent session management functions
+function storePersistentData(data) {
+  // localStorage survives browser restarts
+  localStorage.setItem('user_data', JSON.stringify({
+    username: data.username,
+    last_login: Date.now(),
+    persistent_token: data.persistent_token,
+    session_data: data.session_data
+  }));
+  
+  // sessionStorage for current session only
+  sessionStorage.setItem('current_session', JSON.stringify({
+    user: data.user,
+    session_id: data.session_id
+  }));
+}
+
+function getPersistentData() {
+  const data = localStorage.getItem('user_data');
+  return data ? JSON.parse(data) : null;
+}
+
+function clearPersistentData() {
+  localStorage.removeItem('user_data');
+  sessionStorage.removeItem('current_session');
+  localStorage.removeItem('last_login');
+  localStorage.removeItem('username');
+}
+
+// Enhanced session validation with auto-restore
+async function validateSession() {
+  try {
+    // First try normal session validation
+    const response = await fetch('./validate_session.php');
+    const result = await response.json();
+    
+    // If session is invalid but we have persistent token, try to restore
+    if (!result.valid && result.can_restore !== false) {
+      const persistentData = getPersistentData();
+      if (persistentData && persistentData.persistent_token) {
+        console.log('Attempting to restore session from persistent token...');
+        
+        // Try to restore session using persistent token
+        const restoreResponse = await fetch(`./validate_session.php?persistent_token=${persistentData.persistent_token}`);
+        const restoreResult = await restoreResponse.json();
+        
+        if (restoreResult.valid) {
+          console.log('Session restored successfully!');
+          // Update local storage with restored session info
+          storePersistentData({
+            username: persistentData.username,
+            last_login: Date.now(),
+            persistent_token: persistentData.persistent_token,
+            user: restoreResult.user,
+            session_id: restoreResult.session_id,
+            session_data: {
+              logged_in_at: new Date().toISOString(),
+              persistent: true,
+              restored: true
+            }
+          });
+          return restoreResult;
+        } else {
+          console.log('Failed to restore session');
+          clearPersistentData();
+        }
+      }
+    }
+    
+    return result;
+  } catch (error) {
+    console.error('Session validation error:', error);
+    return { valid: false };
+  }
+}
+
+// Auto-restore session on page load
+async function autoRestoreSession() {
+  const persistentData = getPersistentData();
+  
+  if (persistentData && persistentData.persistent_token) {
+    console.log('Auto-restoring session...');
+    
+    // Check if we already have a valid session
+    const sessionCheck = await validateSession();
+    if (!sessionCheck.valid) {
+      // Try to restore using persistent token
+      const restoreResponse = await fetch(`./validate_session.php?persistent_token=${persistentData.persistent_token}`);
+      const restoreResult = await restoreResponse.json();
+      
+      if (restoreResult.valid) {
+        console.log('Auto-restore successful!');
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+/* Enhanced Authentication Check - MODIFIED: No full-screen loader */
+let currentUser = null;
+let authChecked = false;
+let walletData = null;
+let currentWalletHeld = false;
+let currentAccountStatus = 'active';
+let currentSuspensionReason = '';
+let currentBanReason = '';
+
+async function checkAuth() {
+  // The loading overlay is now removed from here to prevent blocking the UI
+  try {
+    const result = await validateSession();
+    
+    if (result.valid) {
+      currentUser = result.user;
+      authChecked = true;
+      return true;
+    } else {
+      currentUser = null;
+      authChecked = true;
+      // Show guest banner instead of login popup
+      showGuestBanner();
+      return false;
+    }
+  } catch (error) {
+    console.error('Auth check failed:', error);
+    currentUser = null;
+    authChecked = true;
+    // Show guest banner instead of login popup
+    showGuestBanner();
+    return false;
+  }
+}
+
+// Show guest banner for non-logged in users
+function showGuestBanner() {
+  // Remove existing banner if any
+  const existingBanner = document.querySelector('.security-banner.guest');
+  if (existingBanner) {
+    existingBanner.remove();
+  }
+  
+  const bannerHTML = `
+    <div class="warning-header">
+      <svg class="warning-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:20px;height:20px">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+      </svg>
+      <div class="warning-title">Login Required</div>
+    </div>
+    <div class="warning-content">
+      You need to be logged in to recharge, transfer funds, or view your transaction history. Guest users can only view the wallet interface.
+    </div>
+    <div class="warning-action">
+      <button class="btn pri" id="guestLoginBtn" style="width: auto; padding: 8px 16px; font-size: 12px;">Login to Your Account</button>
+    </div>
+  `;
+  
+  const banner = document.createElement('div');
+  banner.className = 'security-banner guest';
+  banner.style.margin = '15px 0';
+  banner.innerHTML = bannerHTML;
+  
+  // Insert at the top of the main content (after header, before hero)
+  const wrap = document.querySelector('.wrap');
+  const hero = document.querySelector('.hero');
+  wrap.insertBefore(banner, hero);
+  
+  // Add event listener to login button
+  setTimeout(() => {
+    const loginBtn = $('#guestLoginBtn');
+    if (loginBtn) {
+      loginBtn.addEventListener('click', () => {
+        window.location.href = 'login.html';
+      });
+    }
+  }, 100);
+}
+
+// Check auth immediately with auto-restore
+document.addEventListener('DOMContentLoaded', function() {
+  autoRestoreSession().then((restored) => {
+    if (restored) {
+      console.log('Session restored, checking auth...');
+    }
+    checkAuth();
+  });
+});
+
+/* Sheet Navigation */
+function openSheet(sheetId) {
+  const sheet = $(`#${sheetId}`);
+  if (!sheet) return;
+  sheet.classList.add('active');
+}
+
+function closeSheet(sheetId) {
+  const sheet = $(`#${sheetId}`);
+  if (!sheet) return;
+  sheet.classList.remove('active');
+}
+
+// Back button handlers
+$$('.sheet-back').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const sheetId = btn.getAttribute('data-sheet');
+    closeSheet(sheetId);
+  });
+});
+
+/* Bottom nav */
+$('#bnav').addEventListener('click', e => { 
+  const btn = e.target.closest('button.item');
+  if (!btn) return;
+  
+  document.querySelectorAll('.bnav .item').forEach(x => x.classList.remove('active'));
+  btn.classList.add('active');
+  
+  const href = btn.getAttribute('data-href');
+  if (href && !window.location.pathname.endsWith(href)) {
+    window.location.href = href;
+  }
+});
+
+/* Load Wallet Data - MODIFIED: Handle guest users and balance colors */
+async function loadWalletData() {
+  const isAuthenticated = await checkAuth();
+  const balanceEl = $('#walletBalance');
+  
+  if (!isAuthenticated) {
+    // Guest user - show 0 balance and guest wallet
+    balanceEl.textContent = `PKR 0`;
+    balanceEl.style.color = 'var(--err)'; // Set color to red for 0 balance
+    $('#walletNumber').textContent = 'WAL-GUEST';
+    $('#transferBalance').textContent = `PKR 0`;
+    
+    // Show guest transactions message
+    $('#transactionsList').innerHTML = `
+      <div style="text-align:center; padding:40px 20px; color:var(--muted);">
+        <svg viewBox="0 0 24 24" fill="none" style="width:60px;height:60px;margin-bottom:16px;opacity:0.5">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" stroke-width="1"/>
+        </svg>
+        <div style="font:600 16px Poppins; margin-bottom:8px;">Login Required</div>
+        <div style="font:500 13px Poppins; opacity:0.7;">Please login to view your transaction history</div>
+      </div>
+    `;
+    return;
+  }
+
+  try {
+    const response = await fetch('./get_wallet.php');
+    const result = await response.json();
+
+    if (result.success) {
+      walletData = result.wallet;
+      currentWalletHeld = result.wallet_held || false;
+      currentAccountStatus = result.account_status || 'active';
+      currentSuspensionReason = result.suspension_reason || '';
+      currentBanReason = result.ban_reason || '';
+      
+      const balance = result.wallet.balance;
+
+      // Update wallet display and color
+      balanceEl.textContent = `PKR ${balance.toLocaleString()}`;
+      if (balance < 100) {
+        balanceEl.style.color = 'var(--err)'; // Red
+      } else if (balance > 500) {
+        balanceEl.style.color = 'var(--ok)'; // Green
+      } else {
+        balanceEl.style.color = 'var(--gold)'; // Default color (mid-range)
+      }
+
+      $('#walletNumber').textContent = result.wallet.wallet_number;
+      $('#transferBalance').textContent = `PKR ${balance.toLocaleString()}`;
+      
+      // Disable actions if wallet is held or account is suspended/banned
+      if (currentWalletHeld || currentAccountStatus !== 'active') {
+        disableWalletActions();
+      }
+      
+      // Load transactions
+      await loadTransactions();
+    }
+  } catch (error) {
+    console.error('Failed to load wallet data:', error);
+  }
+}
+
+/* Disable wallet actions when wallet is held or account is suspended/banned */
+function disableWalletActions() {
+  // Disable recharge button
+  const rechargeBtn = $('#rechargeBtn');
+  if (rechargeBtn) {
+    rechargeBtn.disabled = true;
+    rechargeBtn.style.opacity = '0.5';
+    rechargeBtn.style.cursor = 'not-allowed';
+    
+    if (currentWalletHeld) {
+      rechargeBtn.innerHTML = `
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+        <span class="action-label">WALLET HELD</span>
+      `;
+    } else if (currentAccountStatus === 'suspended') {
+      rechargeBtn.innerHTML = `
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+        <span class="action-label">ACCOUNT SUSPENDED</span>
+      `;
+    } else if (currentAccountStatus === 'banned') {
+      rechargeBtn.innerHTML = `
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+        <span class="action-label">ACCOUNT BANNED</span>
+      `;
+    }
+  }
+  
+  // Disable transfer button
+  const transferBtn = $('#transferBtn');
+  if (transferBtn) {
+    transferBtn.disabled = true;
+    transferBtn.style.opacity = '0.5';
+    transferBtn.style.cursor = 'not-allowed';
+    
+    if (currentWalletHeld) {
+      transferBtn.innerHTML = `
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+        <span class="action-label">WALLET HELD</span>
+      `;
+    } else if (currentAccountStatus === 'suspended') {
+      transferBtn.innerHTML = `
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+        <span class="action-label">ACCOUNT SUSPENDED</span>
+      `;
+    } else if (currentAccountStatus === 'banned') {
+      transferBtn.innerHTML = `
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+        <span class="action-label">ACCOUNT BANNED</span>
+      `;
+    }
+  }
+  
+  // Show security banner
+  showSecurityBanner();
+}
+
+// Show security banner for held wallet or suspended/banned account
+function showSecurityBanner() {
+  // Remove existing banner if any
+  const existingBanner = document.querySelector('.security-banner:not(.guest)');
+  if (existingBanner) {
+    existingBanner.remove();
+  }
+  
+  let bannerHTML = '';
+  let bannerClass = '';
+  
+  if (currentAccountStatus === 'banned') {
+    bannerHTML = `
+      <div class="warning-header">
+        <svg class="warning-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:20px;height:20px">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        <div class="warning-title">Account Banned</div>
+      </div>
+      <div class="warning-content">
+        Your account has been permanently banned. Reason: ${currentBanReason || 'Violation of terms'}. You cannot make any transactions.
+      </div>
+    `;
+    bannerClass = 'security-banner banned';
+  } else if (currentAccountStatus === 'suspended') {
+    bannerHTML = `
+      <div class="warning-header">
+        <svg class="warning-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:20px;height:20px">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        <div class="warning-title">Account Suspended</div>
+      </div>
+      <div class="warning-content">
+        Your account is temporarily suspended. Reason: ${currentSuspensionReason || 'Security concerns'}. You cannot make any transactions until the suspension is lifted.
+      </div>
+    `;
+    bannerClass = 'security-banner suspended';
+  } else if (currentWalletHeld) {
+    bannerHTML = `
+      <div class="warning-header">
+        <svg class="warning-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:20px;height:20px">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        <div class="warning-title">Wallet Restricted</div>
+      </div>
+      <div class="warning-content">
+        Your wallet funds are currently held by administration. You cannot make any transactions until this restriction is lifted.
+      </div>
+    `;
+    bannerClass = 'security-banner held';
+  }
+  
+  if (bannerHTML) {
+    const banner = document.createElement('div');
+    banner.className = bannerClass;
+    banner.style.margin = '15px 0';
+    banner.innerHTML = bannerHTML;
+    
+    // Insert at the top of the main content (after header, before hero)
+    const wrap = document.querySelector('.wrap');
+    const hero = document.querySelector('.hero');
+    wrap.insertBefore(banner, hero);
+  }
+}
+
+/* Load Transactions - MODIFIED: Handle guest users */
+async function loadTransactions() {
+  // If user is not authenticated, show guest message
+  if (!currentUser) {
+    $('#transactionsList').innerHTML = `
+      <div style="text-align:center; padding:40px 20px; color:var(--muted);">
+        <svg viewBox="0 0 24 24" fill="none" style="width:60px;height:60px;margin-bottom:16px;opacity:0.5">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" stroke-width="1"/>
+        </svg>
+        <div style="font:600 16px Poppins; margin-bottom:8px;">Login Required</div>
+        <div style="font:500 13px Poppins; opacity:0.7;">Please login to view your transaction history</div>
+      </div>
+    `;
+    return;
+  }
+
+  try {
+    const response = await fetch('./get_wallet_transactions.php');
+    const result = await response.json();
+
+    console.log('Transactions API Response:', result); // Debug log
+
+    if (result.success && result.transactions && result.transactions.length > 0) {
+      userTransactions = result.transactions;
+      displayTransactions(result.transactions);
+    } else {
+      // If no transactions or API error, show sample data for testing
+      console.log('No transactions found, showing sample data');
+      displaySampleTransactions();
+    }
+  } catch (error) {
+    console.error('Failed to load transactions:', error);
+    // Show sample data if API fails
+    displaySampleTransactions();
+  }
+}
+
+/* Display Sample Transactions for Testing */
+function displaySampleTransactions() {
+  const sampleTransactions = [
+    {
+      id: 1,
+      type: 'recharge',
+      amount: 5000,
+      description: 'Bank Transfer - HBL',
+      created_at: new Date().toISOString()
+    },
+    {
+      id: 2,
+      type: 'payment',
+      amount: -1200,
+      description: 'Netflix Premium Subscription',
+      created_at: new Date(Date.now() - 86400000).toISOString()
+    },
+    {
+      id: 3,
+      type: 'transfer_sent',
+      amount: -2500,
+      description: 'Transfer to WAL-789123',
+      created_at: new Date(Date.now() - 172800000).toISOString()
+    },
+    {
+      id: 4,
+      type: 'transfer_received',
+      amount: 1500,
+      description: 'Transfer from WAL-456789',
+      created_at: new Date(Date.now() - 259200000).toISOString()
+    },
+    {
+      id: 5,
+      type: 'service_charge',
+      amount: -100,
+      description: 'Monthly Service Fee',
+      created_at: new Date(Date.now() - 345600000).toISOString()
+    }
+  ];
+  userTransactions = sampleTransactions;
+  displayTransactions(sampleTransactions);
+}
+
+/* FINAL UPDATED: Display Transactions with Modern Advanced Arrow Icons */
+function displayTransactions(transactions) {
+  const container = $('#transactionsList');
+  
+  if (!transactions || transactions.length === 0) {
+    container.innerHTML = `
+      <div style="text-align:center; padding:40px 20px; color:var(--muted);">
+        <svg viewBox="0 0 24 24" fill="none" style="width:60px;height:60px;margin-bottom:16px;opacity:0.5">
+          <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5.586a1 1 0 0 1 .707.293l5.414 5.414a1 1 0 0 1 .293.707V19a2 2 0 0 1-2 2z" stroke="currentColor" stroke-width="1"/>
+        </svg>
+        <div style="font:600 16px Poppins; margin-bottom:8px;">No transactions yet</div>
+        <div style="font:500 13px Poppins; opacity:0.7;">Your transaction history will appear here</div>
+      </div>
+    `;
+    return;
+  }
+
+  let html = '';
+  
+  transactions.forEach(transaction => {
+    const amount = parseFloat(transaction.amount);
+    const isPositive = amount > 0;
+    const type = transaction.type;
+    
+    let iconClass = '';
+    let iconSvg = '';
+    let title = '';
+    
+    // Modern Advanced SVG Arrow Icons
+    switch(type) {
+      case 'recharge':
+        iconClass = 'recharge';
+        // Modern circular reload arrow
+       iconSvg = '<path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.1 0-2 .9-2 2v8c0 1.1 .9 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5 .67 1.5 1.5-.67 1.5-1.5 1.5z" fill="white"/>';
+        title = 'Wallet Recharge';
+        break;
+      case 'payment':
+        iconClass = 'payment';
+        // Modern download arrow
+        iconSvg = '<path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" fill="white"/>';
+        title = 'Payment Made';
+        break;
+      case 'transfer_sent':
+        iconClass = 'transfer';
+        // Modern right arrow with box
+        iconSvg = '<path d="M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8-8 8z" fill="white"/>';
+        title = 'Transfer Sent';
+        break;
+      case 'transfer_received':
+        iconClass = 'receive';
+        // Modern left arrow with box
+        iconSvg = '<path d="M4 4h16v12h-2V6H6v10H4z" fill="white"/><path d="M20 18H4v2h16z" fill="white"/>';
+        title = 'Transfer Received';
+        break;
+      case 'service_charge':
+        iconClass = 'service';
+        // Modern minus in circle
+       iconSvg = '<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5 11H7v-2h10v2z" fill="white"/>';
+        title = 'Service Charge';
+        break;
+      default:
+        iconClass = 'payment';
+        iconSvg = '<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5 11H7v-2h10v2z" fill="white"/>';
+        title = 'Transaction';
+    }
+    
+    const date = new Date(transaction.created_at).toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric'
+    });
+    
+    const desc = transaction.description || `${type.replace('_', ' ')}`;
+    
+    html += `
+      <div class="transaction-item">
+        <div class="transaction-icon ${iconClass}">
+          <svg viewBox="0 0 24 24" style="width:20px;height:20px">
+            ${iconSvg}
+          </svg>
+        </div>
+        <div class="transaction-info">
+          <div class="transaction-title">${title}</div>
+          <div class="transaction-desc">${desc} • ${date}</div>
+        </div>
+        <div class="transaction-amount ${isPositive ? 'amount-positive' : 'amount-negative'}">
+          ${isPositive ? '+' : '-'}PKR ${Math.abs(amount).toLocaleString()}
+        </div>
+      </div>
+    `;
+  });
+
+  container.innerHTML = html;
+  console.log('Displayed transactions:', transactions.length); // Debug log
+}
+
+/* Recharge Functionality - MODIFIED: Redirect guests to login */
+$('#rechargeBtn').addEventListener('click', () => {
+  // If user is not logged in, redirect to login
+  if (!currentUser) {
+    window.location.href = 'login.html';
+    return;
+  }
+  
+  // Check if wallet is held or account is suspended/banned
+  if (currentWalletHeld || currentAccountStatus !== 'active') {
+    toast('Wallet transactions are currently restricted', 'error');
+    return;
+  }
+  
+  // redirect to recharge page
+  window.location.href = 'recharge.html';
+});
+
+$('#submitRecharge').addEventListener('click', async () => {
+  // Check if user is logged in
+  if (!currentUser) {
+    window.location.href = 'login.html';
+    return;
+  }
+
+  // Check security status before processing
+  if (currentWalletHeld || currentAccountStatus !== 'active') {
+    toast('Wallet transactions are currently restricted', 'error');
+    return;
+  }
+
+  const amount = $('#rechargeAmount').value.trim();
+  const txnId = $('#rechargeTxn').value.trim();
+  const fileInput = $('#rechargeImage');
+  
+  if (!amount || amount < 100) {
+    toast('Minimum recharge amount is PKR 100', 'error');
+    return;
+  }
+  
+  if (!txnId) {
+    toast('Transaction ID is required', 'error');
+    return;
+  }
+  
+  if (!fileInput.files?.length) {
+    toast('Receipt image is required', 'error');
+    return;
+  }
+  
+  setLoading($('#submitRecharge'), true);
+  
+  try {
+    const formData = new FormData();
+    formData.append('amount', amount);
+    formData.append('transaction_id', txnId);
+    formData.append('receipt', fileInput.files[0]);
+    
+    const response = await fetch('./recharge_wallet.php', {
+      method: 'POST',
+      body: formData
+    });
+    
+    const result = await response.json();
+    
+    if (result.success) {
+      toast('Wallet recharged successfully!', 'success');
+      closeSheet('rechargeSheet');
+      await loadWalletData();
+    } else {
+      toast(result.message || 'Recharge failed', 'error');
+    }
+  } catch (error) {
+    toast('Recharge failed. Please try again.', 'error');
+  }
+  
+  setLoading($('#submitRecharge'), false);
+});
+
+/* Transfer Functionality - MODIFIED: Redirect guests to login */
+$('#transferBtn').addEventListener('click', () => {
+  // If user is not logged in, redirect to login
+  if (!currentUser) {
+    window.location.href = 'login.html';
+    return;
+  }
+  
+  // Check if wallet is held or account is suspended/banned
+  if (currentWalletHeld || currentAccountStatus !== 'active') {
+    toast('Wallet transactions are currently restricted', 'error');
+    return;
+  }
+  
+  // redirect to transfer page
+  window.location.href = 'transfer.html';
+});
+
+$('#submitTransfer').addEventListener('click', async () => {
+  // Check if user is logged in
+  if (!currentUser) {
+    window.location.href = 'login.html';
+    return;
+  }
+
+  // Check security status before processing
+  if (currentWalletHeld || currentAccountStatus !== 'active') {
+    toast('Wallet transactions are currently restricted', 'error');
+    return;
+  }
+
+  const targetWallet = $('#targetWallet').value.trim();
+  const amount = parseFloat($('#transferAmount').value);
+  const currentBalance = walletData?.balance || 0;
+  
+  if (!targetWallet || !targetWallet.startsWith('WAL-')) {
+    toast('Please enter a valid wallet number', 'error');
+    return;
+  }
+  
+  if (!amount || amount < 10) {
+    toast('Minimum transfer amount is PKR 10', 'error');
+    return;
+  }
+  
+  if (amount > currentBalance) {
+    toast('Insufficient balance', 'error');
+    return;
+  }
+  
+  setLoading($('#submitTransfer'), true);
+  
+  try {
+    const response = await fetch('./transfer_wallet.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        target_wallet: targetWallet,
+        amount: amount
+      })
+    });
+    
+    const result = await response.json();
+    
+    if (result.success) {
+      toast('Transfer completed successfully!', 'success');
+      closeSheet('transferSheet');
+      $('#targetWallet').value = '';
+      $('#transferAmount').value = '';
+      await loadWalletData();
+    } else {
+      toast(result.message || 'Transfer failed', 'error');
+    }
+  } catch (error) {
+    toast('Transfer failed. Please try again.', 'error');
+  }
+  
+  setLoading($('#submitTransfer'), false);
+});
+
+/* Financial Assistant Functionality */
+$('#assistantBtn').addEventListener('click', () => {
+    if (!currentUser) {
+        window.location.href = 'login.html';
+        return;
+    }
+    openSheet('assistantSheet');
+});
+
+$('#generateReportBtn').addEventListener('click', async () => {
+    const resultDiv = $('#assistantResult');
+    resultDiv.innerHTML = '<div class="loading-spinner"></div>';
+    
+    try {
+        const analysis = await callGeminiForAnalysis();
+        resultDiv.textContent = analysis;
+    } catch (error) {
+        console.error("Error getting financial analysis:", error);
+        resultDiv.textContent = 'Sorry, something went wrong while generating the report. Please try again.';
+        toast('Failed to generate analysis', 'error');
+    }
+});
+
+
+async function callGeminiForAnalysis() {
+    const apiKey = "AIzaSyBUoh36ueswSpWE9hEkV6-7MKtkU0dSyVw"; // Leave empty, will be handled by the environment
+    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`;
+
+    const transactionsText = userTransactions.map(t => 
+        `- ${t.type}: ${t.description}, Amount: ${t.amount} PKR on ${new Date(t.created_at).toLocaleDateString()}`
+    ).join('\n');
+
+    const userQuery = `
+        Based on the following list of wallet transactions, provide a friendly and concise financial analysis.
+        Analyze my spending habits and provide 2-3 personalized, actionable savings tips.
+        Address me directly as "you". Format the output clearly with headings for "Spending Habits" and "Savings Tips".
+
+        My Transactions:
+        ${transactionsText}
+    `;
+
+    const payload = {
+        contents: [{ parts: [{ text: userQuery }] }],
+    };
+
+    const response = await fetch(apiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+    });
+
+    if (!response.ok) {
+        throw new Error(`API call failed with status: ${response.status}`);
+    }
+
+    const result = await response.json();
+    const candidate = result.candidates?.[0];
+
+    if (candidate && candidate.content?.parts?.[0]?.text) {
+        return candidate.content.parts[0].text;
+    } else {
+        throw new Error('Unexpected response format from API');
+    }
+}
+
+
+/* Upload preview for recharge */
+const rechargeDrop = $('#rechargeDrop');
+const rechargeInput = $('#rechargeImage');
+const rechargePrev = $('#rechargePrev');
+const rechargePreview = $('#rechargePreview');
+
+function showRechargePreview(f) {
+  if (!f) return;
+  const url = URL.createObjectURL(f);
+  rechargePreview.src = url;
+  rechargePrev.style.display = 'block';
+}
+
+rechargeDrop.addEventListener('dragover', e => {
+  e.preventDefault();
+  rechargeDrop.classList.add('active');
+});
+
+rechargeDrop.addEventListener('dragleave', () => {
+  rechargeDrop.classList.remove('active');
+});
+
+rechargeDrop.addEventListener('drop', e => {
+  e.preventDefault();
+  rechargeDrop.classList.remove('active');
+  const f = e.dataTransfer.files?.[0];
+  if (f) {
+    rechargeInput.files = e.dataTransfer.files;
+    showRechargePreview(f);
+  }
+});
+
+rechargeInput.addEventListener('change', e => {
+  const f = e.target.files?.[0];
+  if (f) showRechargePreview(f);
+});
+
+/* Helper Functions */
+function setLoading(btn, on) {
+  if (!btn) return;
+  btn.dataset.loading = on ? '1' : '0';
+  btn.disabled = !!on;
+}
+
+function toast(msg, type = '') {
+  const d = document.createElement('div');
+  d.className = `toast ${type}`;
+  d.textContent = msg;
+  document.body.appendChild(d);
+  
+  setTimeout(() => d.classList.add('show'), 10);
+  
+  setTimeout(() => {
+    d.classList.remove('show');
+    setTimeout(() => d.remove(), 300);
+  }, 2800);
+}
+
+/* Logout */
+async function logout() {
+  try {
+    const response = await fetch('./logout.php');
+    const result = await response.json();
+    
+    if (result.success) {
+      clearPersistentData();
+      window.location.href = 'login.html';
+    }
+  } catch (error) {
+    console.error('Logout failed:', error);
+    clearPersistentData();
+    window.location.href = 'login.html';
+  }
+}
+
+$('#logoutBtn').addEventListener('click', logout);
+
+// Load wallet data on page load
+loadWalletData();
+
+// Periodic session validation (reduced frequency)
+function startSessionMonitor() {
+  setInterval(async () => {
+    if (window.location.pathname.includes('wallet.html')) {
+      const result = await validateSession();
+      if (!result.valid) {
+        // For guest users, just update the UI to show guest state
+        if (currentUser) {
+          currentUser = null;
+          loadWalletData(); // This will show guest state
+        }
+      }
+    }
+  }, 300000); // 5 minutes
+}
+
+// Start session monitoring
+startSessionMonitor();
+
+// Export functions for other pages
+window.authHelper = {
+  validateSession,
+  getPersistentData,
+  clearPersistentData,
+  storePersistentData
+};
+</script>
+</body>
+</html>
+

@@ -1,0 +1,82 @@
+[
+    {
+        "username": "asadkayani",
+        "email": "yours.asii@gmail.com",
+        "password": "$2y$10$vQWxMwPDjFnimr2kphn0reYFHrsL6oVeCaq.SJiXS7ume8Hbi6QL.",
+        "whatsapp": "+923119135204",
+        "nickname": "Asii",
+        "created_at": "2025-09-28T05:34:33-04:00",
+        "last_login": "2025-10-19T14:59:33+00:00",
+        "last_login_ip": "137.59.146.119",
+        "wallet": {
+            "wallet_number": "WLT-PK-25-4F9X-7Q2D",
+            "balance": 6958.898705,
+            "created_at": "2025-10-01T17:29:37+00:00"
+        },
+        "active_sessions": 4
+    },
+    {
+        "username": "afnan23511",
+        "email": "yours.asii1@gmail.com",
+        "password": "$2y$10$vQWxMwPDjFnimr2kphn0reYFHrsL6oVeCa.SJiXS7ume8Hbi6QL",
+        "whatsapp": "+923135528512",
+        "nickname": "Asadkhan",
+        "created_at": "2025-10-01T17:30:15+00:00",
+        "last_login": "2025-10-01T17:30:26+00:00",
+        "last_login_ip": "137.59.146.119",
+        "wallet": {
+            "wallet_number": "WLT-PK-25-8A7M-K4QX",
+            "balance": 950,
+            "created_at": "2025-10-01T17:30:52+00:00"
+        }
+    },
+    {
+        "username": "yours.asii1@gmail.com",
+        "email": "fsaf@fdssb.cvv",
+        "password": "$2y$10$\/SNlLs7cbikAEkNzfSXU3u1yloi7gRt4aTfvd9xLJFPUEgvKZlcR.",
+        "whatsapp": "345443543543",
+        "nickname": "sdfs",
+        "created_at": "2025-10-01T19:27:18+00:00",
+        "last_login": null
+    },
+    {
+        "username": "testuser",
+        "email": "yours.asii22@gmail.com",
+        "password": "$2y$10$4v3cuyAuiR.XinQeFUMhveS3U7gJLmoY9xciXnBBvWf1JKmf2nyz6",
+        "whatsapp": "345443543543",
+        "nickname": "sdfs",
+        "created_at": "2025-10-01T19:28:57+00:00",
+        "last_login": "2025-10-01T19:29:10+00:00",
+        "last_login_ip": "137.59.146.119",
+        "wallet": {
+            "wallet_number": "WLT-PK-25-5Y3C-Z1N8",
+            "balance": 296.10129500000005,
+            "created_at": "2025-10-01T19:29:12+00:00"
+        }
+    },
+    {
+        "username": "testinguser",
+        "email": "testing@test.com",
+        "password": "$2y$10$1jhP5XwJr7IJywUgTJnmoewd6jdZc1Lfyv3HavNx4shA5UHFu7T92",
+        "whatsapp": "+923135528512",
+        "nickname": "",
+        "created_at": "2025-10-09T20:11:39+00:00",
+        "last_login": "2025-10-09T20:11:55+00:00",
+        "last_login_ip": "137.59.146.119",
+        "active_sessions": 1,
+        "wallet": {
+            "wallet_number": "WLT-PK-25-CAF5-009F",
+            "balance": 418,
+            "created_at": "2025-10-09T20:11:59+00:00"
+        }
+    },
+    {
+        "username": "kayani",
+        "email": "ndw50751@gmail.com",
+        "password": "$2y$10$3dIr9GYZCrrEVVbbDNTVvOYiiieHGLTjVldBSNbtEBl79\/fqJk4Vm",
+        "whatsapp": "+923119313569",
+        "nickname": "Jani",
+        "created_at": "2025-10-11T09:40:05+00:00",
+        "last_login": null
+    }
+]

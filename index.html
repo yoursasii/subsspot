@@ -1,0 +1,1079 @@
+<!doctype html>
+<head>
+  <meta charset="utf-8" />
+  <title>Redeem Subscriptions & Instant Access | Subscription Spot</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#090807"/>
+<!-- ====== FAVICON ====== -->
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" href="https://i.ibb.co/r2MZCh7x/Black-White-and-Yellow-Bold-Sports-Club-Logo-20251009-183712-0000.png" sizes="48x48" />
+  <link rel="apple-touch-icon" href="https://i.ibb.co/r2MZCh7x/Black-White-and-Yellow-Bold-Sports-Club-Logo-20251009-183712-0000.png" />
+  <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#facc15" />
+ <!-- ====== SEO & SOCIAL META ====== -->
+  <meta name="description" content="Redeem your premium subscriptions instantly with Subscription Spot. Fast, secure, and hassle-free access to Netflix, Prime, Spotify & more. Verified tickets, instant activation, 24/7 support.">
+  <meta property="og:title" content="Redeem Subscriptions & Instant Access | Subscription Spot">
+  <!-- Preferred site name for Google -->
+<meta name="application-name" content="Redeem Subs">
+<meta name="apple-mobile-web-app-title" content="Redeem Subs">
+<meta property="og:site_name" content="Redeem Subs">
+
+<!-- Structured Data for preferred name -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Redeem Subs",
+  "alternateName": "Subscription Spot",
+  "url": "https://subspots.com/"
+}
+</script>
+
+  <meta property="og:description" content="Redeem your premium subscriptions instantly with Subscription Spot. Fast, secure, and hassle-free access to Netflix, Prime, Spotify & more. Verified tickets, instant activation, 24/7 support.">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<!-- QR Scanner Libraries -->
+  <script src="https://unpkg.com/html5-qrcode/html5-qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+  :root{
+    --bg:#090807; --card:#11100e; --ink:#fff; --muted:#d7ccb6;
+    --bd:#2a261d; --gold:#facc15; --ring:rgba(250,204,21,.22);
+    --ok:#16a34a; --err:#ef4444; --warn:#f59e0b; --pri:#1d4ed8;
+    --glow1: rgba(250,204,21,.12); --glow2: rgba(29,78,216,.18);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 600px at 85% -10%, var(--glow1) 0%, rgba(0,0,0,0) 40%),
+      radial-gradient(900px 450px at -5% 0%, var(--glow2) 0%, rgba(0,0,0,0) 45%),
+      var(--bg);
+    color:var(--ink);
+    font-family:Poppins,system-ui,Arial;
+    touch-action: pan-y manipulation;
+    overflow-x: hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px calc(env(safe-area-inset-bottom) + 120px)}
+
+  /* Header */
+  header.hdr{
+    position:sticky;top:0;z-index:9000;
+    border-bottom:1px solid var(--bd);
+    background:linear-gradient(180deg, rgba(0,0,0,.6), rgba(0,0,0,.2));
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+  }
+  .nav{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:12px 16px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand .logo{
+    width:32px;height:32px;border-radius:10px;
+    background: conic-gradient(from 220deg, #1d4ed8, #16a34a, #facc15, #1d4ed8);
+    box-shadow:0 0 0 2px #000 inset, 0 8px 20px rgba(0,0,0,.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .brand .logo::after {
+    content: "";
+    position: absolute;
+    width: 150%;
+    height: 150%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    animation: shine 3s infinite;
+    transform: rotate(45deg);
+  }
+  @keyframes shine {
+    0% { left: -150%; }
+    100% { left: 150%; }
+  }
+  .brand b{font:900 18px/1 Poppins;letter-spacing:.2px; background: linear-gradient(90deg, #fff, #facc15); -webkit-background-clip: text; background-clip: text; color: transparent;}
+  .sp{flex:1}
+  .ico-btn{
+    position:relative;display:inline-flex;align-items:center;justify-content:center;
+    width:42px;height:42px;border-radius:12px;border:1px solid var(--bd);background:rgba(255,255,255,.05);
+    color:#fff; cursor:pointer; transition: all 0.3s ease;
+  }
+  .ico-btn:hover {
+    background: rgba(255,255,255,.1);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,.3);
+  }
+  .ico-btn svg{width:20px;height:20px;stroke:currentColor}
+  .badge{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;border-radius:9px;padding:0 5px;
+    background:linear-gradient(90deg,#3b82f6,#22c55e);color:#021;font:900 11px/18px Poppins;border:1px solid #000;box-shadow:0 2px 6px rgba(0,0,0,.4);display:none}
+  .badge.show{display:flex}
+
+  /* Floating bell (Message Center trigger) */
+  .ico-fab{
+    position:fixed;top:20px;right:20px;z-index:9600;width:50px;height:50px;border-radius:14px;
+    border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.35);backdrop-filter:blur(12px);
+    display:inline-flex;align-items:center;justify-content:center; color:#fff; cursor:pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(0,0,0,.3);
+  }
+  .ico-fab:hover {
+    transform: translateY(-3px) scale(1.05);
+    background: rgba(0,0,0,.5);
+  }
+  .ico-fab svg{width:22px;height:22px}
+  .ico-fab .badge{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;border-radius:999px;background:#facc15;color:#111;display:none;align-items:center;justify-content:center;font:900 11px/1 Poppins;border:1px solid #000;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+  .ico-fab .badge.show{display:flex}
+
+  /* Hero */
+  .hero{margin:24px 0 20px; position: relative;}
+  .chip{display:inline-flex;gap:8px;align-items:center;font:900 12px Poppins;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--bd);color:var(--muted); backdrop-filter: blur(10px);}
+  h1{
+    margin:16px 0 10px;
+    font:900 42px/1.15 Poppins;
+    letter-spacing:.2px;
+    background:linear-gradient(90deg,#fff, #facc15 50%, #3b82f6);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    text-shadow: 0 4px 20px rgba(0,0,0,.4);
+  }
+  p.mut{color:var(--muted);margin:0;font-weight:700; font-size: 16px; max-width: 600px;}
+  
+  .hero-bg {
+    position: absolute;
+    top: -50px;
+    right: -100px;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(250,204,21,0.15) 0%, rgba(0,0,0,0) 70%);
+    z-index: -1;
+    animation: pulse 8s infinite alternate;
+  }
+  
+  @keyframes pulse {
+    0% { transform: scale(1); opacity: 0.3; }
+    50% { transform: scale(1.1); opacity: 0.5; }
+    100% { transform: scale(1); opacity: 0.3; }
+  }
+
+  /* Cards */
+  .card{
+    background: linear-gradient(145deg, rgba(255,255,255,.05), rgba(255,255,255,.02)); 
+    border: 1px solid var(--bd); 
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 30px rgba(0,0,0,.2);
+  }
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0,0,0,.3);
+  }
+  .pane{padding:20px}
+
+  /* Buttons */
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;justify-content:center;
+    padding:14px 18px;border-radius:14px;border:1px solid var(--bd);background:rgba(255,255,255,.06);
+    font:900 14px/1 Poppins;color:#fff;min-height:48px;letter-spacing:.3px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+  .btn.pri{
+    background:linear-gradient(90deg,var(--pri),var(--ok));
+    border:0;
+    box-shadow:0 8px 20px rgba(0,0,0,.25);
+    position: relative;
+    overflow: hidden;
+  }
+  .btn.pri::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: 0.5s;
+  }
+  .btn.pri:hover::before {
+    left: 100%;
+  }
+  .btn.ghost{background:rgba(255,255,255,.05)}
+  .btn.ghost:hover {
+    background: rgba(255,255,255,.1);
+    transform: translateY(-2px);
+  }
+  .btn:disabled{opacity:.7; cursor: not-allowed;}
+  .ft{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0,0,0,.3);
+  }
+  
+  /* --- NEW: Services Vertical Slider --- */
+  #servicesCard .pane {
+    padding: 0;
+  }
+  .service-slider-header {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    margin-bottom:16px;
+    padding: 20px 20px 0;
+  }
+  .service-slider-container {
+    height: 200px; /* Increased height */
+    position: relative;
+    overflow: hidden;
+  }
+  .service-slider-track {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    transition: transform 0.8s cubic-bezier(0.86, 0, 0.07, 1); /* Smooth transition */
+  }
+  .svc-slide {
+    width: 100%;
+    padding: 20px;
+    background: linear-gradient(145deg, rgba(255,255,255,.03), transparent);
+    border-bottom: 1px solid var(--bd);
+  }
+  .svc-slide .hd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .svc-slide .name{font:900 18px/1.2 Poppins}
+  .svc-slide .price{font:900 20px/1 Poppins; color: var(--gold);}
+  .svc-slide .mode{font:800 12px/1 Poppins;color:var(--muted)}
+  .svc-slide .body{margin-top:10px;color:#fff;font:700 14px/1.35 Poppins;opacity:.9}
+  .svc-slide .act{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+
+  .pill{
+    display:inline-flex;gap:8px;align-items:center;padding:10px 14px;border-radius:999px;
+    background:#141311;border:1px solid var(--bd);font:900 14px;color:#fff;
+    backdrop-filter: blur(10px);
+  }
+
+  /* Bottom nav */
+  nav.bnav{
+    position:fixed;bottom:0;left:0;right:0;z-index:9500;
+    display:flex;align-items:center;justify-content:space-around;gap:4px;
+    background:rgba(10,10,10,.9);backdrop-filter:blur(16px);
+    border-top:1px solid var(--bd);
+    padding:12px max(12px, env(safe-area-inset-left)) calc(12px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-right));
+    touch-action:manipulation;
+  }
+  .bnav .item{
+    appearance:none;border:0;background:transparent;flex:1;display:flex;flex-direction:column;
+    align-items:center;gap:6px;padding:10px 8px;border-radius:16px;color:#fff;cursor:pointer;
+    transition: all 0.3s ease;
+  }
+  .bnav .item svg{width:24px;height:24px;stroke:currentColor;pointer-events:none; transition: all 0.3s ease;}
+  .bnav .lbl{font:900 12px Poppins;pointer-events:none; transition: all 0.3s ease;}
+  .bnav .item.active{
+    color:#fff;background:
+      radial-gradient(60% 100% at 50% 0%, rgba(59,130,246,.25), transparent 60%),
+      radial-gradient(60% 100% at 50% 100%, rgba(34,197,94,.25), transparent 60%);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.06), 0 8px 26px rgba(0,0,0,.35);
+  }
+  .bnav .item.active::after{content:"";width:24px;height:4px;border-radius:3px;background:#fff; transition: all 0.3s ease;}
+  .bnav .item:hover {
+    transform: translateY(-3px);
+  }
+  .bnav .item:hover svg {
+    transform: scale(1.1);
+  }
+
+  /* ======= LOGO CLOUD ======= */
+  .logoCard{
+    position:relative; display:flex; align-items:center; gap:14px;
+    padding:16px; border-radius:18px; border:1px solid var(--bd);
+    background:linear-gradient(145deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+    overflow:hidden; box-shadow:inset 0 0 0 1px rgba(255,255,255,.04), 0 10px 30px rgba(0,0,0,.25);
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+  .logoCard:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0,0,0,.35);
+  }
+  .logoCard::after{
+    content:""; position:absolute; inset:-40% -20% auto -20%; height:120%;
+    background:linear-gradient(120deg, rgba(255,255,255,.18), rgba(255,255,255,0) 60%);
+    transform:rotate(8deg);
+    pointer-events:none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .logoCard:hover::after {
+    opacity: 1;
+  }
+  .logoImgWrap{
+    width:50px; height:50px; border-radius:14px; flex:0 0 auto;
+    display:grid; place-items:center;
+    background:var(--bgGrad, linear-gradient(135deg, #222, #111));
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.08), 0 8px 18px rgba(0,0,0,.35);
+    transition: all 0.3s ease;
+  }
+  .logoCard:hover .logoImgWrap {
+    transform: scale(1.1);
+  }
+  .logoImgWrap img, .logoImgWrap svg{ width:28px; height:28px; filter:drop-shadow(0 2px 6px rgba(0,0,0,.35)); transition: all 0.3s ease; }
+  .logoCard:hover .logoImgWrap img, .logoCard:hover .logoImgWrap svg {
+    transform: scale(1.1);
+  }
+  .logoLbl{ font:900 15px/1.2 Poppins }
+  .logoSub{ font:800 12px/1.2 Poppins; color:var(--muted) }
+  .logoGrid{ display:grid; gap:14px; grid-template-columns:repeat(auto-fill, minmax(160px, 1fr)) }
+  @media (max-width:980px){ .logoGrid{ grid-template-columns:repeat(3,1fr) } }
+  @media (max-width:640px){ .logoGrid{ grid-template-columns:repeat(2,1fr) } }
+
+  /* ===== Theme presets ===== */
+  body.themed{
+    background:
+      radial-gradient(1200px 600px at 85% -10%, var(--glow1) 0%, rgba(0,0,0,0) 40%),
+      radial-gradient(900px 450px at -5% 0%, var(--glow2) 0%, rgba(0,0,0,0) 45%),
+      var(--bg);
+  }
+  :root[data-theme="blackcherry"]{
+    --bg:linear-gradient(180deg,#14050f,#0b0409 60%); --card:#180c14; --ink:#ffffff; --muted:#ffd4e6; --bd:#2a0f21;
+    --pri:#ff2da1; --gold:#ff7bd3; --glow1:rgba(255,45,161,.18); --glow2:rgba(255,123,211,.12);
+  }
+  :root[data-theme="moonlit"]{
+    --bg:linear-gradient(180deg,#08121a,#050c12 60%); --card:#0b141d; --ink:#ffffff; --muted:#d3e9f8; --bd:#112233;
+    --pri:#3da7ff; --gold:#7be1ff; --glow1:rgba(61,167,255,.18); --glow2:rgba(123,225,255,.12);
+  }
+  :root[data-theme="lightning"]{
+    --bg:linear-gradient(180deg,#0e0916,#08050f 60%); --card:#130e1f; --ink:#ffffff; --muted:#efe6ff; --bd:#241a3a;
+    --pri:#9d6bff; --gold:#d1b3ff; --glow1:rgba(157,107,255,.18); --glow2:rgba(209,179,255,.12);
+  }
+  :root[data-theme="mint"]{
+    --bg:linear-gradient(180deg,#031713,#020d0b 60%); --card:#06201b; --ink:#ffffff; --muted:#d6fff3; --bd:#0b3b33;
+    --pri:#37e2b2; --gold:#7cfbd6; --glow1:rgba(55,226,178,.18); --glow2:rgba(124,251,214,.12);
+  }
+  :root[data-theme="rose"]{
+    --bg:linear-gradient(180deg,#17070a,#0d0406 60%); --card:#220a10; --ink:#ffffff; --muted:#ffd2dd; --bd:#3a121a;
+    --pri:#ff547a; --gold:#ff9fb3; --glow1:rgba(255,84,122,.18); --glow2:rgba(255,159,179,.12);
+  }
+  :root[data-theme="emerald"]{
+    --bg:linear-gradient(180deg,#06140a,#040c07 60%); --card:#0b1f12; --ink:#ffffff; --muted:#d4ffe6; --bd:#103521;
+    --pri:#22c55e; --gold:#86efac; --glow1:rgba(34,197,94,.18); --glow2:rgba(134,239,172,.12);
+  }
+
+  .theme-pop{
+    position:absolute;right:10px;top:60px;z-index:12000;width:min(92vw,420px);
+    background:rgba(0,0,0,.96);border:1px solid var(--bd);border-radius:18px;padding:16px;display:none;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 20px 50px rgba(0,0,0,.5);
+  }
+  .theme-pop.show{display:block; animation: fadeIn 0.3s ease;}
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .theme-pop .title{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+  .theme-pop .title b{font:900 16px Poppins;color:#fff}
+  .swatches{display:flex;gap:12px;overflow-x:auto;padding:10px 4px; scrollbar-width: none;}
+  .swatches::-webkit-scrollbar { display: none; }
+  .swatch{
+    appearance:none;border:0;background:transparent;width:60px;height:60px;border-radius:20px;position:relative;flex:0 0 auto;
+    box-shadow:inset 0 0 0 2px rgba(255,255,255,.1), 0 1px 0 rgba(255,255,255,.06), 0 8px 24px rgba(0,0,0,.35);
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+  .swatch:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(0,0,0,.4);
+  }
+  .swatch .tick{position:absolute;inset:0;display:none;align-items:center;justify-content:center}
+  .swatch.selected .tick{display:flex}
+  .swatch .tick svg{width:24px;height:24px;stroke:#fff}
+  .swatch .lbl{position:absolute;left:50%;bottom:-24px;transform:translateX(-50%);font:900 11px Poppins;color:#fff;white-space:nowrap}
+  .theme-actions{display:flex;gap:10px;margin-top:20px}
+  .apply-btn{
+    appearance:none;border:0;border-radius:16px;padding:14px 18px;font:900 14px Poppins;
+    background:linear-gradient(90deg,var(--pri),var(--gold));color:#111;flex:1;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+  .apply-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0,0,0,.3);
+  }
+  .reset-btn{
+    appearance:none;border:1px solid var(--bd);border-radius:16px;padding:14px 18px;font:900 14px Poppins;
+    background:rgba(255,255,255,.08);color:#fff;flex:1;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+  .reset-btn:hover {
+    background: rgba(255,255,255,.12);
+    transform: translateY(-2px);
+  }
+
+  /* Stats section */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 24px 0;
+  }
+  @media (max-width: 640px) {
+    .stats {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  .stat-card {
+    background: linear-gradient(145deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+    border: 1px solid var(--bd);
+    border-radius: 18px;
+    padding: 20px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+  }
+  .stat-value {
+    font: 900 32px/1 Poppins;
+    background: linear-gradient(90deg, #fff, #facc15);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 8px;
+  }
+  .stat-label {
+    font: 700 14px/1 Poppins;
+    color: var(--muted);
+  }
+
+  /* Fade-in animation */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Section titles */
+  .section-title {
+    font: 900 24px/1.2 Poppins;
+    margin: 40px 0 20px;
+    position: relative;
+    display: inline-block;
+  }
+  .section-title::after {
+    content: "";
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 40px;
+    height: 4px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--pri), var(--gold));
+  }
+  
+  /* --- TOUR STYLES START --- */
+  .tour-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: 10000;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+  .tour-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .tour-highlight {
+    position: relative;
+    z-index: 10001;
+    box-shadow: 0 0 0 4px var(--gold), 0 0 20px 10px rgba(250, 204, 21, 0.5); /* Enhanced glow */
+    border-radius: 16px;
+    transition: box-shadow 0.3s ease;
+  }
+  .tour-bubble {
+    position: absolute;
+    z-index: 10002;
+    width: clamp(280px, 80vw, 350px);
+    background: var(--card);
+    border: 1px solid var(--bd);
+    border-radius: 18px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    padding: 20px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    pointer-events: none;
+  }
+  .tour-overlay.active .tour-bubble {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  .tour-character {
+    position: absolute;
+    top: -40px;
+    left: 20px;
+    width: 80px;
+    height: 80px;
+    transform: rotate(-15deg);
+  }
+  .tour-character .alien-body {
+    width: 60px;
+    height: 50px;
+    background: #84cc16; /* lime-500 */
+    border-radius: 50% 50% 40% 40%;
+    position: absolute;
+    bottom: 0;
+    left: 10px;
+  }
+  .tour-character .alien-eye {
+    width: 30px;
+    height: 30px;
+    background: #fff;
+    border-radius: 50%;
+    position: absolute;
+    top: 10px;
+    left: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .tour-character .alien-pupil {
+    width: 12px;
+    height: 12px;
+    background: #000;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+  }
+  .tour-character .alien-antenna {
+    width: 4px;
+    height: 25px;
+    background: #a3e635; /* lime-400 */
+    position: absolute;
+    top: -15px;
+    left: 48px;
+    border-radius: 2px;
+    transform: rotate(20deg);
+    transform-origin: bottom center;
+  }
+  .tour-character .alien-antenna::after {
+    content: '';
+    width: 10px;
+    height: 10px;
+    background: #c084fc; /* purple-400 */
+    border-radius: 50%;
+    position: absolute;
+    top: -5px;
+    left: -3px;
+  }
+  .tour-content {
+    padding-left: 60px;
+  }
+  .tour-title {
+    font: 900 18px/1.2 Poppins;
+    color: var(--gold);
+    margin: 0 0 8px;
+  }
+  .tour-text {
+    font: 600 14px/1.5 Poppins;
+    color: var(--muted);
+    margin: 0;
+  }
+  .tour-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+    padding-left: 60px;
+  }
+  .tour-progress {
+    font: 700 12px Poppins;
+    color: var(--muted);
+  }
+  .tour-skip-btn {
+    font: 700 14px Poppins;
+    color: var(--muted);
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+  .tour-next-btn {
+    background: var(--gold);
+    color: var(--bg);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 12px;
+    font: 900 14px Poppins;
+    cursor: pointer;
+  }
+  /* --- TOUR STYLES END --- */
+
+  /* --- REPLACED: ZORP FAB STYLES --- */
+  .zorp-fab {
+    position: fixed;
+    bottom: calc(env(safe-area-inset-bottom) + 90px);
+    right: 20px;
+    z-index: 9900;
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, #1f2229, #111215);
+    border-radius: 50%;
+    border: 2px solid var(--bd);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+  }
+  .zorp-fab:hover {
+    transform: scale(1.1) rotate(15deg);
+    box-shadow: 0 12px 35px rgba(250, 204, 21, 0.3);
+  }
+  .zorp-logo {
+    width: 100%;
+    height: 100%;
+    stroke: var(--gold);
+    stroke-width: 8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+  }
+  .zorp-speech-bubble {
+    position: absolute;
+    bottom: 110%;
+    right: 0;
+    background: var(--card);
+    color: var(--ink);
+    padding: 8px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--bd);
+    font: 900 14px Poppins;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    pointer-events: none;
+    display: none; /* Hidden as per logo change */
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="nav">
+    <div class="brand">
+      <div class="logo"></div>
+      <b>Subscription Spot</b>    </div>
+    <div class="sp"></div>
+    <button class="ico-btn" id="themeBtn" title="Theme" aria-expanded="false" aria-controls="themePop">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 2a10 10 0 1 0 10 10" stroke-width="2"/></svg>
+    </button>
+    <button class="ico-btn" id="notifBtnHeader" aria-label="Notifications">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M15 17h5l-1.4-1.4A2 2 0 0 1 18 14.2V11a6 6 0 1 0-12 0v3.2a2 2 0 0 1-.6 1.4L4 17h5" stroke-width="2"/></svg>
+    </button>
+    <div class="theme-pop" id="themePop" aria-hidden="true">
+      <div class="title">
+        <b>App Themes</b>
+        <button class="ico-btn" id="themePopClose" style="width:32px;height:32px"><svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6l-12 12" stroke-width="2"/></svg></button>
+      </div>
+      <div class="swatches" id="themeSwatchesTop"></div>
+      <div class="theme-actions">
+        <button class="reset-btn" id="resetThemeBtnTop" type="button">Reset</button>
+        <button class="apply-btn" id="applyThemeBtnTop" type="button">Apply Theme</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="ico-fab" id="notifBtn" title="Messages" aria-label="Messages">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M15 17h5l-1.4-1.4A2 2 0 0 1 18 14.2V11a6 6 0 1 0-12 0v3.2a2 2 0 0 1-.6 1.4L4 17h5"/><path d="M9 21h6"/>
+  </svg>
+  <span id="notifBadge" class="badge">0</span>
+</div>
+
+<div class="wrap">
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <span class="chip" id="offlineChip" style="display:none">You are offline</span>
+    <h1>Premium Subscriptions.<br>Instant Access.</h1>
+    <p class="mut">Swipe → right to Verify. Or watch our auto-swiping services below and get started.</p>
+    <div class="ft">
+      <button id="startVerificationBtn" class="btn pri" onclick="location.href='verify.html'">Start Verification</button>
+      <button class="btn" onclick="location.href='redeem.html'">Redeem Ticket</button>
+      <button class="btn ghost" onclick="location.href='info.html'">How it works</button>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="stat-card fade-in">
+      <div class="stat-value">500+</div>
+      <div class="stat-label">Active Services</div>
+    </div>
+    <div class="stat-card fade-in">
+      <div class="stat-value">98%</div>
+      <div class="stat-label">Success Rate</div>
+    </div>
+    <div class="stat-card fade-in">
+      <div class="stat-value">24/7</div>
+      <div class="stat-label">Support</div>
+    </div>
+  </div>
+
+  <h2 class="section-title fade-in">Services & Pricing</h2>
+  <section class="card fade-in" id="servicesCard">
+    <div class="pane">
+      <div class="service-slider-header">
+        <b style="font:900 20px Poppins">Premium Subscriptions</b>
+        <span class="pill" id="svcCount">Loading…</span>
+      </div>
+      <div class="service-slider-container">
+        <div id="serviceSliderTrack" class="service-slider-track"></div>
+      </div>
+    </div>
+  </section>
+
+  <h2 class="section-title fade-in" style="margin-top: 40px;">Need Help Deciding?</h2>
+  <section class="card fade-in" id="aiAdvisorCard">
+    <div class="pane" style="text-align: center;">
+        <h3 style="margin:0 0 10px;font:900 18px/1.2 Poppins">Let our AI guide you!</h3>
+        <p class="mut" style="max-width: 400px; margin: 0 auto 16px;">Tell Zorp what you're looking for, and he'll suggest the perfect subscription for you.</p>
+        <button class="btn pri" id="openAiAdvisorBtn">✨ Ask Zorp for a Recommendation</button>
+    </div>
+  </section>
+
+  <h2 class="section-title fade-in" style="margin-top: 40px;">Popular Platforms</h2>
+  <section class="card fade-in">
+    <div class="pane">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:16px">
+        <b style="font:900 20px Poppins">Trusted by Thousands</b>
+        <span class="pill">Shiny & modern ✨</span>
+      </div>
+      <div id="logoGrid" class="logoGrid"></div>
+    </div>
+  </section>
+
+  <h2 class="section-title fade-in" style="margin-top: 40px;">Customize Experience</h2>
+  <section class="card fade-in">
+    <div class="pane">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+        <h3 style="margin:0;font:900 18px/1.2 Poppins">App Themes</h3>
+        <span class="pill">Try a vibe ✨</span>
+      </div>
+      <div class="swatches" id="themeSwatches"></div>
+      <div class="theme-actions">
+        <button class="reset-btn" id="resetThemeBtn" type="button">Reset</button>
+        <button class="apply-btn" id="applyThemeBtn" type="button">Apply Theme</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ZORP FAB with new Logo -->
+<button id="zorpFab" class="zorp-fab" title="Ask Zorp for Recommendations" aria-label="Ask Zorp for Recommendations">
+  <svg class="zorp-logo" viewBox="0 0 100 100">
+    <path d="M20 20 L80 20 L20 80 L80 80"/>
+  </svg>
+</button>
+<!-- ZORP FAB END -->
+
+<nav class="bnav" id="bnav">
+    <button class="item active" data-href="./index.html" type="button" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10" /></svg><span class="lbl">Home</span></button>
+    <button class="item" data-href="./verify.html" type="button" aria-label="Verify"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl">Verify</span></button>
+    <button class="item" data-href="./redeem.html" type="button" aria-label="Redeem"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 12V8H6a2 2 0 01-2-2c0-1.1.9-2 2-2h12v4M4 6v12a2 2 0 002 2h12v-4M18 12a2 2 0 100-4 2 2 0 000 4z" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl">Redeem</span></button>
+    <button class="item" data-href="./info.html" type="button" aria-label="Info"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl">Info</span></button>
+    <button class="item" data-href="./wallet.html" type="button" aria-label="Wallet"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 12V8H6a2 2 0 01-2-2c0-1.1.9-2 2-2h12v4M4 6v12a2 2 0 002 2h12v-4M18 12a2 2 0 100-4 2 2 0 000 4z" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl">Wallet</span></button>
+    <button class="item" data-href="./accounts.html" type="button" aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="7" r="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl">Account</span></button>
+</nav>
+
+<!-- Message Center -->
+<div id="msgBackdrop" class="backdrop" aria-hidden="true" style="position:fixed;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:.25s;z-index:9599;"></div>
+<aside id="msgSheet" class="msgsheet" role="dialog" aria-modal="true" aria-labelledby="msgTitle"
+       style="position:fixed;left:0;right:0;bottom:0;z-index:9600;transform:translateY(105%);transition:.3s;background:rgba(15,14,12,.98);border-top:1px solid rgba(255,255,255,.08);border-radius:18px 18px 0 0;max-height:80vh;overflow:auto">
+  <div class="hd" style="position:sticky;top:0;background:rgba(15,14,12,.98);backdrop-filter:blur(8px);display:flex;align-items:center;gap:10px;padding:12px;border-bottom:1px solid rgba(255,255,255,.08)">
+    <b id="msgTitle" style="font:800 16px Poppins">Messages</b>
+    <div style="flex:1"></div>
+    <button id="msgMarkAll" class="chip" type="button" style="cursor:pointer">Mark all read</button>
+    <button id="msgClose" class="chip" type="button" style="cursor:pointer;background:transparent">Close</button>
+  </div>
+  <div id="msgList" style="display:grid;gap:10px;padding:12px"></div>
+</aside>
+
+<!-- AI Advisor Modal -->
+<div id="aiModalBackdrop" class="backdrop" aria-hidden="true" style="position:fixed;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:.25s;z-index: 11000;"></div>
+<aside id="aiModalSheet" class="msgsheet" role="dialog" aria-modal="true" aria-labelledby="aiModalTitle" style="position:fixed;left:0;right:0;bottom:0;transform:translateY(105%);transition:.3s;background:rgba(15,14,12,.98);border-top:1px solid rgba(255,255,255,.08);border-radius:18px 18px 0 0;overflow:auto;z-index:11001; max-height: 90vh;">
+    <div class="hd" style="position:sticky;top:0;background:rgba(15,14,12,.98);backdrop-filter:blur(8px);display:flex;align-items:center;gap:10px;padding:12px;border-bottom:1px solid rgba(255,255,255,.08)">
+        <b id="aiModalTitle" style="font:800 16px Poppins">✨ AI Subscription Advisor</b>
+        <div style="flex:1"></div>
+        <button id="aiModalClose" class="chip" type="button" style="cursor:pointer;background:transparent">Close</button>
+    </div>
+    <div class="pane" style="padding-top:12px;">
+        <div style="display:flex; gap: 16px; align-items: flex-start;">
+            <div class="tour-character" style="position:relative; top:0; left:0; transform: rotate(0); flex-shrink: 0;">
+              <div class="alien-body"></div>
+              <div class="alien-eye"><div class="alien-pupil"></div></div>
+              <div class="alien-antenna"></div>
+            </div>
+            <p class="mut" style="flex:1; margin:0; padding-top:10px;">Hey there! Zorp at your service. Tell me what you're in the mood for. For example: "I want to watch sci-fi movies" or "I need music for studying".</p>
+        </div>
+        <textarea id="aiUserInput" rows="3" placeholder="I'm looking for..." style="width:100%; margin-top:16px; padding:12px; border-radius:12px; border:1px solid var(--bd); background: rgba(255,255,255,0.05); color: var(--ink); font-family: Poppins; font-size: 14px; resize: vertical;"></textarea>
+        <button id="getRecommendationBtn" class="btn pri" style="width:100%; margin-top:12px;">Get Recommendation</button>
+        <div id="aiResult" style="margin-top:20px; padding-top:20px; border-top: 1px solid var(--bd); min-height: 100px;">
+             <div id="aiLoading" style="display:none; text-align:center;">
+                <div class="spinner" style="width: 24px; height: 24px; border: 3px solid rgba(255,255,255,0.2); border-top-color: var(--gold); border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 10px;"></div>
+                <p class="mut">Zorp is scanning the cosmos for recommendations...</p>
+             </div>
+             <div id="aiResponse"></div>
+        </div>
+    </div>
+</aside>
+
+<!-- TOUR HTML -->
+<div id="tourOverlay" class="tour-overlay">
+  <div id="tourBubble" class="tour-bubble">
+    <div class="tour-character"><div class="alien-body"></div><div class="alien-eye"><div class="alien-pupil"></div></div><div class="alien-antenna"></div></div>
+    <div class="tour-content"><h3 id="tourTitle" class="tour-title"></h3><p id="tourText" class="tour-text"></p></div>
+    <div class="tour-actions"><button id="tourSkipBtn" class="tour-skip-btn">Skip</button><span id="tourProgress" class="tour-progress">1 / 5</span><button id="tourNextBtn" class="tour-next-btn">Next</button></div>
+  </div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+function toast(msg){
+  const d=document.createElement('div');
+  d.style.cssText='position:fixed;bottom:88px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.9);border:1px solid var(--bd);color:#fff;padding:10px 12px;border-radius:12px;z-index:12000;font:900 12px Poppins';
+  d.textContent=msg;document.body.appendChild(d);setTimeout(()=>d.remove(),1400);
+}
+
+/* OFFLINE chip */
+(function(){
+  const chip=$('#offlineChip');
+  function upd(){ chip && (chip.style.display = navigator.onLine ? 'none' : 'inline-flex'); }
+  addEventListener('online',upd); addEventListener('offline',upd); upd();
+})();
+
+/* Swipe Right → Verify */
+(function(){
+  let sx=0, sy=0, dx=0, dy=0;
+  const THRESH=60, MAX_ANG=40;
+  window.addEventListener('touchstart',e=>{ const t=e.changedTouches[0]; sx=t.clientX; sy=t.clientY; dx=dy=0; }, {passive:true});
+  window.addEventListener('touchmove',e=>{ const t=e.changedTouches[0]; dx=t.clientX-sx; dy=t.clientY-sy; }, {passive:true});
+  window.addEventListener('touchend',()=>{ const adx=Math.abs(dx), ady=Math.abs(dy); if(dx>THRESH && ady < Math.max(20, adx*Math.tan(MAX_ANG*Math.PI/180))) location.href='verify.html'; }, {passive:true});
+})();
+
+/* Theme engine */
+document.body.classList.add('themed');
+const root=document.documentElement;
+function setTheme(th){ if(th==='default') root.removeAttribute('data-theme'); else root.setAttribute('data-theme',th); localStorage.setItem('theme_preset',th); }
+function getTheme(){ return localStorage.getItem('theme_preset')||'default'; }
+setTheme(getTheme());
+function buildSwatches(containerId){
+  const host=$(containerId); if(!host) return;
+  host.innerHTML='';
+  const tpl=(key,grad,label)=>`<button class="swatch" data-theme="${key}" aria-label="${label}" style="background:${grad}"><div class="tick"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="lbl">${label}</div></button>`;
+  host.insertAdjacentHTML('beforeend', tpl('blackcherry','linear-gradient(180deg,#260b1c,#11060d)','Black Cherry'));
+  host.insertAdjacentHTML('beforeend', tpl('moonlit','linear-gradient(180deg,#0e2230,#08131b)','Moonlit Stroll'));
+  host.insertAdjacentHTML('beforeend', tpl('lightning','linear-gradient(180deg,#1a1330,#0c0816)','Lightning Flash'));
+  host.insertAdjacentHTML('beforeend', tpl('mint','linear-gradient(180deg,#0d2b24,#061815)','Mint Frost'));
+  host.insertAdjacentHTML('beforeend', tpl('rose','linear-gradient(180deg,#301019,#19090f)','Rose Bloom'));
+  host.insertAdjacentHTML('beforeend', tpl('emerald','linear-gradient(180deg,#0c2316,#061815)','Emerald Night'));
+  host.insertAdjacentHTML('beforeend', tpl('default','linear-gradient(180deg,#12110f,#0a0907)','Default'));
+}
+buildSwatches('#themeSwatches'); buildSwatches('#themeSwatchesTop');
+function highlightAll(sel){ document.querySelectorAll('.swatch').forEach(el=>el.classList.toggle('selected', el.getAttribute('data-theme')===sel)); }
+highlightAll(getTheme());
+function wireSwatches(scope){ scope.querySelectorAll('.swatch').forEach(el=>el.addEventListener('click',()=>{ const chosen=el.getAttribute('data-theme'); localStorage.setItem('pending_theme',chosen); highlightAll(chosen); })); }
+wireSwatches(document);
+function applyPending(){ const th=localStorage.getItem('pending_theme')||getTheme(); setTheme(th); highlightAll(th); toast('Theme applied'); }
+$('#applyThemeBtn')?.addEventListener('click',applyPending);
+$('#resetThemeBtn')?.addEventListener('click',()=>{localStorage.removeItem('pending_theme');setTheme('default');highlightAll('default');toast('Theme reset');});
+$('#applyThemeBtnTop')?.addEventListener('click',applyPending);
+$('#resetThemeBtnTop')?.addEventListener('click',()=>{localStorage.removeItem('pending_theme');setTheme('default');highlightAll('default');toast('Theme reset');});
+const themeBtn=$('#themeBtn'), themePop=$('#themePop'), themePopClose=$('#themePopClose');
+function toggleThemePop(){
+  const willShow = !themePop.classList.contains('show');
+  themePop.classList.toggle('show', willShow); themeBtn.setAttribute('aria-expanded', String(willShow)); themePop.setAttribute('aria-hidden', String(!willShow));
+}
+themeBtn?.addEventListener('click', (e)=>{ e.stopPropagation(); toggleThemePop(); });
+themePopClose?.addEventListener('click', ()=>{ themePop.classList.remove('show'); themeBtn.setAttribute('aria-expanded','false'); themePop.setAttribute('aria-hidden','true'); });
+document.addEventListener('click', (e)=>{ if(themePop && !themePop.contains(e.target) && e.target!==themeBtn){ themePop.classList.remove('show'); themeBtn.setAttribute('aria-expanded','false'); themePop.setAttribute('aria-hidden','true'); } });
+
+/* Bottom nav */
+$('#bnav').addEventListener('click', (e)=>{
+  const btn = e.target.closest('button.item');
+  if(!btn) return;
+  const href = btn.getAttribute('data-href');
+  if(href){ closeMessageCenter(); window.location.assign(href); }
+});
+
+/* Message Center */
+const btnFab = $('#notifBtn'), btnHdr = $('#notifBtnHeader'), badge = $('#notifBadge'), sheet = $('#msgSheet'), backdrop = $('#msgBackdrop'), list = $('#msgList'), markAll = $('#msgMarkAll'), closeBtn = $('#msgClose');
+let ACTIVE_MSGS = [], READ_IDS = [];
+function openMessageCenter(){ sheet.style.transform='translateY(0)'; backdrop.style.opacity='1'; backdrop.style.pointerEvents='auto'; }
+function closeMessageCenter(){ sheet.style.transform='translateY(105%)'; backdrop.style.opacity='0'; backdrop.style.pointerEvents='none'; }
+closeBtn?.addEventListener('click', closeMessageCenter); backdrop?.addEventListener('click', closeMessageCenter); btnFab?.addEventListener('click', openMessageCenter); btnHdr?.addEventListener('click', openMessageCenter);
+markAll?.addEventListener('click', ()=>{ READ_IDS=Array.from(new Set([...(READ_IDS||[]), ...ACTIVE_MSGS.map(m=>String(m.id||m.key||m.title))])); localStorage.setItem('readMsgs', JSON.stringify(READ_IDS)); renderMessages(); });
+function renderMessages(){
+  if(!Array.isArray(ACTIVE_MSGS)||ACTIVE_MSGS.length===0){ list.innerHTML='<div class="card pane"><b>No messages</b><p class="mut">You’re all caught up.</p></div>'; }
+  else{ list.innerHTML=ACTIVE_MSGS.map(m=>{ const id=String(m.id||m.key||m.title), isRead=READ_IDS.includes(id), exp=m.expiresAt?`<span class="chip">Expires: ${new Date(m.expiresAt).toLocaleString()}</span>`:'', link=m.link?`<a class="chip" href="${m.link}" target="_blank" rel="noopener">Open link</a>`:'', readBtn=isRead?`<button class="chip" data-a="unread" data-id="${id}">Mark unread</button>`:`<button class="chip" data-a="read" data-id="${id}">Mark read</button>`; return `<div class="card pane" data-id="${id}"><div style="font:800 14px/1.2 Poppins">${m.title||id}</div><p class="mut" style="margin-top:6px">${m.text||''}</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><span class="chip">Target: ${m.target||'both'}</span>${exp}${link}${readBtn}</div></div>`; }).join(''); }
+  const unread = ACTIVE_MSGS.filter(m=>!READ_IDS.includes(String(m.id||m.key||m.title)));
+  if(unread.length>0){ badge.textContent=unread.length>9?'9+':String(unread.length); badge.classList.add('show'); }else{ badge && badge.classList.remove('show'); }
+}
+list.addEventListener('click', (e)=>{ const b=e.target.closest('button'); if(!b) return; const id=b.getAttribute('data-id'), a=b.getAttribute('data-a'); if(a==='read'){READ_IDS=Array.from(new Set([...(READ_IDS||[]),id]));} if(a==='unread'){READ_IDS=(READ_IDS||[]).filter(x=>x!==id);} localStorage.setItem('readMsgs',JSON.stringify(READ_IDS)); renderMessages(); });
+(async function initMessages(){
+  try{ let msgs=[]; const r=await fetch('./messages.json',{cache:'no-store'}); if(r.ok) msgs=await r.json(); const now=Date.now(), pageName='index'; ACTIVE_MSGS=(Array.isArray(msgs)?msgs:[]).filter(m=>{ if(m&&m.target&&!(m.target==='both'||m.target===pageName))return false; if(m&&m.expiresAt){const t=Date.parse(m.expiresAt);if(!isNaN(t)&&t<now)return false;} return true; }); }catch(e){ ACTIVE_MSGS=[]; }
+  try{ READ_IDS=JSON.parse(localStorage.getItem('readMsgs')||'[]');}catch(e){READ_IDS=[];} renderMessages();
+})();
+
+/* MODIFIED: Services Vertical Slider */
+let serviceListForAI = [];
+let serviceSliderInterval;
+
+function initVerticalSlider(services) {
+    if (serviceSliderInterval) clearInterval(serviceSliderInterval);
+    if (services.length === 0) return;
+
+    const sliderTrack = document.getElementById('serviceSliderTrack');
+    const slideHeight = 200; // Match the container height
+    let currentIndex = 0;
+
+    // Duplicate the first item at the end for a seamless loop
+    const loopedServices = [...services, services[0]];
+    sliderTrack.style.height = `${slideHeight * loopedServices.length}px`;
+
+    serviceSliderInterval = setInterval(() => {
+        currentIndex++;
+        sliderTrack.style.transition = 'transform 0.8s cubic-bezier(0.86, 0, 0.07, 1)';
+        sliderTrack.style.transform = `translateY(-${currentIndex * slideHeight}px)`;
+
+        // When it reaches the cloned last slide
+        if (currentIndex === services.length) {
+            setTimeout(() => {
+                // Silently jump back to the start without transition
+                sliderTrack.style.transition = 'none';
+                currentIndex = 0;
+                sliderTrack.style.transform = `translateY(0)`;
+            }, 800); // Must match the transition duration
+        }
+    }, 2000); // Auto-swipe every 2 seconds
+}
+
+async function loadServices() {
+  const elTrack = document.getElementById('serviceSliderTrack');
+  const elCount = document.getElementById('svcCount');
+  try {
+    const res = await fetch('./services.json?ts=' + Date.now(), { cache: 'no-store' });
+    const data = await res.json();
+    let list = Array.isArray(data) ? data : (data && typeof data === 'object' ? Object.keys(data).map(k => ({ key: k, ...data[k] })) : []);
+    
+    serviceListForAI = list;
+    elCount.textContent = `${list.length || 0} services`;
+    const fmtPKR = v => `PKR ${(parseInt(String(v).replace(/[^0-9]/g,''))||0).toLocaleString('en-PK')}`;
+    
+    const loopedList = [...list, list[0]]; // Prepare for seamless loop
+    elTrack.innerHTML = loopedList.map(s => {
+      return `
+        <article class="svc-slide">
+          <div class="hd">
+            <div>
+              <div class="name">${s.label || s.key || 'Service'}</div>
+              <div class="mode">Mode: ${(s.mode || 'pool').toString()}</div>
+            </div>
+            <div class="price">${fmtPKR(s.price ?? 0)}</div>
+          </div>
+          <div class="body">${s.desc || 'Instant access. 30 days validity.'}</div>
+          <div class="act">
+            <button class="btn pri" onclick="location.href='verify.html'">Verify & Buy</button>
+            <button class="btn" onclick="location.href='redeem.html'">Redeem Ticket</button>
+          </div>
+        </article>`;
+    }).join('');
+
+    initVerticalSlider(list);
+
+  } catch(e) {
+    elCount.textContent = 'Failed to load';
+    elTrack.innerHTML = `<div class="pill" style="margin: 20px;">Could not load services.json</div>`;
+  }
+}
+loadServices();
+
+
+/* Logo Cloud */
+(function(){
+  const logos = [ { name:'Netflix', slug:'netflix', color:'#E50914' }, { name:'Prime Video', slug:'primevideo', color:'#00A8E1' }, { name:'Canva', slug:'canva', color:'#00C4CC' }, { name:'Hulu', slug:'hulu', color:'#1CE783' }, { name:'IPTV', slug:null, color:'#6B7280' }, { name:'Spotify', slug:'spotify', color:'#1DB954' }, { name:'Proton VPN', slug:'protonvpn', color:'#66DEB1' }, { name:'ChatGPT', slug:'openai', color:'#10A37F' }, { name:'Perplexity AI', slug:'perplexity', color:'#1F71FF' }, { name:'YouTube', slug:'youtube', color:'#FF0000' }, { name:'YouTube Music', slug:'youtubemusic', color:'#FF0000' }, { name:'Google Drive', slug:'googledrive', color:'#34A853' }, { name:'Disney+', slug:'disneyplus', color:'#113CCF' }, { name:'Paramount+', slug:'paramountplus', color:'#0064FF' }, { name:'Apple TV+', slug:'appletv', color:'#111111' }, { name:'Crunchyroll', slug:'crunchyroll', color:'#F47521' }, { name:'Peacock', slug:'peacock', color:'#000000' }, { name:'DAZN', slug:'dazn', color:'#000000' }, { name:'ESPN', slug:'espn', color:'#CC0000' }, { name:'Discovery+', slug:'discoveryplus', color:'#0066CC' }, { name:'Tidal', slug:'tidal', color:'#000000' }, { name:'Deezer', slug:'deezer', color:'#0A0A0A' }, { name:'Audible', slug:'audible', color:'#F7991C' } ];
+  const makeCard = (item) => { const grad = `linear-gradient(135deg, ${item.color} 0%, rgba(255,255,255,.10) 100%)`; const wrap = document.createElement('div'); wrap.className = 'logoCard'; wrap.innerHTML = `<div class="logoImgWrap" style="--bgGrad:${grad}">${item.slug ? `<img loading="lazy" alt="${item.name} logo" src="https://cdn.simpleicons.org/${item.slug}/FFFFFF" />` : `<svg viewBox="0 0 80 80" fill="none" aria-hidden="true"><rect x="10" y="10" width="60" height="60" rx="12" fill="#fff" opacity=".14"/><text x="40" y="48" text-anchor="middle" font-family="Poppins, Arial" font-size="26" font-weight="900" fill="#fff">IP</text></svg>`}</div><div style="display:flex;flex-direction:column"><div class="logoLbl">${item.name}</div><div class="logoSub">Click to verify or redeem</div></div>`; wrap.addEventListener('click', ()=>{ location.href = 'verify.html'; }); const img = wrap.querySelector('img'); if(img){ img.onerror = () => { const alt = document.createElement('div'); alt.style.cssText='font:900 14px Poppins;color:#fff'; alt.textContent = item.name[0]; img.replaceWith(alt); }; } return wrap; };
+  const grid = document.getElementById('logoGrid'); logos.forEach(l => grid.appendChild(makeCard(l)));
+})();
+
+/* Fade-in animation on scroll */
+function checkFade() { const elements = document.querySelectorAll('.fade-in'); elements.forEach(el => { const rect = el.getBoundingClientRect(); if (rect.top < window.innerHeight - 100) el.classList.add('visible'); }); }
+window.addEventListener('scroll', checkFade); window.addEventListener('load', checkFade); setTimeout(checkFade, 100);
+
+/* AI ADVISOR SCRIPT */
+const openAiAdvisorBtn = $('#openAiAdvisorBtn'), aiModalBackdrop = $('#aiModalBackdrop'), aiModalSheet = $('#aiModalSheet'), aiModalClose = $('#aiModalClose'), getRecommendationBtn = $('#getRecommendationBtn'), aiUserInput = $('#aiUserInput'), aiLoading = $('#aiLoading'), aiResponse = $('#aiResponse');
+function openAiModal() { aiModalSheet.style.transform = 'translateY(0)'; aiModalBackdrop.style.opacity = '1'; aiModalBackdrop.style.pointerEvents = 'auto'; }
+function closeAiModal() { aiModalSheet.style.transform = 'translateY(105%)'; aiModalBackdrop.style.opacity = '0'; aiModalBackdrop.style.pointerEvents = 'none'; }
+openAiAdvisorBtn?.addEventListener('click', openAiModal); aiModalClose?.addEventListener('click', closeAiModal); aiModalBackdrop?.addEventListener('click', closeAiModal);
+async function getRecommendation() {
+  const userInput = aiUserInput.value.trim(); if (!userInput) { toast('Please tell Zorp what you are looking for!'); return; }
+  aiLoading.style.display = 'block'; aiResponse.innerHTML = ''; getRecommendationBtn.disabled = true;
+  const systemPrompt = `You are Zorp, a friendly and quirky alien expert on human entertainment subscriptions. You have the following services available:\n${serviceListForAI.map(s => `- ${s.label || s.key}: ${s.desc} (Price: ${s.price})`).join('\n')}\n\nBased on the user's request, recommend 1 to 3 services. Explain WHY it's a good fit in a fun, enthusiastic, and slightly alien-like tone. Keep the total response concise, under 100 words. Do not use markdown. Start with something fun like "Zorp has analyzed the cosmic data!".`;
+  try {
+    const apiKey = "tvZrJhoQIDVT8Xtaf6uRBYmZWqZTXq54"; const apiUrl = `https://api.mistral.ai/v1/chat/completions`;
+    const payload = { model: "mistral-small-latest", messages: [{ role: "system", content: systemPrompt }, { role: "user", content: userInput }] };
+    const response = await fetch(apiUrl, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` }, body: JSON.stringify(payload) });
+    if (!response.ok) throw new Error(`API error: ${response.status}`);
+    const result = await response.json(); const text = result.choices?.[0]?.message?.content;
+    if (text) { aiResponse.innerHTML = `<p class="mut" style="font-weight: 600;">${text.replace(/\n/g, '<br>')}</p>`; } else { throw new Error('Unexpected response format.'); }
+  } catch (error) { console.error('Error fetching recommendation:', error); aiResponse.innerHTML = `<p class="mut" style="color: var(--err);">Zorp's antenna is fizzled! Couldn't get a recommendation. Please try again.</p>`; } finally { aiLoading.style.display = 'none'; getRecommendationBtn.disabled = false; }
+}
+getRecommendationBtn?.addEventListener('click', getRecommendation);
+
+/* TOUR SCRIPT */
+window.addEventListener('load', () => {
+  const tourOverlay = $('#tourOverlay'), tourBubble = $('#tourBubble'), tourTitle = $('#tourTitle'), tourText = $('#tourText'), tourProgress = $('#tourProgress'), tourNextBtn = $('#tourNextBtn'), tourSkipBtn = $('#tourSkipBtn');
+  const tourSteps = [ { element: 'h1', title: 'Greetings, Earthling!', text: "I'm Zorp, your cosmic guide! Welcome to the command center for all your premium subscriptions.", position: 'bottom' }, { element: '#themeBtn', title: 'Cosmic Themes', text: 'Feeling moody? Tap this shiny button to change the entire vibe of the app! We’ve got themes from across the galaxy.', position: 'bottom-right' }, { element: '#zorpFab', title: 'That\'s Me!', text: 'This is my personal button! I\'ll be hanging out here. Tap me anytime you need a recommendation from the stars.', position: 'top' }, { element: '#servicesCard', title: 'Universe of Services', text: 'Behold! A constellation of top-tier services, auto-swiping for your viewing pleasure.', position: 'top' }, { element: '#bnav', title: 'Navigation Panel', text: 'This is your ship\'s dashboard. Use these buttons to warp speed between different sections of the app.', position: 'top' } ];
+  let currentStep = 0, highlightedElement = null;
+  function endTour() { tourOverlay.classList.remove('active'); if (highlightedElement) highlightedElement.classList.remove('tour-highlight'); localStorage.setItem('hasSeenTour', 'true'); }
+  function showStep(stepIndex) {
+    if (stepIndex >= tourSteps.length) { endTour(); return; }
+    const step = tourSteps[stepIndex], targetElement = $(step.element);
+    if (!targetElement) { currentStep++; showStep(currentStep); return; }
+    if (highlightedElement) highlightedElement.classList.remove('tour-highlight');
+    highlightedElement = targetElement; highlightedElement.classList.add('tour-highlight');
+    targetElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    tourTitle.textContent = step.title; tourText.textContent = step.text; tourProgress.textContent = `${stepIndex + 1} / ${tourSteps.length}`; tourNextBtn.textContent = (stepIndex === tourSteps.length - 1) ? 'Finish' : 'Next';
+    const targetRect = targetElement.getBoundingClientRect(), bubbleRect = tourBubble.getBoundingClientRect(), vh = window.innerHeight, vw = window.innerWidth, offset = 15;
+    let top, left;
+    switch (step.position) { case 'top': top = targetRect.top - bubbleRect.height - offset; left = targetRect.left + (targetRect.width / 2) - (bubbleRect.width / 2); break; case 'bottom-right': top = targetRect.bottom + offset; left = targetRect.right - bubbleRect.width; break; default: top = targetRect.bottom + offset; left = targetRect.left + (targetRect.width / 2) - (bubbleRect.width / 2); break; }
+    if (top < 10) top = 10; if (left < 10) left = 10; if (left + bubbleRect.width > vw - 10) left = vw - bubbleRect.width - 10; if (top + bubbleRect.height > vh - 100) top = targetRect.top - bubbleRect.height - offset;
+    tourBubble.style.top = `${top}px`; tourBubble.style.left = `${left}px`;
+  }
+  function startTour() { tourOverlay.classList.add('active'); currentStep = 0; showStep(currentStep); }
+  tourNextBtn.addEventListener('click', ()=>{ currentStep++; showStep(currentStep); });
+  tourSkipBtn.addEventListener('click', endTour); tourOverlay.addEventListener('click', (e)=>{ if (e.target === tourOverlay) endTour(); });
+  if (localStorage.getItem('hasSeenTour') !== 'true') setTimeout(startTour, 500);
+});
+
+/* ZORP FAB SCRIPT (Simplified for new logo) */
+(function() {
+    const zorpFab = $('#zorpFab');
+    if (zorpFab) zorpFab.addEventListener('click', openAiModal);
+})();
+</script>
+</body>
+</html>

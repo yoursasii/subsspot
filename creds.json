@@ -1,0 +1,179 @@
+{
+    "netflix": {
+        "pool": [
+            {
+                "username": "ndw50751@gmail.com",
+                "password": "Asadraza",
+                "notes": "Screen 01  : Use USA Vpn",
+                "key": "C40F1C6BE"
+            },
+            {
+                "username": "ndw50751@gmail.com",
+                "password": "Asadraza",
+                "notes": "Screen 2 : Use USA Vpn",
+                "key": "C5F25D1A5"
+            },
+            {
+                "username": "ndw50751@gmail.com",
+                "password": "Asadraza",
+                "notes": "Screen 3  : Use USA Vpn",
+                "key": "CF2CE7654"
+            },
+            {
+                "username": "ndw50751@gmail.com",
+                "password": "Asadraza",
+                "notes": "Screen 4 : Use USA Vpn",
+                "key": "C1F11BB76"
+            },
+            {
+                "username": "ndw50751@gmail.com",
+                "password": "Asadraza",
+                "notes": "Screen 5 : Use USA Vpn",
+                "key": "CE30EECD7"
+            },
+            {
+                "username": "yours.asii@gmail.com",
+                "password": "Asii009#",
+                "notes": "Screen 1 : 1122 - USE TURKEY VPN",
+                "key": "C044D4291"
+            },
+            {
+                "username": "yours.asii@gmail.com",
+                "password": "Asii009#",
+                "notes": "Screen 2 : 2211 - USE TURKEY VPN",
+                "key": "C58EB1035"
+            },
+            {
+                "username": "yours.asii@gmail.com",
+                "password": "Asii009#",
+                "notes": "Screen 3 : 2580 - USE TURKEY VPN",
+                "key": "C2B85F696"
+            },
+            {
+                "username": "yours.asii@gmail.com",
+                "password": "Asii009#",
+                "notes": "Screen 4 : 7788 - USE TURKEY VPN",
+                "key": "C8D504CD2"
+            },
+            {
+                "username": "yours.asii@gmail.com",
+                "password": "Asii009#",
+                "notes": "Screen 5 : 3822 - USE TURKEY VPN",
+                "key": "C18EF6358"
+            }
+        ],
+        "shared": {
+            "username": "user@example.com",
+            "password": "pass123",
+            "notes": ""
+        }
+    },
+    "disney": {
+        "pool": [
+            {
+                "username": "support@redeemsub.com",
+                "password": "Asii009#",
+                "notes": "Profile 1 : Use United Kingdom VPN :- NOT OFFICIAL AVALIBLE IN PAKISTAN",
+                "key": "CA8F161F5"
+            },
+            {
+                "username": "support@redeemsub.com",
+                "password": "Asii009#",
+                "notes": "Profile 2 : Use United Kingdom VPN :- NOT OFFICIAL AVALIBLE IN PAKISTAN",
+                "key": "CE35BCE3E"
+            },
+            {
+                "username": "support@redeemsub.com",
+                "password": "Asii009#",
+                "notes": "Profile 3 : Use United Kingdom VPN :- NOT OFFICIAL AVALIBLE IN PAKISTAN",
+                "key": "C94AED5DA"
+            },
+            {
+                "username": "support@redeemsub.com",
+                "password": "Asii009#",
+                "notes": "Profile 4 : Use United Kingdom VPN :- NOT OFFICIAL AVALIBLE IN PAKISTAN",
+                "key": "CBE42EFAB"
+            },
+            {
+                "username": "support@redeemsub.com",
+                "password": "Asii009#",
+                "notes": "Profile 5 : Use United Kingdom VPN :- NOT OFFICIAL AVALIBLE IN PAKISTAN",
+                "key": "CE42347F5"
+            }
+        ],
+        "shared": {
+            "username": "user@example.com",
+            "password": "pass123",
+            "notes": ""
+        }
+    },
+    "prime": {
+        "pool": [
+            {
+                "username": "support@redeemsub.com",
+                "password": "Asad009@",
+                "notes": "PROFILE: 01",
+                "key": "CD30A5903"
+            },
+            {
+                "username": "support@redeemsub.com",
+                "password": "Asad009@",
+                "notes": "PROFILE: 02",
+                "key": "CAD29AC36"
+            },
+            {
+                "username": "support@redeemsub.com",
+                "password": "Asad009@",
+                "notes": "PROFILE: 03",
+                "key": "C6CA7FBC2"
+            },
+            {
+                "username": "support@redeemsub.com",
+                "password": "Asad009@",
+                "notes": "PROFILE: 04",
+                "key": "C8D5AB7A2"
+            }
+        ],
+        "shared": {
+            "username": "user@example.com",
+            "password": "pass123",
+            "notes": ""
+        }
+    },
+    "hulu": {
+        "pool": [
+            {
+                "username": "user@example.com",
+                "password": "pass123",
+                "notes": "",
+                "key": "C2C94FEDE"
+            }
+        ],
+        "shared": {
+            "username": "support@redeemsub.com",
+            "password": "Asii009#",
+            "notes": ""
+        }
+    },
+    "netflix_pv": {
+        "pool": [
+            {
+                "username": "dancing.barbie567@gmail.com",
+                "password": "shanman321",
+                "notes": "SCREEN : dudufudu \u2714\ufe0f",
+                "key": "CDAC56E06"
+            },
+            {
+                "username": "blackpiink528@gmail.com",
+                "password": "pain432",
+                "notes": "Screen 3 \u2714\ufe0f",
+                "key": "C3D58F006"
+            }
+        ],
+        "shared": {
+            "username": "user@example.com",
+            "password": "pass123",
+            "notes": ""
+        }
+    }
+}

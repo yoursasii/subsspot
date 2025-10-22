@@ -1,0 +1,33 @@
+ [
+    {
+        "label": "Allied Bank LTD"
+    },
+    {
+        "label": "Iban # ",
+        "account": "PK22ABPA0010143263580016",
+        "note": "You Can Messege Me As Well On Whatsapp!",
+        "copy": "ll",
+        "show_qr": false
+    },
+    {
+        "label": "Account Number",
+        "account": "06060010143263580016",
+        "note": "You Can Messege Me As Well On Whatsapp!",
+        "copy": "",
+        "show_qr": false
+    },
+    {
+        "label": "Account Holder",
+        "account": "Rozina Kiyani",
+        "note": "You Can Messege Me As Well On Whatsapp!",
+        "copy": "",
+        "show_qr": false
+    },
+    {
+        "label": "You Can Pay Through Any Bank & Wallet To Allied Bank",
+        "account": "Dont Worry Funds Never Lost!",
+        "note": "You Can Messege Me As Well On Whatsapp!",
+        "copy": "",
+        "show_qr": true
+    }
+ ]

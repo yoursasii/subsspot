@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Elite Vault Recharge | Subscription Spot</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#090807"/>
+
+  <!-- ====== FAVICON ====== -->
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" href="https://i.ibb.co/r2MZCh7x/Black-White-and-Yellow-Bold-Sports-Club-Logo-20251009-183712-0000.png" sizes="48x48" />
+  <link rel="apple-touch-icon" href="https://i.ibb.co/r2MZCh7x/Black-White-and-Yellow-Bold-Sports-Club-Logo-20251009-183712-0000.png" />
+  <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#facc15" />
+
+  <!-- ====== SEO & SOCIAL META ====== -->
+  <meta name="description" content="Recharge your Elite Vault wallet instantly with Subscription Spot. Add funds securely, top up your balance, and enjoy uninterrupted premium subscriptions with trusted payment methods.">
+  <meta property="og:title" content="Elite Vault Recharge | Subscription Spot">
+  <meta property="og:description" content="Recharge your Elite Vault wallet instantly with Subscription Spot. Add funds securely, top up your balance, and enjoy uninterrupted premium subscriptions with trusted payment methods.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#090807; --card:#11100e; --ink:#fff; --muted:#d7ccb6;
+    --bd:#2a261d; --gold:#facc15; --ring:rgba(250,204,21,.22);
+    --ok:#16a34a; --err:#ef4444; --warn:#f59e0b; --pri:#1d4ed8;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 600px at 85% -10%, rgba(250,204,21,.12) 0%, rgba(0,0,0,0) 40%),
+      radial-gradient(900px 450px at -5% 0%, rgba(29,78,216,.18) 0%, rgba(0,0,0,0) 45%),
+      var(--bg);
+    color:var(--ink);
+    font-family:Poppins,system-ui,Arial;
+    touch-action: pan-y manipulation;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:860px;margin:0 auto;padding:0 12px calc(env(safe-area-inset-bottom) + 110px)}
+
+  /* Header */
+  header.hdr{position:sticky;top:0;z-index:9000;border-bottom:1px solid var(--bd);background:linear-gradient(180deg, rgba(0,0,0,.6), rgba(0,0,0,.2));-webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px)}
+  .nav{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:6px;padding:6px 10px}
+  .brand{display:flex;align-items:center;gap:8px}
+  .brand .logo{width:22px;height:22px;border-radius:7px;background:conic-gradient(from 220deg,#1d4ed8,#16a34a,#facc15,#1d4ed8);box-shadow:0 0 0 2px #000 inset,0 6px 16px rgba(0,0,0,.45)}
+  .brand b{font:900 16px/1 Poppins;letter-spacing:.2px}
+  .sp{flex:1}
+  .ico-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;border:1px solid var(--bd);background:rgba(255,255,255,.06);color:#fff;transition:all 0.2s ease}
+  .ico-btn:hover{background:rgba(255,255,255,.1);transform:translateY(-1px)}
+
+  /* Login overlay */
+  .login-overlay{position:fixed;inset:0;z-index:13000;background:rgba(9,8,7,.95);display:flex;align-items:center;justify-content:center;padding:20px}
+  .login-card{background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));border:1px solid var(--bd);border-radius:20px;padding:30px;max-width:400px;width:100%;text-align:center}
+  .login-icon{width:80px;height:80px;margin:0 auto 20px;border-radius:20px;background:linear-gradient(135deg,#3b82f6,#8b5cf6);display:flex;align-items:center;justify-content:center}
+  .login-icon svg{width:40px;height:40px;stroke:#fff}
+  .login-title{font:900 22px Poppins;margin:0 0 10px;background:linear-gradient(90deg, #facc15, #f59e0b);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .login-text{color:var(--muted);font:600 14px Poppins;margin:0 0 25px}
+  .login-buttons{display:flex;gap:12px}
+  .login-buttons .btn{flex:1}
+
+  /* Main content */
+  .hero{margin:20px 0 15px}
+  h1{margin:8px 0 4px;font:900 22px/1.15 Poppins}
+  p.mut{color:var(--muted);margin:0;font-weight:800;font-size:13px}
+
+  .card{background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01)); border:1px solid var(--bd); border-radius:18px;margin:15px 0}
+  .pane{padding:18px}
+  
+  /* Payment Methods */
+  .payment-methods{margin:20px 0}
+  .method-tabs{display:flex;gap:8px;margin-bottom:15px;flex-wrap:wrap}
+  .method-tab{padding:10px 16px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--bd);color:var(--muted);font:800 12px Poppins;cursor:pointer;transition:all 0.2s ease;flex:1;min-width:120px;text-align:center}
+  .method-tab:hover{background:rgba(255,255,255,.08)}
+  .method-tab.active{background:linear-gradient(135deg, rgba(59,130,246,.2), rgba(34,197,94,.1));border-color:var(--pri);color:#fff}
+  .method-content{display:none}
+  .method-content.active{display:block}
+  
+  .bank-details{background:linear-gradient(135deg, rgba(59,130,246,.1), rgba(34,197,94,.05));border:1px solid rgba(59,130,246,.3);border-radius:16px;padding:20px;margin:15px 0}
+  .bank-header{display:flex;align-items:center;gap:12px;margin-bottom:15px}
+  .bank-logo{width:50px;height:50px;border-radius:10px;background:linear-gradient(135deg,#3b82f6,#8b5cf6);display:flex;align-items:center;justify-content:center;font:900 14px Poppins;color:#fff}
+  .bank-info{flex:1}
+  .bank-name{font:900 16px Poppins;color:#fff;margin:0 0 4px}
+  .bank-type{font:800 11px Poppins;color:var(--muted)}
+  .detail-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+  .detail-row:last-child{border-bottom:none}
+  .detail-label{font:800 12px Poppins;color:var(--muted);min-width:120px}
+  .detail-value{font:900 13px Poppins;color:#fff;flex:1}
+  .copy-btn{background:rgba(255,255,255,.1);border:1px solid var(--bd);border-radius:8px;padding:6px 10px;color:#fff;font:800 10px Poppins;cursor:pointer;transition:all 0.2s ease}
+  .copy-btn:hover{background:rgba(255,255,255,.15)}
+  .copy-btn.copied{background:var(--ok);border-color:var(--ok)}
+  
+  .qr-section{text-align:center;margin:20px 0;padding:20px;background:rgba(255,255,255,.05);border-radius:16px}
+  .qr-code{width:200px;height:200px;margin:0 auto 15px;border:2px solid var(--bd);border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;font:900 12px Poppins;color:var(--bg)}
+  .qr-hint{font:800 11px Poppins;color:var(--muted);margin-top:8px}
+  
+  .instructions{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3);border-radius:12px;padding:15px;margin:15px 0}
+  .instructions-title{font:900 13px Poppins;color:var(--warn);margin:0 0 8px;display:flex;align-items:center;gap:6px}
+  .instructions-list{font:800 11px Poppins;color:var(--muted);margin:0;padding-left:16px}
+  .instructions-list li{margin-bottom:4px}
+  
+  /* Amount Selection */
+  .amount-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin:15px 0}
+  .amount-option{padding:15px; border-radius:14px; background:rgba(255,255,255,.05); border:2px solid var(--bd); text-align:center; cursor:pointer; transition:all 0.2s ease}
+  .amount-option:hover{background:rgba(255,255,255,.08); transform:translateY(-2px)}
+  .amount-option.selected{background:linear-gradient(135deg, rgba(34,197,94,.15), rgba(34,197,94,.05)); border-color:var(--ok)}
+  .amount-value{font:900 18px Poppins; color:var(--gold)}
+  .amount-label{font:800 11px Poppins; color:var(--muted); margin-top:4px}
+  
+  /* Custom Amount */
+  .custom-amount{margin:15px 0}
+  label{display:block; font:900 12px Poppins; color:var(--muted); margin-bottom:8px}
+  .inp{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--bd);background:#141311;color:#fff;font:900 13px Poppins;transition:all 0.2s ease}
+  .inp:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 2px rgba(250,204,21,.15)}
+  
+  /* Upload Area */
+  .drop{position:relative;border:2px dashed rgba(255,255,255,.25);border-radius:16px;padding:20px;text-align:center;background:rgba(255,255,255,.05);color:#fff;transition:all 0.2s ease; margin:15px 0}
+  .drop:hover{background:rgba(255,255,255,.08)}
+  .drop.active{border-color:var(--gold);box-shadow:0 0 0 3px rgba(250,204,21,.15) inset}
+  .drop input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+  .drop .ph{font:900 14px Poppins;margin:3px 0 6px}
+  .drop .hint{color:var(--muted);font:800 11px Poppins}
+  .prev{margin-top:12px;display:none}
+  .prev img{max-width:100%;border-radius:12px;border:1px solid var(--bd);display:block}
+  
+  /* Buttons */
+  .btn{position:relative;display:inline-flex;align-items:center;gap:10px;justify-content:center;padding:14px 16px;border-radius:14px;border:1px solid var(--bd);background:rgba(255,255,255,.06);font:900 14px/1 Poppins;color:#fff;min-height:48px;text-transform:uppercase;letter-spacing:.35px;transition:all 0.2s ease;cursor:pointer;width:100%}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 5px 15px rgba(0,0,0,.2)}
+  .btn:active{transform:translateY(0)}
+  .btn.pri{background:linear-gradient(90deg,#3b82f6,#22c55e);border:0;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+  .btn.pri:hover{box-shadow:0 10px 25px rgba(59,130,246,.3)}
+  .btn:disabled{opacity:0.6; cursor:not-allowed; transform:none}
+  
+  /* Verification Overlay */
+  .overlay{position:fixed;inset:0;display:none;z-index:11000;background:radial-gradient(900px 450px at 80% -10%, rgba(43,36,19,.6) 0%, rgba(9,8,7,.9) 40%), rgba(9,8,7,.92);animation:fadeIn 0.3s ease}
+  .veriWrap{height:100%;display:flex;align-items:center;justify-content:center;padding:24px}
+  .vPanel{width:min(640px,96vw);text-align:center}
+  .vTitle{font-weight:800;font-size:24px;margin:0 0 8px;background:linear-gradient(90deg, #facc15, #f59e0b);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .vSub{color:#e7d8b6;font-size:15px;margin:0 0 16px}
+  .heroImg{width:140px;height:140px;margin:0 auto 16px;display:grid;place-items:center;border-radius:24px;background:linear-gradient(180deg,#1b170f,#12100c);border:1px solid rgba(250,204,21,.25);box-shadow:0 12px 32px rgba(0,0,0,.5);animation:pulse 2s infinite}
+  .steps{display:flex;flex-direction:column;gap:10px;margin:16px 0}
+  .step{display:flex;align-items:center;gap:12px;background:linear-gradient(180deg,#151310,#0f0d0b);border:1px solid #2a261d;border-radius:16px;padding:12px 14px;transition:all 0.3s ease}
+  .step:hover{transform:translateX(5px);border-color:var(--gold)}
+  .dotStep{width:16px;height:16px;border-radius:999px;background:#3a331f;border:1px solid #4a3f22;position:relative;overflow:hidden}
+  .dotStep.active::after{content:"";position:absolute;inset:0;animation:pulse 1.2s ease-in-out infinite;background:radial-gradient(circle at 50% 50%, var(--gold), rgba(250,204,21,.15))}
+  @keyframes pulse{0%{opacity:.3;transform:scale(.7)}50%{opacity:.9;transform:scale(.7)}100%{opacity:.3;transform:scale(.7)}}
+  .bar{margin-top:16px;height:12px;border-radius:999px;background:#1a170f;border:1px solid #2a261d;overflow:hidden}
+  .bar span{display:block;height:100%;width:0%;background:linear-gradient(90deg,#facc15,#f59e0b);animation:prog 2.4s cubic-bezier(.22,.8,.42,1) forwards}
+  
+  /* Toast Messages */
+  .toast{position:fixed;bottom:88px;left:50%;transform:translateX(-50%) translateY(20px);background:rgba(0,0,0,.9);border:1px solid var(--bd);color:#fff;padding:12px 16px;border-radius:14px;z-index:14000;max-width:92vw;text-align:center;font-weight:900;opacity:0;transition:all 0.3s ease;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+  .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+  .toast.success{background:var(--ok);border-color:rgba(22,163,74,.5);}
+  .toast.error{background:var(--err);border-color:rgba(239,68,68,.5);}
+  
+  /* Bottom nav */
+  nav.bnav{position:fixed;bottom:0;left:0;right:0;z-index:9500;display:flex;align-items:center;justify-content:space-around;gap:4px;background:rgba(10,10,10,.85);backdrop-filter:blur(14px);border-top:1px solid var(--bd);padding:8px max(10px, env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-right))}
+  .bnav .item{appearance:none;border:0;background:transparent;flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 6px;border-radius:14px;color:#fff;transition:all 0.2s ease}
+  .bnav .item svg{width:22px;height:22px;stroke:currentColor;transition:all 0.2s ease}
+  .bnav .lbl{font:900 11px Poppins}
+  .bnav .item.active{color:#fff;background:radial-gradient(60% 100% at 50% 0%, rgba(59,130,246,.25), transparent 60%), radial-gradient(60% 100% at 50% 100%, rgba(34,197,94,.25), transparent 60%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06), 0 8px 26px rgba(0,0,0,.35)}
+  .bnav .item.active::after{content:"";width:22px;height:3px;border-radius:3px;background:#fff}
+  .bnav .item:hover{background:rgba(255,255,255,.1)}
+</style>
+</head>
+<body>
+<!-- Loading Screen -->
+<div class="login-overlay" id="loadingOverlay" style="display: flex;">
+  <div class="login-card">
+    <div class="login-icon">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="login-title">Loading...</div>
+    <div class="login-text">Checking authentication</div>
+  </div>
+</div>
+
+<!-- Login Required Overlay -->
+<div class="login-overlay" id="loginOverlay" style="display: none;">
+  <div class="login-card">
+    <div class="login-icon">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M12 15l5.5-5.5M12 15l-5.5-5.5M12 15V3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M4 21h16" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="login-title">Login Required</div>
+    <div class="login-text">You need to be logged in to recharge your wallet.</div>
+    <div class="login-buttons">
+      <button class="btn" id="loginCancelBtn">Cancel</button>
+      <button class="btn pri" id="loginRedirectBtn">Login Now</button>
+    </div>
+  </div>
+</div>
+
+<header class="hdr">
+  <div class="nav">
+    <div class="brand">
+      <div class="logo"></div>
+      <b>Recharge Wallet</b>
+    </div>
+    <div class="sp"></div>
+    <button class="ico-btn" onclick="history.back()" title="Back">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M19 12H5M12 19l-7-7 7-7" stroke-width="2"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="hero">
+    <h1>Wallet Recharge</h1>
+    <p class="mut">Add funds to your VVIP wallet securely</p>
+  </section>
+
+  <!-- Current Balance -->
+  <div class="card">
+    <div class="pane">
+      <div style="text-align:center; padding:10px 0">
+        <div style="font:800 12px Poppins; color:var(--muted); margin-bottom:8px">Current Balance</div>
+        <div style="font:900 32px Poppins; color:var(--gold)" id="currentBalance">PKR 0</div>
+        <div style="font:800 11px Poppins; color:var(--muted); margin-top:4px" id="walletNumberDisplay">Wallet: WLT-PK-25-4F9X-7Q2D</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Payment Methods Section -->
+  <div class="card">
+    <div class="pane">
+      <div class="section-title" style="display:flex;align-items:center;gap:8px;margin:0 0 15px 0;font:900 16px Poppins">
+        <svg viewBox="0 0 24 24" fill="none" style="width:18px;height:18px">
+          <path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83" stroke="currentColor" stroke-width="2"/>
+        </svg>
+        Payment Methods
+      </div>
+      
+      <div class="payment-methods">
+        <div class="method-tabs" id="methodTabs">
+          <!-- Tabs will be populated by JavaScript -->
+        </div>
+        
+        <div class="method-contents" id="methodContents">
+          <!-- Contents will be populated by JavaScript -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pending Transactions -->
+  <div class="card" id="pending-transactions-card" style="display: none;">
+    <div class="pane">
+      <div class="section-title" style="display:flex;align-items:center;gap:8px;margin:0 0 15px 0;font:900 16px Poppins">
+        <svg viewBox="0 0 24 24" fill="none" style="width:18px;height:18px">
+          <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" stroke-width="2"/>
+        </svg>
+        Pending Recharges
+      </div>
+      <div id="pending-transactions-list">
+        <!-- Pending transactions will be listed here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Recharge Form -->
+  <div class="card">
+    <div class="pane">
+      <div class="section-title" style="display:flex;align-items:center;gap:8px;margin:0 0 15px 0;font:900 16px Poppins">
+        <svg viewBox="0 0 24 24" fill="none" style="width:18px;height:18px">
+          <path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83" stroke="currentColor" stroke-width="2"/>
+        </svg>
+        Recharge Amount
+      </div>
+      
+      <!-- Quick Amount Selection -->
+      <div class="amount-grid">
+        <div class="amount-option" data-amount="500">
+          <div class="amount-value">PKR 500</div>
+          <div class="amount-label">Popular</div>
+        </div>
+        <div class="amount-option" data-amount="1000">
+          <div class="amount-value">PKR 1,000</div>
+          <div class="amount-label">Best Value</div>
+        </div>
+        <div class="amount-option" data-amount="2000">
+          <div class="amount-value">PKR 2,000</div>
+          <div class="amount-label">Maximum</div>
+        </div>
+      </div>
+      
+      <!-- Custom Amount -->
+      <div class="custom-amount">
+        <label for="customAmount">Or enter custom amount (Minimum: PKR 100)</label>
+        <input class="inp" id="customAmount" type="number" placeholder="Enter amount in PKR" inputmode="decimal" min="100" />
+      </div>
+      
+      <!-- Transaction ID -->
+      <div class="input-group">
+        <label for="transactionId">Transaction ID</label>
+        <input class="inp" id="transactionId" placeholder="Enter 10-13 digit transaction ID" inputmode="numeric" maxlength="13" />
+        <div style="font:800 11px Poppins; color:var(--muted); margin-top:6px">
+          Must be 10-13 digits and not start with 03
+        </div>
+      </div>
+      
+      <!-- Receipt Upload -->
+      <label for="receiptImage">Payment Receipt (Required for verification)</label>
+      <div class="drop" id="drop">
+        <input type="file" id="receiptImage" accept="image/*" required>
+        <div class="ph">Drag & drop or click to upload receipt</div>
+        <div class="hint">JPG/PNG/WEBP, ≤ 8 MB. Min width: 420px for better OCR</div>
+        <div class="prev" id="prev"><img id="preview" alt="preview" /></div>
+      </div>
+      
+      <!-- Terms -->
+      <div style="margin:15px 0; padding:12px; background:rgba(255,255,255,.05); border-radius:12px">
+        <div style="font:900 12px Poppins; color:var(--muted); margin-bottom:6px">Verification Process:</div>
+        <div style="font:800 11px Poppins; color:var(--muted)">
+          • OCR will read receipt for account holder name (must match "Rozina Kiyani")<br>
+          • Transaction ID must be valid 10-13 digits<br>
+          • Amount must match your selected recharge amount<br>
+          • Transaction ID cannot be reused
+        </div>
+      </div>
+      
+      <button class="btn pri" id="submitRecharge">
+        <svg viewBox="0 0 24 24" fill="none" style="width:18px;height:18px">
+          <path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83" stroke="currentColor" stroke-width="2"/>
+        </svg>
+        VERIFY & RECHARGE
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Verification Overlay -->
+<div class="overlay" id="overlay" aria-hidden="true">
+  <div class="veriWrap">
+    <div class="vPanel">
+      <div class="heroImg" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 3l7 4v6c0 5-7 8-7 8s-7-3-7-8V7l7-4z" stroke="#facc15" stroke-width="1.6"/>
+          <path d="M9 12l2 2 4-4" stroke="#fefce8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="vTitle" id="verifyTitle">Verifying Payment...</div>
+      <div class="vSub" id="verifySub">Reading receipt and validating transaction</div>
+      <div class="steps">
+        <div class="step"><div class="dotStep" id="d1"></div><div class="sTxt">Reading Receipt with OCR</div></div>
+        <div class="step"><div class="dotStep" id="d2"></div><div class="sTxt">Validating Account Holder Name</div></div>
+        <div class="step"><div class="dotStep" id="d3"></div><div class="sTxt">Extracting Transaction ID</div></div>
+        <div class="step"><div class="dotStep" id="d4"></div><div class="sTxt">Verifying Payment Amount</div></div>
+        <div class="step"><div class="dotStep" id="d5"></div><div class="sTxt">Processing Wallet Recharge</div></div>
+      </div>
+      <div class="bar" aria-hidden="true"><span id="vBar"></span></div>
+    </div>
+  </div>
+</div>
+
+<!-- Bottom Nav -->
+<nav class="bnav" id="bnav">
+  <button class="item" data-href="./index.html" type="button" aria-label="Home">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l9-8 9 8v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+    <span class="lbl">Home</span>
+  </button>
+  <button class="item" data-href="./verify.html" type="button" aria-label="Verify">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" stroke-width="2"/><path d="M12 6v6l4 2" stroke-width="2"/></svg>
+    <span class="lbl">Verify</span>
+  </button>
+  <button class="item" data-href="./redeem.html" type="button" aria-label="Redeem">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 12h14" stroke-width="2"/></svg>
+    <span class="lbl">Redeem</span>
+  </button>
+  <button class="item" data-href="./wallet.html" type="button" aria-label="Wallet">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M21 12V7H5a2 2 0 0 1-2-2 2 2 0 0 1 2-2h14v4"/>
+      <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/>
+      <path d="M18 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/>
+    </svg>
+    <span class="lbl">Wallet</span>
+  </button>
+  <button class="item" data-href="./accounts.html" type="button" aria-label="Account">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    <span class="lbl">Account</span>
+  </button>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+
+/* Enhanced Authentication Check */
+let currentUser = null;
+let authChecked = false;
+let selectedAmount = 0;
+
+/* Payment Methods Data */
+let paymentMethods = [];
+
+/* Load Payment Methods */
+async function loadPaymentMethods() {
+  try {
+    const response = await fetch('./get_payment_methods.php');
+    const result = await response.json();
+    
+    if (result.success) {
+      paymentMethods = result.payment_methods;
+      renderPaymentMethods();
+    } else {
+      // Fallback to default payment methods
+      paymentMethods = [
+        {
+          id: 'hbl',
+          bank_name: 'Habib Bank Limited (HBL)',
+          account_holder: 'Rozina Kiyani',
+          account_number: '0152-7901-6784-01',
+          iban: 'PK00HABB0001527901678401',
+          type: 'Current Account',
+          branch: 'Main Branch, Karachi',
+          routing_code: 'HABBPKKA',
+          swift_code: 'HABBPKKA',
+          notes: '24/7 transfers accepted. Include transaction ID in remarks. Processing time: 2-15 minutes.',
+          qr_code: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgdmlld0JveD0iMCAwIDIwMCAyMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjIwMCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNmZmYiLz48dGV4dCB4PSIxMDAiIHk9IjEwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjEyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMDAwIj5IQkwgQmFuayBRUiBDb2RlPC90ZXh0Pjwvc3ZnPg==',
+          logo_color: '#3b82f6',
+          is_active: true
+        },
+        {
+          id: 'ubl',
+          bank_name: 'United Bank Limited (UBL)',
+          account_holder: 'Rozina Kiyani',
+          account_number: '1234-5678-9012-34',
+          iban: 'PK00UNIL0001234567890123',
+          type: 'Savings Account',
+          branch: 'Gulshan Branch, Lahore',
+          routing_code: 'UNILPKLA',
+          swift_code: 'UNILPKKA',
+          notes: 'Fast processing. Transaction ID mandatory. Include purpose as "Wallet Recharge".',
+          qr_code: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgdmlld0JveD0iMCAwIDIwMCAyMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjIwMCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNmZmYiLz48dGV4dCB4PSIxMDAiIHk9IjEwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjEyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMDAwIj5VQkwgQmFuayBRUiBDb2RlPC90ZXh0Pjwvc3ZnPg==',
+          logo_color: '#8b5cf6',
+          is_active: true
+        },
+        {
+          id: 'mcb',
+          bank_name: 'MCB Bank 22 Limited',
+          account_holder: '5678433548',
+          account_number: '5678-9546-465-78',
+          iban: 'PK00MCBL0005678901234567',
+          type: 'Current Account',
+          branch: 'Blue Area, Islamabad',
+          routing_code: 'MCBLPKIS',
+          swift_code: 'MCBLPKKA',
+          notes: 'Instant transfers preferred. Include purpose. Minimum transfer: PKR 100.',
+          qr_code: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgdmlld0JveD0iMCAwIDIwMCAyMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjIwMCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNmZmYiLz48dGV4dCB4PSIxMDAiIHk9IjEwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjEyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMDAwIj5NQ0IgQmFuayBRUiBDb2RlPC90ZXh0Pjwvc3ZnPg==',
+          logo_color: '#ef4444',
+          is_active: true
+        }
+      ];
+      renderPaymentMethods();
+    }
+  } catch (error) {
+    console.error('Failed to load payment methods:', error);
+    // Use fallback data
+    paymentMethods = [
+      {
+        id: 'hbl',
+        bank_name: 'Habib Bank Limited (HBL)',
+        account_holder: 'Rozina Kiyani',
+        account_number: '0152-7901-6784-01',
+        iban: 'PK00HABB0001527901678401',
+        type: 'Current Account',
+        branch: 'Main Branch, Karachi',
+        routing_code: 'HABBPKKA',
+        swift_code: 'HABBPKKA',
+        notes: '24/7 transfers accepted. Include transaction ID in remarks.',
+        qr_code: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgdmlld0JveD0iMCAwIDIwMCAyMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjIwMCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNmZmYiLz48dGV4dCB4PSIxMDAiIHk9IjEwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjEyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMDAwIj5IQkwgQmFuayBRUiBDb2RlPC90ZXh0Pjwvc3ZnPg==',
+        logo_color: '#3b82f6',
+        is_active: true
+      }
+    ];
+    renderPaymentMethods();
+  }
+}
+
+/* Render Payment Methods */
+function renderPaymentMethods() {
+  const tabsContainer = $('#methodTabs');
+  const contentsContainer = $('#methodContents');
+  
+  if (!paymentMethods.length) {
+    tabsContainer.innerHTML = '<div style="text-align:center; color:var(--muted); font:800 12px Poppins; padding:20px">No payment methods available</div>';
+    return;
+  }
+  
+  // Clear containers
+  tabsContainer.innerHTML = '';
+  contentsContainer.innerHTML = '';
+  
+  // Create tabs and contents
+  paymentMethods.forEach((method, index) => {
+    if (!method.is_active) return;
+    
+    // Create tab
+    const tab = document.createElement('div');
+    tab.className = `method-tab ${index === 0 ? 'active' : ''}`;
+    tab.textContent = method.bank_name.split(' ')[0]; // Show short name
+    tab.setAttribute('data-method', method.id);
+    tab.addEventListener('click', () => switchPaymentMethod(method.id));
+    
+    tabsContainer.appendChild(tab);
+    
+    // Create content
+    const content = document.createElement('div');
+    content.className = `method-content ${index === 0 ? 'active' : ''}`;
+    content.id = `method-${method.id}`;
+    content.innerHTML = renderMethodContent(method);
+    
+    contentsContainer.appendChild(content);
+  });
+}
+
+/* Render Method Content */
+function renderMethodContent(method) {
+  return `
+    <div class="bank-details">
+      <div class="bank-header">
+        <div class="bank-logo" style="background: linear-gradient(135deg, ${method.logo_color || '#3b82f6'}, ${method.logo_color ? method.logo_color + '80' : '#8b5cf6'})">
+          ${method.bank_name.split(' ').map(word => word[0]).join('')}
+        </div>
+        <div class="bank-info">
+          <div class="bank-name">${method.bank_name}</div>
+          <div class="bank-type">${method.type} • ${method.branch}</div>
+        </div>
+      </div>
+      
+      <div class="detail-rows">
+        <div class="detail-row">
+          <div class="detail-label">Account Holder</div>
+          <div class="detail-value">${method.account_holder}</div>
+          <button class="copy-btn" data-text="${method.account_holder}">Copy</button>
+        </div>
+        
+        <div class="detail-row">
+          <div class="detail-label">Account Number</div>
+          <div class="detail-value">${method.account_number}</div>
+          <button class="copy-btn" data-text="${method.account_number}">Copy</button>
+        </div>
+        
+        <div class="detail-row">
+          <div class="detail-label">IBAN</div>
+          <div class="detail-value">${method.iban}</div>
+          <button class="copy-btn" data-text="${method.iban}">Copy</button>
+        </div>
+        
+        ${method.routing_code ? `
+        <div class="detail-row">
+          <div class="detail-label">Routing Code</div>
+          <div class="detail-value">${method.routing_code}</div>
+          <button class="copy-btn" data-text="${method.routing_code}">Copy</button>
+        </div>
+        ` : ''}
+        
+        ${method.swift_code ? `
+        <div class="detail-row">
+          <div class="detail-label">SWIFT Code</div>
+          <div class="detail-value">${method.swift_code}</div>
+          <button class="copy-btn" data-text="${method.swift_code}">Copy</button>
+        </div>
+        ` : ''}
+      </div>
+    </div>
+    
+    ${method.qr_code ? `
+    <div class="qr-section">
+      <div class="qr-code">
+        <img src="${method.qr_code}" alt="${method.bank_name} QR Code" style="width:100%;height:100%;object-fit:cover;border-radius:8px" />
+      </div>
+      <div class="qr-hint">Scan to get bank details instantly</div>
+    </div>
+    ` : ''}
+    
+    ${method.notes ? `
+    <div class="instructions">
+      <div class="instructions-title">
+        <svg viewBox="0 0 24 24" fill="none" style="width:14px;height:14px">
+          <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" stroke-width="2"/>
+        </svg>
+        Important Instructions
+      </div>
+      <ul class="instructions-list">
+        ${method.notes.split('. ').filter(note => note.trim()).map(note => `<li>${note.trim()}</li>`).join('')}
+      </ul>
+    </div>
+    ` : ''}
+  `;
+}
+
+/* Switch Payment Method */
+function switchPaymentMethod(methodId) {
+  // Update tabs
+  $$('.method-tab').forEach(tab => {
+    tab.classList.toggle('active', tab.getAttribute('data-method') === methodId);
+  });
+  
+  // Update contents
+  $$('.method-content').forEach(content => {
+    content.classList.toggle('active', content.id === `method-${methodId}`);
+  });
+}
+
+/* Copy to Clipboard */
+function setupCopyButtons() {
+  document.addEventListener('click', (e) => {
+    if (e.target.classList.contains('copy-btn')) {
+      const text = e.target.getAttribute('data-text');
+      copyToClipboard(text, e.target);
+    }
+  });
+}
+
+async function copyToClipboard(text, button) {
+  try {
+    await navigator.clipboard.writeText(text);
+    
+    // Visual feedback
+    const originalText = button.textContent;
+    button.textContent = 'Copied!';
+    button.classList.add('copied');
+    
+    setTimeout(() => {
+      button.textContent = originalText;
+      button.classList.remove('copied');
+    }, 2000);
+    
+    toast('Copied to clipboard!', 'success');
+  } catch (err) {
+    console.error('Failed to copy: ', err);
+    toast('Failed to copy', 'error');
+  }
+}
+
+async function checkAuth() {
+  $('#loadingOverlay').style.display = 'flex';
+  $('#loginOverlay').style.display = 'none';
+
+  try {
+    const response = await fetch('./validate_session.php', {
+      cache: 'no-cache',
+      headers: { 'Cache-Control': 'no-cache' }
+    });
+    const result = await response.json();
+    
+    if (result.valid) {
+      currentUser = result.user;
+      authChecked = true;
+      $('#loadingOverlay').style.display = 'none';
+      $('#loginOverlay').style.display = 'none';
+      loadWalletData();
+      loadPendingTransactions();
+      return true;
+    } else {
+      currentUser = null;
+      authChecked = true;
+      $('#loadingOverlay').style.display = 'none';
+      $('#loginOverlay').style.display = 'flex';
+      return false;
+    }
+  } catch (error) {
+    console.error('Auth check failed:', error);
+    currentUser = null;
+    authChecked = true;
+    $('#loadingOverlay').style.display = 'none';
+    $('#loginOverlay').style.display = 'flex';
+    return false;
+  }
+}
+
+// Check auth immediately
+document.addEventListener('DOMContentLoaded', function() {
+  checkAuth();
+  loadPaymentMethods();
+  setupCopyButtons();
+});
+
+// Redirect to login
+$('#loginRedirectBtn').addEventListener('click', () => {
+  window.location.href = 'login.html';
+});
+
+// Cancel login redirect
+$('#loginCancelBtn').addEventListener('click', () => {
+  window.location.href = 'index.html';
+});
+
+/* Load Wallet Data */
+async function loadWalletData() {
+  try {
+    const response = await fetch('./get_wallet.php');
+    const result = await response.json();
+
+    if (result.success) {
+      $('#currentBalance').textContent = `PKR ${result.wallet.balance.toLocaleString()}`;
+      $('#walletNumberDisplay').textContent = `Wallet: ${result.wallet.wallet_number}`;
+    }
+  } catch (error) {
+    console.error('Failed to load wallet data:', error);
+  }
+}
+
+/* Pending Transactions Management */
+async function loadPendingTransactions() {
+  try {
+    const response = await fetch('./get_pending_approvals.php');
+    const result = await response.json();
+
+    if (result.success && result.approvals.length > 0) {
+      $('#pending-transactions-card').style.display = 'block';
+      renderPendingTransactions(result.approvals);
+    } else {
+      $('#pending-transactions-card').style.display = 'none';
+    }
+  } catch (error) {
+    console.error('Failed to load pending transactions:', error);
+  }
+}
+
+function renderPendingTransactions(approvals) {
+  const container = $('#pending-transactions-list');
+  const pendingApprovals = approvals.filter(approval => approval.status === 'pending');
+  
+  if (pendingApprovals.length === 0) {
+    container.innerHTML = `
+      <div style="text-align: center; padding: 20px; color: var(--muted);">
+        <div style="font: 600 13px Poppins;">No pending transactions</div>
+      </div>
+    `;
+    return;
+  }
+  
+  container.innerHTML = pendingApprovals.map(approval => {
+    const createdDate = new Date(approval.created_at).toLocaleString();
+    const timeRemaining = Math.max(0, Math.floor((new Date(approval.auto_approve_at) - new Date()) / 60000));
+    
+    return `
+      <div class="pending-transaction" style="background: rgba(245,158,11,.1); border: 1px solid rgba(245,158,11,.3); border-radius: 12px; padding: 12px; margin-bottom: 10px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+          <div style="font: 900 14px Poppins; color: var(--warn);">PKR ${approval.amount}</div>
+          <div style="font: 800 11px Poppins; color: var(--warn);">Pending</div>
+        </div>
+        <div style="font: 600 11px Poppins; color: var(--muted); margin-bottom: 5px;">
+          Transaction ID: ${approval.transaction_id}
+        </div>
+        <div style="font: 600 11px Poppins; color: var(--muted); margin-bottom: 5px;">
+          Submitted: ${createdDate}
+        </div>
+        <div style="font: 600 11px Poppins; color: var(--muted);">
+          Auto-approves in: ${timeRemaining} minutes
+        </div>
+        <div style="margin-top: 8px;">
+          <button class="btn btn-sm" onclick="checkSingleApprovalStatus('${approval.id}')" style="padding: 6px 12px; font-size: 11px;">
+            Check Status
+          </button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+async function checkSingleApprovalStatus(approvalId) {
+  try {
+    const response = await fetch('./check_approval_status.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ approval_id: approvalId })
+    });
+    
+    const result = await response.json();
+    
+    if (result.success) {
+      if (result.status === 'approved') {
+        toast(`Payment approved! New balance: PKR ${result.new_balance}`, 'success');
+        await loadWalletData();
+        loadPendingTransactions(); // Refresh the list
+      } else if (result.status === 'rejected') {
+        toast('Payment request was rejected', 'error');
+        loadPendingTransactions(); // Refresh the list
+      } else {
+        toast('Still pending approval', 'warning');
+      }
+    }
+  } catch (error) {
+    console.error('Failed to check approval status:', error);
+    toast('Failed to check status', 'error');
+  }
+}
+
+/* Amount Selection */
+$$('.amount-option').forEach(option => {
+  option.addEventListener('click', () => {
+    $$('.amount-option').forEach(opt => opt.classList.remove('selected'));
+    option.classList.add('selected');
+    selectedAmount = parseInt(option.getAttribute('data-amount'));
+    $('#customAmount').value = '';
+  });
+});
+
+/* Custom Amount Input */
+$('#customAmount').addEventListener('input', (e) => {
+  const value = parseInt(e.target.value);
+  if (!isNaN(value) && value >= 100) {
+    selectedAmount = value;
+    $$('.amount-option').forEach(opt => opt.classList.remove('selected'));
+  }
+});
+
+/* Upload preview */
+const drop = $('#drop'), input = $('#receiptImage'), prevBox = $('#prev'), preview = $('#preview');
+let selectedFile = null;
+
+function showPreview(f) {
+  if (!f) return;
+  selectedFile = f;
+  const url = URL.createObjectURL(f);
+  preview.src = url;
+  prevBox.style.display = 'block';
+}
+
+drop.addEventListener('dragover', e => {
+  e.preventDefault();
+  drop.classList.add('active');
+});
+
+drop.addEventListener('dragleave', () => {
+  drop.classList.remove('active');
+});
+
+drop.addEventListener('drop', e => {
+  e.preventDefault();
+  drop.classList.remove('active');
+  const f = e.dataTransfer.files?.[0];
+  if (f) {
+    input.files = e.dataTransfer.files;
+    showPreview(f);
+  }
+});
+
+input.addEventListener('change', e => {
+  const f = e.target.files?.[0];
+  if (f) showPreview(f);
+});
+
+/* Verification Overlay Controls */
+let overlayStart = 0;
+
+function overlayOn(title, subtitle) {
+  overlayStart = Date.now();
+  document.body.classList.add('lock');
+  $('#overlay').style.display = 'block';
+  $('#overlay').setAttribute('aria-hidden', 'false');
+  $('#verifyTitle').textContent = title || 'Verifying Payment...';
+  $('#verifySub').textContent = subtitle || 'Reading receipt and validating transaction';
+  ['d1', 'd2', 'd3', 'd4', 'd5'].forEach(id => $(`#${id}`).classList.remove('active'));
+  const bar = $('#vBar');
+  bar.style.animation = 'none';
+  void bar.offsetWidth;
+  bar.style.animation = null;
+}
+
+function overlayStep(n, txt) {
+  $('#verifySub').textContent = txt;
+  $(`#d${n}`)?.classList.add('active');
+}
+
+function overlayOff() {
+  document.body.classList.remove('lock');
+  $('#overlay').style.display = 'none';
+  $('#overlay').setAttribute('aria-hidden', 'true');
+}
+
+function overlayOffWait(min = 3000) {
+  const elapsed = Date.now() - overlayStart;
+  const wait = Math.max(0, min - elapsed);
+  return new Promise(resolve => setTimeout(() => {
+    overlayOff();
+    resolve();
+  }, wait));
+}
+
+/* OCR Functions */
+const TARGET_NAME = 'Rozina Kiyani';
+
+function fuzzyNameOk(text) {
+  if (!text) return false;
+  
+  const upperText = text.toUpperCase();
+  const variations = [
+    'ROZINA KIYANI',
+    'ROZINA KIANI',
+    'ROZINA KAYANI',
+    'ROZEENA KIYANI',
+    'ROZINA  KIYANI',
+    'ROZINA-KIYANI',
+    'ROZINA',
+    'KIYANI'
+  ];
+  
+  for (const variation of variations) {
+    if (upperText.includes(variation)) {
+      return true;
+    }
+  }
+  
+  const words = upperText.split(/\s+/);
+  for (let i = 0; i < words.length - 1; i++) {
+    const twoWords = words[i] + ' ' + words[i + 1];
+    if (levenshtein(twoWords, TARGET_NAME.toUpperCase()) <= 3) {
+      return true;
+    }
+  }
+  
+  return false;
+}
+
+function levenshtein(a, b) {
+  if (a.length === 0) return b.length;
+  if (b.length === 0) return a.length;
+  
+  const matrix = [];
+  
+  for (let i = 0; i <= b.length; i++) {
+    matrix[i] = [i];
+  }
+  
+  for (let j = 0; j <= a.length; j++) {
+    matrix[0][j] = j;
+  }
+  
+  for (let i = 1; i <= b.length; i++) {
+    for (let j = 1; j <= a.length; j++) {
+      if (b.charAt(i-1) === a.charAt(j-1)) {
+        matrix[i][j] = matrix[i-1][j-1];
+      } else {
+        matrix[i][j] = Math.min(matrix[i-1][j-1] + 1,
+                                Math.min(matrix[i][j-1] + 1,
+                                         matrix[i-1][j] + 1));
+      }
+    }
+  }
+  
+  return matrix[b.length][a.length];
+}
+
+async function ocrText(file) {
+  try {
+    const worker = await Tesseract.createWorker('eng');
+    
+    await worker.setParameters({
+      tessedit_pageseg_mode: Tesseract.PSM.AUTO,
+      tessedit_char_whitelist: '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz ./-@$&',
+      preserve_interword_spaces: '1',
+    });
+    
+    const { data: { text } } = await worker.recognize(file);
+    await worker.terminate();
+    
+    return text || '';
+  } catch(e) { 
+    console.error('OCR Error:', e);
+    return ''; 
+  }
+}
+
+function validateTransactionId(id) {
+  if (id.startsWith('03')) {
+    return { valid: false, reason: 'Fake ID detected (starts with 03)' };
+  }
+  
+  if (!/^\d+$/.test(id)) {
+    return { valid: false, reason: 'ID must contain only numbers' };
+  }
+  
+  if (id.length < 10 || id.length > 13) {
+    return { valid: false, reason: 'ID must be 10-13 digits' };
+  }
+  
+  return { valid: true };
+}
+
+function extractAmount(text, expectedAmount) {
+  if (!text) return { found: false, amount: 0 };
+
+  const amountRegex = /\b\d{1,3}(?:,\d{3})*(?:\.\d{1,4})?\b/g;
+  const matches = text.match(amountRegex);
+
+  if (matches) {
+    for (const match of matches) {
+      const numericValue = parseFloat(match.replace(/,/g, ''));
+      const rounded = Math.round(numericValue * 100) / 100;
+
+      if (!isNaN(rounded) && Math.abs(rounded - expectedAmount) <= 1) {
+        return { found: true, amount: rounded };
+      }
+    }
+  }
+
+  return { found: false, amount: 0 };
+}
+
+/* Simplified Approval Flow */
+function showApprovalPending(approvalId, autoApproveTime, amount) {
+  const overlay = document.createElement('div');
+  overlay.className = 'overlay';
+  overlay.style.display = 'block';
+  overlay.innerHTML = `
+    <div class="veriWrap">
+      <div class="vPanel">
+        <div class="heroImg" style="background: linear-gradient(180deg,#1b170f,#12100c); border: 2px solid var(--warn);">
+          <svg viewBox="0 0 24 24" fill="none" style="width: 60px; height: 60px;">
+            <path d="M12 15v2m0-8v4m9-2a9 9 0 1 1-18 0 9 9 0 0 1 18 0z" stroke="#f59e0b" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="vTitle" style="color: var(--warn);">Waiting for Approval ⏳</div>
+        <div class="vSub">Your recharge of <strong>PKR ${amount}</strong> is pending admin verification</div>
+        
+        <div style="background: rgba(245,158,11,.1); border: 1px solid rgba(245,158,11,.3); border-radius: 12px; padding: 15px; margin: 20px 0;">
+          <div style="font: 600 13px Poppins; color: var(--muted); line-height: 1.4;">
+            • Usually approved within <strong style="color: var(--ok);">2-5 minutes</strong><br>
+            • Auto-approved in <strong id="countdownTimer">30:00</strong> if no response<br>
+            • Page will update automatically
+          </div>
+        </div>
+        
+        <div style="margin-top: 20px;">
+          <button class="btn pri" onclick="checkApprovalStatus('${approvalId}')">
+            Check Status Now
+          </button>
+        </div>
+        
+        <div style="margin-top: 15px; text-align: center;">
+          <div style="font: 800 11px Poppins; color: var(--muted);">
+            Approval ID: ${approvalId}
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+  
+  document.body.appendChild(overlay);
+  
+  // Start countdown timer
+  startCountdown(autoApproveTime, 'countdownTimer');
+  
+  // Start periodic status checking
+  window.approvalCheckInterval = setInterval(() => {
+    checkApprovalStatus(approvalId);
+  }, 30000); // Check every 30 seconds
+}
+
+function startCountdown(autoApproveTime, elementId) {
+  const countdownElement = document.getElementById(elementId);
+  const targetTime = new Date(autoApproveTime).getTime();
+  
+  function updateCountdown() {
+    const now = new Date().getTime();
+    const distance = targetTime - now;
+    
+    if (distance <= 0) {
+      countdownElement.textContent = '00:00';
+      return;
+    }
+    
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+    
+    countdownElement.textContent = 
+      `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+  }
+  
+  updateCountdown();
+  window.countdownInterval = setInterval(updateCountdown, 1000);
+}
+
+function showApprovalSuccess(newBalance) {
+  const overlay = document.querySelector('.overlay');
+  if (overlay) {
+    overlay.innerHTML = `
+      <div class="veriWrap">
+        <div class="vPanel">
+          <div class="heroImg" style="background: linear-gradient(180deg,#0f2a1f,#0a1f15); border: 2px solid var(--ok);">
+            <svg viewBox="0 0 24 24" fill="none" style="width: 60px; height: 60px;">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke="#16a34a" stroke-width="1.5"/>
+              <path d="m9 11 3 3L22 4" stroke="#16a34a" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <div class="vTitle" style="color: var(--ok);">Payment Approved! ✅</div>
+          <div class="vSub">Your recharge has been approved successfully</div>
+          
+          <div style="background: rgba(22,163,74,.1); border: 1px solid rgba(22,163,74,.3); border-radius: 12px; padding: 20px; margin: 20px 0;">
+            <div style="font: 900 32px Poppins; color: var(--ok); text-align: center;">
+              PKR ${newBalance.toLocaleString()}
+            </div>
+            <div style="font: 800 12px Poppins; color: var(--muted); text-align: center; margin-top: 5px;">
+              New Wallet Balance
+            </div>
+          </div>
+          
+          <div style="font: 600 13px Poppins; color: var(--muted); text-align: center; margin: 15px 0;">
+            Redirecting to wallet in <span id="redirectCountdown">3</span> seconds...
+          </div>
+        </div>
+      </div>
+    `;
+    
+    // Start countdown and redirect
+    startRedirectCountdown(3);
+  }
+}
+
+function startRedirectCountdown(seconds) {
+  let countdown = seconds;
+  const countdownElement = document.getElementById('redirectCountdown');
+  
+  const countdownInterval = setInterval(() => {
+    countdown--;
+    if (countdownElement) {
+      countdownElement.textContent = countdown;
+    }
+    
+    if (countdown <= 0) {
+      clearInterval(countdownInterval);
+      redirectToWallet();
+    }
+  }, 1000);
+}
+
+function redirectToWallet() {
+  resetForm();
+  loadWalletData();
+  window.location.href = 'wallet.html';
+}
+
+function showApprovalRejected() {
+  const overlay = document.querySelector('.overlay');
+  if (overlay) {
+    overlay.innerHTML = `
+      <div class="veriWrap">
+        <div class="vPanel">
+          <div class="heroImg" style="background: linear-gradient(180deg,#2a1a1a,#1a0f0f); border: 2px solid var(--err);">
+            <svg viewBox="0 0 24 24" fill="none" style="width: 60px; height: 60px;">
+              <path d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" stroke="#ef4444" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <div class="vTitle" style="color: var(--err);">Approval Rejected ❌</div>
+          <div class="vSub">Your recharge request was not approved</div>
+          
+          <div style="background: rgba(239,68,68,.1); border: 1px solid rgba(239,68,68,.3); border-radius: 12px; padding: 15px; margin: 20px 0;">
+            <div style="font: 600 13px Poppins; color: var(--muted); text-align: center;">
+              Please contact support for more information
+            </div>
+          </div>
+          
+          <button class="btn" onclick="closeApprovalOverlay()" style="margin-top: 10px;">
+            Try Again
+          </button>
+        </div>
+      </div>
+    `;
+  }
+}
+
+function closeApprovalOverlay() {
+  const overlay = document.querySelector('.overlay');
+  if (overlay) {
+    overlay.remove();
+  }
+  
+  clearInterval(window.approvalCheckInterval);
+  clearInterval(window.countdownInterval);
+  setLoading($('#submitRecharge'), false);
+}
+
+async function checkApprovalStatus(approvalId) {
+  try {
+    const response = await fetch('./check_approval_status.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ approval_id: approvalId })
+    });
+    
+    const result = await response.json();
+    
+    if (result.success) {
+      if (result.status === 'approved') {
+        clearInterval(window.approvalCheckInterval);
+        clearInterval(window.countdownInterval);
+        showApprovalSuccess(result.new_balance);
+      } else if (result.status === 'rejected') {
+        clearInterval(window.approvalCheckInterval);
+        clearInterval(window.countdownInterval);
+        showApprovalRejected();
+      }
+      // If still pending, do nothing - counter continues
+    }
+  } catch (error) {
+    console.error('Failed to check approval status:', error);
+  }
+}
+
+/* Recharge Process */
+$('#submitRecharge').addEventListener('click', async () => {
+  if (!currentUser) {
+    toast('Please login to recharge wallet', 'error');
+    window.location.href = 'login.html';
+    return;
+  }
+
+  // Validate amount
+  if (selectedAmount < 100) {
+    toast('Minimum recharge amount is PKR 100', 'error');
+    return;
+  }
+
+  const txnId = $('#transactionId').value.trim();
+  
+  // Validate transaction ID
+  const idValidation = validateTransactionId(txnId);
+  if (!idValidation.valid) {
+    toast(idValidation.reason, 'error');
+    return;
+  }
+
+  // Check if image is uploaded
+  if (!input.files?.length) {
+    toast('Receipt image is required for verification', 'error');
+    drop.style.borderColor = 'var(--err)';
+    setTimeout(() => { drop.style.borderColor = ''; }, 2000);
+    return;
+  }
+
+  // Start verification process
+  setLoading($('#submitRecharge'), true);
+  
+  // Show different overlay based on amount
+  if (selectedAmount >= 500) {
+    overlayOn(
+      'Admin Approval Required', 
+      `Large recharge amount (PKR ${selectedAmount}) requires admin verification for security.`
+    );
+  } else {
+    overlayOn('Verifying Payment...', 'Reading receipt with OCR');
+  }
+
+  let nameOK = false, amountOK = false, txnFromOCR = '';
+
+  try {
+    // Step 1: OCR Reading
+    overlayStep(1, 'Reading receipt with OCR...');
+    const text = await ocrText(input.files[0]);
+    
+    // Step 2: Name Validation
+    overlayStep(2, 'Validating account holder name...');
+    nameOK = fuzzyNameOk(text);
+    
+    if (!nameOK) {
+      await overlayOffWait();
+      setLoading($('#submitRecharge'), false);
+      toast('Account holder name not found. Must be "Rozina Kiyani"', 'error');
+      return;
+    }
+
+    // Step 3: Transaction ID Extraction
+    overlayStep(3, 'Extracting transaction ID...');
+    const idMatch = text.match(/\b\d{10,13}\b/g);
+    if (idMatch && idMatch.length > 0) {
+      txnFromOCR = idMatch[0];
+      
+      if (txnId && txnId !== txnFromOCR) {
+        await overlayOffWait();
+        setLoading($('#submitRecharge'), false);
+        toast(`Transaction ID mismatch. Entered: ${txnId}, Found: ${txnFromOCR}`, 'error');
+        return;
+      }
+    }
+
+    const finalTxnId = txnId || txnFromOCR;
+    if (!finalTxnId) {
+      await overlayOffWait();
+      setLoading($('#submitRecharge'), false);
+      toast('Transaction ID not found in receipt', 'error');
+      return;
+    }
+
+    // Step 4: Amount Verification
+    overlayStep(4, 'Verifying payment amount...');
+    const amountCheck = extractAmount(text, selectedAmount);
+    amountOK = amountCheck.found;
+    
+    if (!amountOK) {
+      await overlayOffWait();
+      setLoading($('#submitRecharge'), false);
+      toast(`Amount verification failed. Expected: PKR ${selectedAmount}`, 'error');
+      return;
+    }
+
+    // Step 5: Check ID with server
+    overlayStep(5, selectedAmount >= 500 ? 'Submitting for admin approval...' : 'Processing wallet recharge...');
+    
+    const checkResponse = await fetch('./check_id.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        id: finalTxnId,
+        amount: selectedAmount,
+        service: 'wallet_recharge'
+      })
+    });
+
+    const checkResult = await checkResponse.json();
+
+    if (!checkResult.ok) {
+      await overlayOffWait();
+      setLoading($('#submitRecharge'), false);
+      toast(checkResult.error || 'Transaction ID already used', 'error');
+      return;
+    }
+
+    // Process recharge or create approval
+    const rechargeResponse = await fetch('./recharge_wallet.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        amount: selectedAmount,
+        transaction_id: finalTxnId
+      })
+    });
+
+    const rechargeResult = await rechargeResponse.json();
+
+    if (!rechargeResult.success) {
+      throw new Error(rechargeResult.message || 'Recharge failed');
+    }
+
+    await overlayOffWait();
+    setLoading($('#submitRecharge'), false);
+    
+    if (rechargeResult.pending_approval) {
+      // Show approval pending screen
+      showApprovalPending(rechargeResult.approval_id, rechargeResult.auto_approve_time, selectedAmount);
+    } else {
+      // Success for small amounts
+      toast(`Wallet recharged successfully! New balance: PKR ${rechargeResult.new_balance}`, 'success');
+      resetForm();
+      await loadWalletData();
+      
+      setTimeout(() => {
+        window.location.href = 'wallet.html';
+      }, 2000);
+    }
+
+  } catch (error) {
+    await overlayOffWait();
+    setLoading($('#submitRecharge'), false);
+    toast(error.message || 'Recharge failed. Please try again.', 'error');
+  }
+});
+
+function resetForm() {
+  $('#transactionId').value = '';
+  $('#customAmount').value = '';
+  input.value = '';
+  prevBox.style.display = 'none';
+  selectedFile = null;
+  selectedAmount = 0;
+  $$('.amount-option').forEach(opt => opt.classList.remove('selected'));
+}
+
+/* Bottom nav */
+$('#bnav').addEventListener('click', e => { 
+  const btn = e.target.closest('button.item');
+  if (!btn) return;
+  
+  document.querySelectorAll('.bnav .item').forEach(x => x.classList.remove('active'));
+  btn.classList.add('active');
+  
+  const href = btn.getAttribute('data-href');
+  if (href && !window.location.pathname.endsWith(href)) {
+    window.location.href = href;
+  }
+});
+
+/* Helper Functions */
+function setLoading(btn, on) {
+  if (!btn) return;
+  btn.dataset.loading = on ? '1' : '0';
+  btn.disabled = !!on;
+}
+
+function toast(msg, type = '') {
+  const d = document.createElement('div');
+  d.className = `toast ${type}`;
+  d.textContent = msg;
+  document.body.appendChild(d);
+  
+  setTimeout(() => d.classList.add('show'), 10);
+  
+  setTimeout(() => {
+    d.classList.remove('show');
+    setTimeout(() => d.remove(), 300);
+  }, 2800);
+}
+
+// Load pending transactions when authenticated
+if (currentUser) {
+  loadPendingTransactions();
+  // Check every 30 seconds for updates
+  setInterval(loadPendingTransactions, 30000);
+}
+</script>
+</body>
+</html>

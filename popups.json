@@ -1,0 +1,32 @@
+[
+    {
+        "id": "wallet-popup-001",
+        "target": "verify",
+        "title": "New Feature",
+        "text": "Wallet payments now available! Top up your wallet for instant payments without bank transfers.",
+        "link": "./wallet.html",
+        "priority": 1,
+        "dismissible": true,
+        "expiresAt": "2026-11-30T18:00"
+    },
+    {
+        "id": "welcome-popup-001",
+        "target": "both",
+        "title": "Welcome!",
+        "text": "Our Site is Currently in Beta Version To Prevent From Scam We are Using Anti Scam Verification System\ud83c\udfc5",
+        "link": "",
+        "expiresAt": "2027-12-31T23:59",
+        "priority": 1,
+        "dismissible": true
+    },
+    {
+        "id": "Action Required",
+        "target": "both",
+        "title": "Mailing System\ud83d\udea8",
+        "text": "Check Your Spam Folder. Click Safe Email to Recive Your Account & Subscriptions Updates In Real Time\ud83d\udd0d",
+        "link": "https://mail.google.com/",
+        "expiresAt": "2089-02-04T14:13",
+        "priority": 1,
+        "dismissible": true
+    }
+]

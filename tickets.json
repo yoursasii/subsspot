@@ -1,0 +1,147 @@
+[
+    {
+        "ticket": "SUB-829FF0",
+        "service": "netflix",
+        "status": "expired",
+        "createdAt": "2025-09-20T12:04:30+00:00",
+        "expiresAt": "2025-09-24T12:22:55+00:00",
+        "id": "12345678999",
+        "username": "asadkayani",
+        "assigned": {
+            "key": "CF3FD4DAD",
+            "i": 0
+        }
+    },
+    {
+        "ticket": "SUB-CFB4CB",
+        "service": "netflix_pv",
+        "status": "active",
+        "createdAt": "2025-09-26T14:52:28+00:00",
+        "expiresAt": "2025-10-27T14:52:28+00:00",
+        "username": "asadkayani",
+        "assigned": {
+            "key": "C7C6E840E",
+            "i": 1
+        }
+    },
+    {
+        "ticket": "SUB-3CB01A",
+        "service": "prime",
+        "status": "active",
+        "createdAt": "2025-10-01T19:19:30+00:00",
+        "expiresAt": "2025-10-31T19:19:30+00:00",
+        "payment_method": "wallet",
+        "payment_amount": 150,
+        "username": "afnan23511",
+        "assigned": {
+            "key": "CAD29AC36",
+            "i": 1
+        }
+    },
+    {
+        "ticket": "SUB-FCF783",
+        "service": "hulu",
+        "status": "active",
+        "createdAt": "2025-10-06T08:30:23+00:00",
+        "expiresAt": "2025-11-05T08:30:23+00:00",
+        "payment_method": "wallet",
+        "payment_amount": 350,
+        "username": "asadkayani"
+    },
+    {
+        "ticket": "SUB-4AFA0B",
+        "service": "netflix",
+        "status": "active",
+        "createdAt": "2025-10-06T10:27:28+00:00",
+        "expiresAt": "2025-11-05T10:27:28+00:00",
+        "payment_method": "wallet",
+        "payment_amount": 200,
+        "username": "asadkayani",
+        "assigned": {
+            "key": "CF2CE7654",
+            "i": 2
+        }
+    },
+    {
+        "ticket": "SUB-4202CB",
+        "service": "hulu",
+        "status": "active",
+        "createdAt": "2025-10-08T12:23:11+00:00",
+        "expiresAt": "2025-11-07T12:23:11+00:00",
+        "payment_method": "wallet",
+        "payment_amount": 350,
+        "username": "asadkayani"
+    },
+    {
+        "ticket": "SUB-C8A0E0",
+        "service": "hulu",
+        "status": "active",
+        "createdAt": "2025-10-09T01:57:27+00:00",
+        "expiresAt": "2025-11-08T01:57:27+00:00",
+        "payment_method": "wallet",
+        "payment_amount": 350,
+        "username": "asadkayani"
+    },
+    {
+        "ticket": "SUB-216038",
+        "service": "netflix",
+        "status": "active",
+        "createdAt": "2025-10-09T20:21:21+00:00",
+        "expiresAt": "2025-11-08T20:21:21+00:00",
+        "payment_method": "wallet",
+        "payment_amount": 200,
+        "username": "testinguser",
+        "assigned": {
+            "key": "C40F1C6BE",
+            "i": 0
+        }
+    },
+    {
+        "ticket": "SUB-5E8FE7",
+        "service": "hulu",
+        "status": "active",
+        "createdAt": "2025-10-10T18:26:17+00:00",
+        "expiresAt": "2025-11-09T18:26:17+00:00",
+        "payment_method": "wallet",
+        "payment_amount": 350,
+        "username": "asadkayani"
+    },
+    {
+        "ticket": "SUB-4980F2",
+        "service": "netflix",
+        "status": "active",
+        "createdAt": "2025-10-11T10:04:17+00:00",
+        "expiresAt": "2025-11-10T10:04:17+00:00",
+        "payment_method": "wallet",
+        "payment_amount": 200,
+        "username": "asadkayani",
+        "assigned": {
+            "key": "C5F25D1A5",
+            "i": 1
+        }
+    },
+    {
+        "ticket": "SUB-E38F2F",
+        "service": "hulu",
+        "status": "active",
+        "createdAt": "2025-10-11T10:07:17+00:00",
+        "expiresAt": "2025-11-10T10:07:17+00:00",
+        "payment_method": "wallet",
+        "payment_amount": 350,
+        "username": "asadkayani"
+    },
+    {
+        "ticket": "SUB-D6CFEB",
+        "service": "netflix",
+        "status": "active",
+        "createdAt": "2025-10-19T15:02:53+00:00",
+        "expiresAt": "2025-11-18T15:02:53+00:00",
+        "payment_method": "wallet",
+        "payment_amount": 200,
+        "username": "asadkayani",
+        "assigned": {
+            "key": "C1F11BB76",
+            "i": 3
+        }
+    }
+]

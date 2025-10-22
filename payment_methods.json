@@ -1,0 +1,53 @@
+[
+    {
+        "id": "abl",
+        "bank_name": "Allied Bank LTD",
+        "account_holder": "Rozina Kiyani",
+        "account_number": "06060010143263580016",
+        "iban": "PK22ABPA0010143263580016",
+        "type": "Current Account",
+        "branch": "0606, Pesh",
+        "routing_code": "ABLPK",
+        "swift_code": "ABLPK0606",
+        "notes": "24\/7 transfers accepted. Include transaction ID in remarks. Processing time: 2-15 minutes.",
+        "qr_code": "https://i.ibb.co/Ps0qprQv/my-Prefix-1756815966496.jpg",
+        "logo_color": "#3b82f6",
+        "is_active": true,
+        "created_at": "2025-10-06T18:44:44+00:00",
+        "updated_at": "2025-10-06T18:44:44+00:00"
+    },
+    {
+        "id": "digit",
+        "bank_name": "Digit+",
+        "account_holder": "Rozina Kiyani",
+        "account_number": "03135528512",
+        "iban": "03135528512",
+        "type": "Savings Account",
+        "branch": " Branch, Pesh",
+        "routing_code": "UNILPKLA",
+        "swift_code": "UNILPKKA",
+        "notes": "Fast processing. Transaction ID mandatory. Include purpose as \"Wallet Recharge\".",
+        "qr_code": "https://i.ibb.co/Ps0qprQv/my-Prefix-1756815966496.jpg",
+        "logo_color": "#8b5cf6",
+        "is_active": true,
+        "created_at": "2025-10-06T18:44:44+00:00",
+        "updated_at": "2025-10-06T18:44:44+00:00"
+    },
+    {
+        "id": "mcb",
+        "bank_name": "MCB Bank Limited",
+        "account_holder": "Rozina Kiyani",
+        "account_number": "UNAVALIBLE",
+        "iban": "UNAVALIVLE",
+        "type": "Current Account",
+        "branch": "Blue Area, Islamabad",
+        "routing_code": "MCBLPKIS",
+        "swift_code": "MCBLPKKA",
+        "notes": "Instant transfers preferred. Include purpose. Minimum transfer: PKR 100.",
+        "qr_code": "https://i.ibb.co/Ps0qprQv/my-Prefix-1756815966496.jpg",
+        "logo_color": "#ef4444",
+        "is_active": true,
+        "created_at": "2025-10-06T18:44:44+00:00",
+        "updated_at": "2025-10-06T18:44:44+00:00"
+    }
+]

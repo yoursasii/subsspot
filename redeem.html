@@ -1,0 +1,1542 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Subscription Spot | Redeem Centre</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#090807"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<link rel="icon" href="https://i.ibb.co/r2MZCh7x/Black-White-and-Yellow-Bold-Sports-Club-Logo-20251009-183712-0000.png" type="image/x-icon">
+
+<!-- Add QR Scanner Library -->
+<script src="https://unpkg.com/html5-qrcode/html5-qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+  :root{
+    --bg:#090807; --card:#11100e; --ink:#fff8e6; --muted:#d7ccb6;
+    --bd:#2a261d; --gold:#facc15; --ring:rgba(250,204,21,.22);
+    --ok:#16a34a; --err:#ef4444; --warn:#f59e0b; --pri:#1d4ed8;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    margin:0;background:
+      radial-gradient(1200px 600px at 85% -10%, rgba(250,204,21,.12) 0%, rgba(0,0,0,0) 40%),
+      radial-gradient(900px 450px at -5% 0%, rgba(29,78,216,.18) 0%, rgba(0,0,0,0) 45%),
+      var(--bg);
+    color:var(--ink);font-family:Poppins,system-ui,Arial;
+    touch-action: pan-y manipulation;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:860px;margin:0 auto;padding:0 14px calc(env(safe-area-inset-bottom) + 120px)}
+
+  header.hdr{
+    position:sticky;top:0;z-index:9000;
+    border-bottom:1px solid var(--bd);
+    background:linear-gradient(180deg, rgba(0,0,0,.6), rgba(0,0,0,.2));
+    backdrop-filter: blur(8px);
+  }
+  .nav{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:10px 14px}
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand .logo{width:28px;height:28px;border-radius:8px;background:
+    conic-gradient(from 220deg, #1d4ed8, #16a34a, #facc15, #1d4ed8);
+    box-shadow:0 0 0 2px #000 inset, 0 8px 20px rgba(0,0,0,.45)}
+  .brand b{font:800 16px/1 Poppins;letter-spacing:.2px}
+  .sp{flex:1}
+  .ico-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;border:1px solid var(--bd);background:rgba(255,255,255,.03) color:#fff; }
+  .ico-btn svg{width:20px;height:20px;opacity:.9}
+  .badge{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;border-radius:999px;background:var(--gold);color:#111;display:none;align-items:center;justify-content:center;font:900 11px/1 Poppins;border:1px solid #000;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+  .badge.show{display:flex}
+
+  .hero{margin:16px 0 12px}
+  .chip{display:inline-flex;gap:8px;align-items:center;font:800 11px Poppins;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--bd);color:var(--muted)}
+  h1{margin:10px 0 6px;font:800 22px/1.2 Poppins}
+  p.mut{color:var(--muted);margin:0}
+
+  .card{background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01)); border:1px solid var(--bd); border-radius:18px}
+  .pane{padding:12px}
+  label{display:block;font:800 12px/1.2 Poppins;margin:6px 0 6px}
+  input,button{
+    width:100%;padding:12px;border-radius:12px;border:1px solid var(--bd);background:#0b0a09;color:var(--ink);font:600 14px Poppins;outline:none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  input:focus{box-shadow:0 0 0 4px var(--ring); transform: translateY(-2px);}
+  .row{display:grid;grid-template-columns:1fr auto;gap:10px}
+  @media (max-width:720px){ .row{grid-template-columns:1fr} }
+
+  .btn{display:inline-flex;align-items:center;gap:8px;justify-content:center;padding:12px;border-radius:12px;border:1px solid var(--bd);background:rgba(255,255,255,.04);font:800 13px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+  }
+  .btn.pri{background:linear-gradient(90deg,var(--pri),var(--ok));border:0;color:#fff;
+    box-shadow: 0 4px 15px rgba(29, 78, 216, 0.3);
+  }
+  .btn.warn{background:linear-gradient(90deg,#eab308,#ef4444);border:0;color:#210;}
+  .btn.ghost{background:transparent}
+  .btn:disabled{opacity:.6}
+  .btn.loading {
+    pointer-events: none;
+  }
+  .btn.loading::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: auto;
+    border: 2px solid transparent;
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    animation: button-loading-spinner 1s ease infinite;
+  }
+  @keyframes button-loading-spinner {
+    from { transform: rotate(0turn); }
+    to { transform: rotate(1turn); }
+  }
+  
+  /* Button hover effects */
+  .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  }
+  .btn.pri:hover {
+    box-shadow: 0 8px 25px rgba(29, 78, 216, 0.4);
+    background: linear-gradient(90deg, var(--pri), #2563eb);
+  }
+  .btn:active {
+    transform: translateY(-1px);
+  }
+
+  .ft{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+
+  /* Mobile-optimized credential fields */
+  #kv{display:grid;gap:10px}
+  .cred{border:1px dashed var(--bd);border-radius:12px;padding:8px;background:#0c0b09;
+    transition: all 0.3s ease;
+    animation: slideInUp 0.5s ease;
+  }
+  .cred:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    border-color: var(--gold);
+  }
+  .cred .lbl{font:800 10px/1 Poppins;color:var(--muted);text-transform:capitalize;margin-bottom:4px}
+  .cred .val{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center}
+  .cred input.big{
+    font:600 14px/1.3 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    letter-spacing:.2px;background:#141311;color:#fff; border:1px solid #3a352a; padding:10px;
+    transition: all 0.3s ease;
+    /* Text truncation for long emails/usernames */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .cred input.big:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.1);
+    white-space: normal;
+    overflow: auto;
+  }
+  .copy{padding:8px 10px;border-radius:10px;border:1px solid var(--bd);background:rgba(255,255,255,.06);font:800 11px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .copy:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    background: rgba(255,255,255,.1);
+  }
+  .copy:active {
+    transform: translateY(0);
+  }
+
+  .pill{display:inline-flex;gap:8px;align-items:center;padding:6px 8px;border-radius:999px;background:#141311;border:1px solid var(--bd);font:800 12px;
+    transition: all 0.3s ease;
+  }
+  .pill:hover {
+    transform: scale(1.05);
+    border-color: var(--gold);
+  }
+
+  .toast{position:fixed;bottom:88px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.75);border:1px solid var(--bd);color:var(--ink);padding:10px 12px;border-radius:12px;z-index:12000;
+    animation: toast-slide-up 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(10px);
+  }
+  @keyframes toast-slide-up {
+    from { transform: translateX(-50%) translateY(30px); opacity: 0; }
+    to { transform: translateX(-50%) translateY(0); opacity: 1; }
+  }
+  .toast.success{background:var(--ok);border-color:rgba(22,163,74,.5);}
+  .toast.error{background:var(--err);border-color:rgba(239,68,68,.5);}
+  .toast.warning{background:var(--warn);border-color:rgba(245,158,11,.5);}
+
+  /* Expired banner */
+  .expired{
+    border:1px solid rgba(239,68,68,.35);
+    background:linear-gradient(180deg, rgba(239,68,68,.15), rgba(239,68,68,.08));
+    animation: pulse-gentle 2s infinite;
+  }
+  @keyframes pulse-gentle {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.8; }
+  }
+
+  /* BAN page */
+  .ban{position:fixed;inset:0;background:
+    radial-gradient(1000px 600px at 50% -10%, rgba(255,255,255,.12), rgba(255,255,255,0) 40%),
+    linear-gradient(180deg, #7f1d1d, #450a0a);
+    color:#fff;display:none;z-index:9600;
+    animation: fadeIn 0.5s ease;
+  }
+  .ban.show{display:flex;align-items:center;justify-content:center}
+  .ban .box{max-width:560px;width:94%;border:2px solid rgba(255,255,255,.25);background:rgba(0,0,0,.25);backdrop-filter: blur(6px);padding:16px;border-radius:18px;
+    animation: scaleIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  @keyframes scaleIn {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  .ban h2{margin:0 0 6px;font:900 22px/1.2 Poppins;letter-spacing:.3px}
+  .ban p{margin:0 0 10px}
+  .ban .count{font:900 26px/1 Poppins;padding:10px 12px;background:rgba(255,255,255,.15);border-radius:12px;border:1px solid rgba(0,0,0,.4);display:inline-block;
+    animation: pulse 1s infinite;
+  }
+
+  /* QR scan overlay */
+  .scan{display:none;position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:9400;place-items:center;flex-direction:column;padding:20px;
+    animation: fadeIn 0.3s ease;
+  }
+  .scan-container{width:min(95vw, 400px);height:min(70vh, 400px);position:relative;border-radius:14px;overflow:hidden;border:2px solid var(--bd);box-shadow:0 10px 30px rgba(0,0,0,0.5);
+    animation: scaleIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  #reader{width:100%;height:100%;background:#000;object-fit:cover;}
+  .scan-frame{position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;border:2px solid var(--gold);border-radius:12px;box-shadow:0 0 0 100vmax rgba(0,0,0,0.7);}
+  .scan-frame::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--gold);animation: scan-line 2s infinite linear;}
+  @keyframes scan-line {
+    0% { top: 0; opacity: 1; }
+    50% { opacity: 0.7; }
+    100% { top: 100%; opacity: 1; }
+  }
+  .scan .bar{margin-top:20px;display:flex;gap:8px;justify-content:center;width:100%;}
+  .scan.show{display:flex;}
+
+  /* Camera permission message */
+  .camera-permission{display:none;text-align:center;padding:20px;color:#fff;}
+  .camera-permission.show{display:block; animation: fadeIn 0.5s ease;}
+  .camera-icon{font-size:48px;margin-bottom:15px; animation: bounce 2s infinite;}
+  @keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+    40% {transform: translateY(-10px);}
+    60% {transform: translateY(-5px);}
+  }
+
+  /* QR Code Display */
+  .qr-display{display:flex;justify-content:center;align-items:center;padding:20px;background:#fff;border-radius:12px;margin:10px 0;
+    animation: qrAppear 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+  }
+  .qr-display:hover {
+    transform: scale(1.02);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+  }
+  @keyframes qrAppear {
+    0% { transform: scale(0.8); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  /* THEME PRESETS */
+  :root[data-theme="green"]{ --pri:#16a34a; --gold:#22c55e; }
+  :root[data-theme="red"]{ --pri:#ef4444; --gold:#f59e0b; }
+  :root[data-theme="purple"]{ --pri:#a855f7; --gold:#c084fc; }
+
+  /* Admin-style bottom nav */
+  nav.bnav{
+    position:fixed;bottom:0;left:0;right:0;z-index:9500;
+    display:flex;align-items:center;justify-content:space-around;gap:4px;
+    background:rgba(10,10,10,.85);backdrop-filter:blur(14px);
+    border-top:1px solid var(--bd);
+    padding:8px max(10px, env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-right));
+  }
+  .bnav .item{
+    -webkit-appearance:none;appearance:none;border:0;background:transparent;
+    flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:4px; padding:8px 6px; border-radius:14px; color:var(--muted);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .bnav .item svg{ width:22px; height:22px; stroke:currentColor; transition: all 0.3s ease; }
+  .bnav .lbl{ font:800 11px Poppins; transition: all 0.3s ease; }
+  .bnav .item.active{
+    color:var(--ink);
+    background:
+      radial-gradient(60% 100% at 50% 0%, rgba(29,78,216,.18), transparent 60%),
+      radial-gradient(60% 100% at 50% 100%, rgba(22,163,74,.18), transparent 60%);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.04), 0 8px 26px rgba(0,0,0,.35);
+    transform: translateY(-5px);
+  }
+  .bnav .item.active svg {
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.3));
+  }
+  .bnav .item.active::after{
+    content:""; width:22px; height:3px; border-radius:3px; background:linear-gradient(90deg,var(--pri),var(--ok));
+    animation: pulse 2s infinite;
+  }
+
+  /* Theme popover + advanced palettes */
+  .theme-pop{position:absolute;right:10px;top:60px;z-index:12000;width:min(92vw,420px);
+    background:rgba(0,0,0,.96);border:1px solid var(--bd);border-radius:16px;padding:12px;display:none;
+    animation: slideDown 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  @keyframes slideDown {
+    from { transform: translateY(-10px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  .theme-pop.show{display:block}
+  .theme-pop .title{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+  .theme-pop .title b{font:800 14px Poppins;color:#fff}
+  .swatches{display:flex;gap:10px;overflow-x:auto;padding:8px 2px}
+  .swatch{
+    appearance:none;border:0;background:transparent;width:56px;height:56px;border-radius:18px;position:relative;flex:0 0 auto;
+    box-shadow:inset 0 0 0 2px rgba(255,255,255,.1), 0 1px 0 rgba(255,255,255,.06), 0 8px 24px rgba(0,0,0,.35);
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+  .swatch:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 15px rgba(255,255,255,0.1);
+  }
+  .swatch .tick{position:absolute;inset:0;display:none;align-items:center;justify-content:center}
+  .swatch.selected .tick{display:flex}
+  .swatch .tick svg{width:22px;height:22px;stroke:#fff}
+  .swatch .lbl{position:absolute;left:50%;bottom:-22px;transform:translateX(-50%);font:800 11px Poppins;color:#fff;white-space:nowrap}
+  .theme-actions{display:flex;gap:8px;margin-top:12px}
+  .apply-btn{appearance:none;border:0;border-radius:14px;padding:12px 16px;font:800 14px Poppins;background:linear-gradient(90deg,var(--pri),var(--gold));color:#fff;flex:1;
+    transition: all 0.3s ease;
+  }
+  .apply-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  }
+  .reset-btn{appearance:none;border:1px solid var(--bd);border-radius:14px;padding:12px 16px;font:800 14px Poppins;background:rgba(255,255,255,.08);color:#fff;flex:1;
+    transition: all 0.3s ease;
+  }
+  .reset-btn:hover {
+    background: rgba(255,255,255,.12);
+    transform: translateY(-2px);
+  }
+
+  /* Share QR box */
+  #shareBox .pill{color:#fff}
+
+  /* Login overlay styles - REMOVED */
+  .login-overlay{display:none !important;}
+
+  /* Animation for results */
+  .fade-in {
+    animation: fadeIn 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes slideInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Pulse animation for redeem button */
+  @keyframes pulse {
+    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(29, 78, 216, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(29, 78, 216, 0); }
+    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(29, 78, 216, 0); }
+  }
+  .pulse {
+    animation: pulse 2s infinite;
+  }
+
+  /* Success checkmark animation */
+  .checkmark {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: block;
+    stroke-width: 2;
+    stroke: #fff;
+    stroke-miterlimit: 10;
+    margin: 10% auto;
+    box-shadow: inset 0px 0px 0px #7ac142;
+    animation: fill .4s ease-in-out .4s forwards, scale .3s ease-in-out .9s both;
+  }
+  .checkmark__circle {
+    stroke-dasharray: 166;
+    stroke-dashoffset: 166;
+    stroke-width: 2;
+    stroke-miterlimit: 10;
+    stroke: #7ac142;
+    fill: none;
+    animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+  }
+  .checkmark__check {
+    transform-origin: 50% 50%;
+    stroke-dasharray: 48;
+    stroke-dashoffset: 48;
+    animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.8s forwards;
+  }
+  @keyframes stroke {
+    100% { stroke-dashoffset: 0; }
+  }
+  @keyframes scale {
+    0%, 100% { transform: none; }
+    50% { transform: scale3d(1.1, 1.1, 1); }
+  }
+  @keyframes fill {
+    100% { box-shadow: inset 0px 0px 0px 30px #7ac142; }
+  }
+
+  /* Loading dots */
+  .loading-dots {
+    display: inline-flex;
+    gap: 4px;
+  }
+  .loading-dots div {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+    animation: loading-dots 1.4s ease-in-out infinite both;
+  }
+  .loading-dots div:nth-child(1) { animation-delay: -0.32s; }
+  .loading-dots div:nth-child(2) { animation-delay: -0.16s; }
+  @keyframes loading-dots {
+    0%, 80%, 100% { transform: scale(0); }
+    40% { transform: scale(1); }
+  }
+
+  /* Message Overlay Styles */
+  .msg-overlay{position:fixed;inset:0;z-index:13000;background:var(--bg);color:#fff;overflow:hidden;display:none;flex-direction:column;}
+  .msg-overlay.show{display:flex;animation:fadeIn 0.3s ease}
+  .msg-header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--bd);background:rgba(0,0,0,.5)}
+  .msg-header b{font:900 18px Poppins}
+  .msg-list{padding:16px;overflow:auto;-webkit-overflow-scrolling:touch;flex:1}
+  .msg-item{display:block;padding:16px;border:1px solid var(--bd);border-radius:16px;background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));margin:10px 0;transition:all 0.2s ease;position:relative}
+  .msg-item:hover{transform:translateY(-2px);box-shadow:0 5px 15px rgba(0,0,0,.2);border-color:var(--gold)}
+  .msg-item.unread{border-left:4px solid var(--gold)}
+  .msg-item-title{font:900 16px Poppins;margin:0 0 8px;color:#fff}
+  .msg-item-text{font:600 14px Poppins;color:var(--muted);margin:0 0 12px}
+  .msg-item-meta{display:flex;justify-content:space-between;align-items:center;font:800 11px Poppins;color:var(--muted)}
+  .msg-mark-read{background:var(--gold);color:#000;border:none;padding:4px 10px;border-radius:8px;font:900 10px Poppins;cursor:pointer;transition:all 0.2s ease}
+  .msg-mark-read:hover{background:var(--warn);transform:scale(1.05)}
+  .msg-empty{text-align:center;padding:40px 20px;color:var(--muted);font:900 16px Poppins}
+  .msg-actions{padding:16px;border-top:1px solid var(--bd);background:rgba(0,0,0,.5);display:flex;justify-content:space-between;gap:12px}
+  .msg-actions .btn{flex:1}
+
+  /* Popup Overlay Styles */
+  .popup-overlay{position:fixed;inset:0;z-index:15000;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;padding:20px}
+  .popup-overlay.show{display:flex;animation:fadeIn 0.3s ease}
+  .popup-card{background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));border:1px solid var(--bd);border-radius:20px;padding:24px;max-width:400px;width:100%;text-align:center;position:relative}
+  .popup-close{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:10px;border:1px solid var(--bd);background:rgba(255,255,255,.08);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.2s ease}
+  .popup-close:hover{background:rgba(255,255,255,.12);transform:scale(1.1)}
+  .popup-icon{width:60px;height:60px;margin:0 auto 16px;border-radius:16px;background:linear-gradient(135deg,#3b82f6,#8b5cf6);display:flex;align-items:center;justify-content:center}
+  .popup-icon svg{width:28px;height:28px;stroke:#fff}
+  .popup-title{font:900 20px Poppins;margin:0 0 12px;background:linear-gradient(90deg, #facc15, #f59e0b);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .popup-text{color:var(--muted);font:600 14px Poppins;margin:0 0 20px;line-height:1.5}
+  .popup-buttons{display:flex;gap:12px}
+  .popup-buttons .btn{flex:1}
+
+  /* Theme system */
+  body.themed{background:radial-gradient(1200px 600px at 85% -10%, var(--glow1, rgba(250,204,21,.12)) 0%, rgba(0,0,0,0) 40%), radial-gradient(900px 450px at -5% 0%, var(--glow2, rgba(29,78,216,.18)) 0%, rgba(0,0,0,0) 45%), var(--bg)}
+  :root[data-theme="blackcherry"]{--bg:#14050f;--card:#180c14;--ink:#fff;--muted:#ffd4e6;--bd:#2a0f21;--gold:#ff7bd3;--ring:rgba(255,123,211,.22);--ok:#16a34a;--err:#ef4444;--warn:#f59e0b;--pri:#ff2da1;--glow1:rgba(255,45,161,.18);--glow2:rgba(255,123,211,.12)}
+  :root[data-theme="moonlit"]{--bg:#08121a;--card:#0b141d;--ink:#fff;--muted:#d3e9f8;--bd:#112233;--gold:#7be1ff;--ring:rgba(123,225,255,.22);--ok:#16a34a;--err:#ef4444;--warn:#f59e0b;--pri:#3da7ff;--glow1:rgba(61,167,255,.18);--glow2:rgba(123,225,255,.12)}
+  :root[data-theme="lightning"]{--bg:#0e0916;--card:#130e1f;--ink:#fff;--muted:#efe6ff;--bd:#241a3a;--gold:#d1b3ff;--ring:rgba(209,179,255,.22);--ok:#16a34a;--err:#ef4444;--warn:#f59e0b;--pri:#9d6bff;--glow1:rgba(157,107,255,.18);--glow2:rgba(209,179,255,.12)}
+  :root[data-theme="mint"]{--bg:#031713;--card:#06201b;--ink:#fff;--muted:#d6fff3;--bd:#0b3b33;--gold:#7cfbd6;--ring:rgba(124,251,214,.22);--ok:#16a34a;--err:#ef4444;--warn:#f59e0b;--pri:#37e2b2;--glow1:rgba(55,226,178,.18);--glow2:rgba(124,251,214,.12)}
+  :root[data-theme="rose"]{--bg:#17070a;--card:#220a10;--ink:#fff;--muted:#ffd2dd;--bd:#3a121a;--gold:#ff9fb3;--ring:rgba(255,159,179,.22);--ok:#16a34a;--err:#ef4444;--warn:#f59e0b;--pri:#ff547a;--glow1:rgba(255,84,122,.18);--glow2:rgba(255,159,179,.12)}
+  :root[data-theme="emerald"]{--bg:#06140a;--card:#0b1f12;--ink:#fff;--muted:#d4ffe6;--bd:#103521;--gold:#86efac;--ring:rgba(134,239,172,.22);--ok:#16a34a;--err:#ef4444;--warn:#f59e0b;--pri:#22c55e;--glow1:rgba(34,197,94,.18);--glow2:rgba(134,239,172,.12)}
+  
+  /* NEW THEMES */
+  :root[data-theme="goldenblack"]{--bg:#1a1200;--card:#1a1400;--ink:#fff;--muted:#f2d96d;--bd:#3a2e00;--gold:#fde047;--ring:rgba(253,224,71,.22);--ok:#16a34a;--err:#ef4444;--warn:#f59e0b;--pri:#facc15;--glow1:rgba(250,204,21,.18);--glow2:rgba(253,224,71,.12)}
+  :root[data-theme="royalpurple"]{--bg:#0f0520;--card:#140a28;--ink:#fff;--muted:#d6b3ff;--bd:#2a1a4a;--gold:#a78bfa;--ring:rgba(167,139,250,.22);--ok:#16a34a;--err:#ef4444;--warn:#f59e0b;--pri:#8b5cf6;--glow1:rgba(139,92,246,.18);--glow2:rgba(167,139,250,.12)}
+  :root[data-theme="oceanblue"]{--bg:#001f3f;--card:#002240;--ink:#fff;--muted:#7ad7f0;--bd:#004074;--gold:#7FDBFF;--ring:rgba(127,219,255,.22);--ok:#16a34a;--err:#ef4444;--warn:#f59e0b;--pri:#0074D9;--glow1:rgba(0,116,217,.18);--glow2:rgba(127,219,255,.12)}
+  :root[data-theme="crimsonred"]{--bg:#200001;--card:#2a0002;--ink:#fff;--muted:#ff9b9e;--bd:#5a0005;--gold:#ff6b6b;--ring:rgba(255,107,107,.22);--ok:#16a34a;--err:#ef4444;--warn:#f59e0b;--pri:#D22B2B;--glow1:rgba(210,43,43,.18);--glow2:rgba(255,107,107,.12)}
+
+  /* Mobile-specific optimizations */
+  @media (max-width: 480px) {
+    .wrap { padding: 0 10px calc(env(safe-area-inset-bottom) + 100px); }
+    h1 { font-size: 20px; }
+    .pane { padding: 10px; }
+    .cred input.big { font-size: 13px; padding: 8px; }
+    .copy { padding: 6px 8px; font-size: 10px; }
+    .pill { font-size: 11px; padding: 5px 7px; }
+    .btn { padding: 10px; font-size: 12px; }
+    .ft { gap: 6px; }
+    .bnav .item { padding: 6px 4px; }
+    .bnav .lbl { font-size: 10px; }
+  }
+
+  /* Email notification section */
+  .email-notification { 
+    border-left: 3px solid var(--gold); 
+    background: rgba(250, 204, 21, 0.05);
+    padding: 10px;
+    border-radius: 8px;
+    margin: 10px 0;
+  }
+  .email-notification p { 
+    margin: 0; 
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+</style>
+</head>
+<body>
+
+<!-- Loading Screen - HIDDEN BY DEFAULT NOW -->
+<div class="login-overlay" id="loadingOverlay" style="display: none;">
+  <div class="login-card">
+    <div class="login-icon">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="login-title">Loading<span class="loading-dots"><div></div><div></div><div></div></span></div>
+    <div class="login-text">Checking authentication</div>
+  </div>
+</div>
+
+<!-- Login Required Overlay - REMOVED -->
+
+<!-- Popup Overlay -->
+<div class="popup-overlay" id="popupOverlay">
+  <div class="popup-card">
+    <button class="popup-close" id="popupClose"><svg viewBox="0 0 24 24" fill="none" width="16" height="16"><path d="M6 6l12 12M18 6l-12 12" stroke="currentColor" stroke-width="2"/></svg></button>
+    <div class="popup-icon" id="popupIcon">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" stroke-width="2"/>
+      </svg>
+    </div>
+    <div class="popup-title" id="popupTitle">Notification</div>
+    <div class="popup-text" id="popupText">This is a sample popup message.</div>
+    <div class="popup-buttons">
+      <button class="btn ghost" id="popupCancel">Cancel</button>
+      <button class="btn pri" id="popupAction">Action</button>
+    </div>
+  </div>
+</div>
+
+<!-- Message Overlay -->
+<div class="msg-overlay" id="msgOverlay">
+  <div class="msg-header">
+    <b>Messages</b>
+    <button class="ico-btn" id="msgClose" style="width:32px;height:32px"><svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6l-12 12" stroke-width="2"/></svg></button>
+  </div>
+  <div class="msg-list" id="msgList">
+    <!-- Messages will be loaded here -->
+  </div>
+  <div class="msg-actions">
+    <button class="btn ghost" id="markAllReadBtn">Mark All Read</button>
+    <button class="btn pri" id="msgDoneBtn">Done</button>
+  </div>
+</div>
+
+<header class="hdr">
+  <div class="nav">
+    <div class="brand">
+      <div class="logo"></div>
+      <b>Redeem Ticket</b>
+    </div>
+    <div class="sp"></div>
+    <div class="ico-btn" id="themeBtn" title="Switch theme" aria-label="Switch theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 3a9 9 0 1 0 9 9c0-4.97-4.03-9-9-9Z"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42"/>
+      </svg>
+    </div>
+        <div class="ico-btn" id="userBtn" title="Account" aria-label="Account">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+        <circle cx="12" cy="7" r="4"/>
+      </svg>
+    </div>
+    <div class="ico-btn" id="notifBtn" title="Notifications" aria-label="Notifications">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M15 17h5l-1.4-1.4A2 2 0 0 1 18 14.2V11a6 6 0 1 0-12 0v3.2a2 2 0 0 1-.6 1.4L4 17h5"/><path d="M9 21h6"/>
+      </svg>
+      <span id="notifBadge" class="badge">0</span>
+    </div>
+    <!-- Theme Popover -->
+    <div class="theme-pop" id="themePop">
+      <div class="title">
+        <b>App Themes</b>
+        <button class="ico-btn" id="themePopClose" style="width:30px;height:30px"><svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6l-12 12" stroke-width="2" stroke="currentColor"/></svg></button>
+      </div>
+      <div class="swatches" id="themeSwatchesTop"></div>
+      <div class="theme-actions">
+        <button class="reset-btn" id="resetThemeBtnTop" type="button">Reset</button>
+        <button class="apply-btn" id="applyThemeBtnTop" type="button">Apply Theme</button>
+      </div>
+    </div>
+
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="hero">
+    <div class="chip">Enter your ticket code to view credentials</div>
+    <h1>Redeem your subscription</h1>
+    <p class="mut">Paste your <b>SUB-…</b> code. If you just verified, it's already filled for you.</p>
+  </section>
+
+  <section class="card pane" aria-label="Redeem form">
+    <label for="t">Ticket Code</label>
+    <div class="row">
+      <input id="t" type="text" inputmode="text" autocomplete="off" placeholder="SUB-XXXXXX or TEST-XXXX" />
+      <button id="btnScan" class="btn" type="button">Scan QR</button>
+    </div>
+    
+    <!-- Email Notification Section -->
+    <div id="emailNotificationSection" style="display:none;margin-top:12px">
+      <div class="email-notification">
+        <p><strong>📧 Email Notification</strong></p>
+        <p>We'll send redemption confirmation to your account email. Check Spam Folder Click Not Spam To Recive Emails🔞:</p>
+      </div>
+      <div class="row" style="grid-template-columns:1fr auto;margin-top:8px">
+        <input id="redeemEmail" type="email" inputmode="email" placeholder="optional@email.com"/>
+        <button id="btnSaveRedeemEmail" class="btn" type="button">Save</button>
+      </div>
+    </div>
+    
+    <div class="ft">
+      <button id="btnRedeem" class="btn pri" type="button">Fetch Credentials</button>
+      <button id="btnCopyTicket" class="btn" type="button">Copy</button>
+      <button id="btnClear" class="btn ghost" type="button">Clear</button>
+    </div>
+  </section>
+
+  <section id="result" class="card pane" style="display:none" aria-live="polite">
+    <div style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+      <div class="pill">Service: <span id="svcLbl" style="font-weight:900"></span></div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <div class="pill">Expires: <span id="expAt"></span></div>
+        <div class="pill">Days Left: <span id="daysLeft"></span></div>
+        <div id="emailChip" class="pill" style="display:none">Email: <span id="emailVal"></span> <span id="emailState" class="chip" style="margin-left:8px">pending</span></div>
+      </div>
+    </div>
+
+    <!-- EXPIRED alert (new) -->
+    <div id="expiredBox" class="card pane expired" style="display:none;margin-top:10px">
+      <div style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+        <div class="pill" style="background:rgba(239,68,68,.18);border-color:rgba(239,68,68,.35);">Status: <b style="margin-left:6px;color:#fff">Expired</b></div>
+        <button id="btnBuyAgain" class="btn warn" type="button" style="width:auto">Buy Again</button>
+      </div>
+      <p class="mut" style="margin-top:8px">This ticket is expired. For your security, credentials are hidden.</p>
+    </div>
+
+    <!-- EMAIL MODE -->
+    <div id="needEmail" style="display:none;margin-top:10px">
+      <label for="email">Email required for this service</label>
+      <div class="row" style="grid-template-columns:1fr auto">
+        <input id="email" type="email" inputmode="email" placeholder="your@email.com"/>
+        <button id="btnSaveEmail" class="btn pri" type="button">Save</button>
+      </div>
+      <div class="ft">
+        <button id="btnResend" class="btn" type="button">Resend verify link</button>
+      </div>
+    </div>
+
+    
+    <!-- SHARE QR for this ticket -->
+    <div id="shareBox" style="display:none;margin-top:10px">
+      <div class="pill" style="margin-bottom:8px">Share this QR</div>
+      <div class="qr-display">
+  <div id="qrCanvas" style="width:200px; height:200px;"></div>
+</div>
+      <div class="ft">
+        <button id="btnCopyLink" class="btn" type="button" style="width:auto">Copy Link</button>
+        <button id="btnDownloadQR" class="btn pri" type="button" style="width:auto">Download QR</button>
+      </div>
+    </div>
+<!-- CREDS (mobile-optimized) -->
+    <div id="creds" style="display:none;margin-top:10px">
+      <div id="kv"></div>
+      <div class="ft">
+        <button id="btnCopyAll" class="btn pri" type="button">Copy All</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- BANNED FULL SCREEN -->
+<div id="ban" class="ban" aria-hidden="true">
+  <div class="box">
+    <h2>Access temporarily blocked</h2>
+    <p id="banReason">This ticket has been banned by admin.</p>
+    <p>Time remaining:</p>
+    <div id="banCount" class="count">--:--:--</div>
+    <div class="ft" style="margin-top:12px">
+      <button id="banRefresh" class="btn warn" type="button" style="width:auto">Refresh When Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- QR SCANNER -->
+<div id="scan" class="scan" aria-hidden="true">
+  <div class="scan-container">
+    <div id="reader"></div>
+    <div class="scan-frame"></div>
+    <div class="camera-permission" id="cameraPermission">
+      <div class="camera-icon">📷</div>
+      <h3>Camera Access Required</h3>
+      <p>Please allow camera access to scan QR codes</p>
+      <button id="retryCamera" class="btn pri" style="margin-top:15px">Retry Camera</button>
+    </div>
+  </div>
+  <div class="bar">
+    <button id="switchCamera" class="btn" type="button" style="width:auto">Switch Camera</button>
+    <button id="scanClose" class="btn ghost" type="button" style="width:auto">Close Scanner</button>
+  </div>
+</div>
+
+<!-- Bottom Nav -->
+<nav class="bnav" id="bnav">
+  <button class="item" data-href="./index.html" type="button" aria-label="Home">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l9-8 9 8v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+    <span class="lbl">Home</span>
+  </button>
+  <button class="item" data-href="./verify.html" type="button" aria-label="Verify">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" stroke-width="2"/><path d="M12 6v6l4 2" stroke-width="2"/></svg>
+    <span class="lbl">Verify</span>
+  </button>
+  <button class="item active" data-href="./redeem.html" type="button" aria-label="Redeem">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 12h14" stroke-width="2"/></svg>
+    <span class="lbl">Redeem</span>
+  </button>
+   <button class="item" data-href="./info.html" type="button" aria-label="Info">
+    <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke-width="2"/><path d="M12 8h.01M11 12h1v4h1" stroke-width="2"/></svg>
+    <span class="lbl">Info</span>
+  </button>
+  <button class="item" data-href="./wallet.html" type="button" aria-label="Wallet">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M21 12V7H5a2 2 0 0 1-2-2 2 2 0 0 1 2-2h14v4"/>
+      <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/>
+      <path d="M18 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/>
+    </svg>
+    <span class="lbl">Wallet</span>
+  </button>
+  <button class="item" data-href="./accounts.html" type="button" aria-label="Account">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    <span class="lbl">Account</span>
+  </button>
+</nav>
+
+<div id="offlineChip" class="chip" style="display:none;position:fixed;bottom:86px;left:50%;transform:translateX(-50%);z-index:12000">You are offline. Actions queue until connected.</div>
+
+<script>
+const $ = s => document.querySelector(s);
+function toast(msg, type = ''){ 
+  const d=document.createElement('div'); 
+  d.className=`toast ${type}`;
+  d.textContent=msg; 
+  document.body.appendChild(d); 
+  setTimeout(()=>d.remove(),2800); 
+}
+
+// THEME persist + cycle
+(function(){
+  document.body.classList.add('themed');
+  const root = document.documentElement;
+  function setTheme(th){ if(th==='default') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', th); localStorage.setItem('theme_preset', th); }
+  function getTheme(){ return localStorage.getItem('theme_preset')||'default'; }
+  setTheme(getTheme());
+  
+  function buildSwatches(id){
+    const host=$(id); if(!host) return;
+    const tpl=(k,g,l)=>`<button class="swatch" data-theme="${k}" aria-label="${l}" style="background:${g}"><div class="tick"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="lbl">${l}</div></button>`;
+    host.innerHTML='';
+    host.insertAdjacentHTML('beforeend', tpl('blackcherry','linear-gradient(180deg,#260b1c,#11060d)','Black Cherry'));
+    host.insertAdjacentHTML('beforeend', tpl('moonlit','linear-gradient(180deg,#0e2230,#08131b)','Moonlit Stroll'));
+    host.insertAdjacentHTML('beforeend', tpl('lightning','linear-gradient(180deg,#1a1330,#0c0816)','Lightning Flash'));
+    host.insertAdjacentHTML('beforeend', tpl('mint','linear-gradient(180deg,#0d2b24,#061815)','Mint Frost'));
+    host.insertAdjacentHTML('beforeend', tpl('rose','linear-gradient(180deg,#301019,#19090f)','Rose Bloom'));
+    host.insertAdjacentHTML('beforeend', tpl('emerald','linear-gradient(180deg,#0c2316,#08160f)','Emerald Night'));
+    // NEW THEMES
+    host.insertAdjacentHTML('beforeend', tpl('goldenblack','linear-gradient(180deg,#1a1200,#0a0800)','Golden Black'));
+    host.insertAdjacentHTML('beforeend', tpl('royalpurple','linear-gradient(180deg,#0f0520,#070314)','Royal Purple'));
+    host.insertAdjacentHTML('beforeend', tpl('oceanblue','linear-gradient(180deg,#001f3f,#000814)','Ocean Blue'));
+    host.insertAdjacentHTML('beforeend', tpl('crimsonred','linear-gradient(180deg,#200001,#0d0000)','Crimson Red'));
+    host.insertAdjacentHTML('beforeend', tpl('default','linear-gradient(180deg,#12110f,#0a0907)','Default'));
+  }
+  
+  buildSwatches('#themeSwatchesTop');
+  
+  function highlightAll(sel){ document.querySelectorAll('.swatch').forEach(el=>el.classList.toggle('selected', el.getAttribute('data-theme')===sel)); }
+  highlightAll(getTheme());
+  
+  document.addEventListener('click',(e)=>{ if(!$('#themePop').contains(e.target) && e.target!==$('#themeBtn')) $('#themePop').classList.remove('show'); });
+  $('#themeBtn').addEventListener('click',(e)=>{ e.stopPropagation(); $('#themePop').classList.toggle('show'); });
+  $('#themePopClose').addEventListener('click',()=>$('#themePop').classList.remove('show'));
+  document.addEventListener('click',e=>{ const sw=e.target.closest('.swatch'); if(!sw) return; const chosen=sw.getAttribute('data-theme'); localStorage.setItem('pending_theme',chosen); highlightAll(chosen); });
+  
+  function applyPending(){ const th=localStorage.getItem('pending_theme')||getTheme(); setTheme(th); highlightAll(th); toast('Theme applied', 'success'); }
+  $('#applyThemeBtnTop').addEventListener('click',applyPending);
+  $('#resetThemeBtnTop').addEventListener('click',()=>{localStorage.removeItem('pending_theme'); setTheme('default'); highlightAll('default'); toast('Theme reset', 'success');});
+})();
+
+// OFFLINE chip
+(function(){
+  const chip = $('#offlineChip');
+  function upd(){ chip.style.display = navigator.onLine ? 'none' : 'inline-flex'; }
+  addEventListener('online',upd); addEventListener('offline',upd); upd();
+})();
+
+/* MESSAGES SYSTEM */
+const msgOverlay = $('#msgOverlay');
+const msgList = $('#msgList');
+const badge = $('#notifBadge');
+let allMessages = [];
+
+function openMsg(){ 
+  msgOverlay.classList.add('show'); 
+  document.body.classList.add('lock');
+  updateMessageBadge(); // Update badge when opening messages
+}
+
+function closeMsg(){ 
+  msgOverlay.classList.remove('show'); 
+  document.body.classList.remove('lock');
+}
+
+$('#notifBtn').addEventListener('click', openMsg);
+$('#msgClose').addEventListener('click', closeMsg);
+$('#msgDoneBtn').addEventListener('click', closeMsg);
+
+// Load and display messages
+async function loadMessages() {
+  try {
+    const r = await fetch('./messages.json?ts=' + Date.now(), {cache: 'no-store'});
+    allMessages = await r.json();
+    renderMessages();
+    updateMessageBadge();
+  } catch(error) {
+    console.error('Failed to load messages:', error);
+    renderMessages(); // Render empty state
+    updateMessageBadge();
+  }
+}
+
+function renderMessages() {
+  const page = 'redeem';
+  
+  // Filter active messages for this page
+  const active = (allMessages || []).filter(m => 
+    !m?.deleted && 
+    (!m?.target || m.target.includes(page) || m.target === 'both') &&
+    (!m.expiresAt || new Date(m.expiresAt) > new Date())
+  );
+  
+  // Get read messages from localStorage
+  const readMessages = JSON.parse(localStorage.getItem('read_messages') || '[]');
+  
+  msgList.innerHTML = '';
+  
+  if (active.length === 0) {
+    msgList.innerHTML = '<div class="msg-empty">No messages available</div>';
+    return;
+  }
+  
+  // Sort by priority (higher first) and then by date
+  active.sort((a, b) => {
+    if (a.priority !== b.priority) {
+      return (b.priority || 0) - (a.priority || 0);
+    }
+    return new Date(b.date || 0) - new Date(a.date || 0);
+  });
+  
+  active.forEach(message => {
+    const isRead = readMessages.includes(message.id);
+    const messageEl = document.createElement('div');
+    messageEl.className = `msg-item ${isRead ? '' : 'unread'}`;
+    
+    messageEl.innerHTML = `
+      <div class="msg-item-title">${message.title || 'Message'}</div>
+      <div class="msg-item-text">${message.text || message.body || ''}</div>
+      <div class="msg-item-meta">
+        <span>${message.date ? new Date(message.date).toLocaleDateString() : ''}</span>
+        ${!isRead ? '<button class="msg-mark-read" data-id="' + message.id + '">Mark Read</button>' : '<span style="color:var(--ok); font-weight:900">✓ Read</span>'}
+      </div>
+    `;
+    
+    msgList.appendChild(messageEl);
+  });
+  
+  // Add event listeners for mark as read buttons
+  document.querySelectorAll('.msg-mark-read').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const messageId = e.target.getAttribute('data-id');
+      markMessageAsRead(messageId);
+    });
+  });
+}
+
+function markMessageAsRead(messageId) {
+  const readMessages = JSON.parse(localStorage.getItem('read_messages') || '[]');
+  if (!readMessages.includes(messageId)) {
+    readMessages.push(messageId);
+    localStorage.setItem('read_messages', JSON.stringify(readMessages));
+    
+    // Re-render messages to update UI
+    renderMessages();
+    updateMessageBadge();
+    
+    toast('Message marked as read', 'success');
+  }
+}
+
+function markAllMessagesAsRead() {
+  const active = (allMessages || []).filter(m => 
+    !m?.deleted && 
+    (!m?.target || m.target.includes('redeem') || m.target === 'both') &&
+    (!m.expiresAt || new Date(m.expiresAt) > new Date())
+  );
+  
+  const readMessages = JSON.parse(localStorage.getItem('read_messages') || '[]');
+  let markedCount = 0;
+  
+  active.forEach(message => {
+    if (!readMessages.includes(message.id)) {
+      readMessages.push(message.id);
+      markedCount++;
+    }
+  });
+  
+  localStorage.setItem('read_messages', JSON.stringify(readMessages));
+  renderMessages();
+  updateMessageBadge();
+  
+  if (markedCount > 0) {
+    toast(`Marked ${markedCount} messages as read`, 'success');
+  } else {
+    toast('All messages are already read', 'warning');
+  }
+}
+
+function updateMessageBadge() {
+  const active = (allMessages || []).filter(m => 
+    !m?.deleted && 
+    (!m?.target || m.target.includes('redeem') || m.target === 'both') &&
+    (!m.expiresAt || new Date(m.expiresAt) > new Date())
+  );
+  
+  const readMessages = JSON.parse(localStorage.getItem('read_messages') || '[]');
+  const unreadCount = active.filter(m => !readMessages.includes(m.id)).length;
+  
+  if (unreadCount > 0) {
+    badge.textContent = unreadCount > 9 ? '9+' : unreadCount.toString();
+    badge.classList.add('show');
+  } else {
+    badge.classList.remove('show');
+  }
+}
+
+// Mark all as read button
+$('#markAllReadBtn').addEventListener('click', markAllMessagesAsRead);
+
+/* POPUP MESSAGES SYSTEM */
+async function showPopupMessages() {
+  try {
+    const r = await fetch('./popups.json?ts=' + Date.now(), {cache: 'no-store'});
+    const popups = await r.json();
+    const page = 'redeem';
+    
+    // Filter active popups for this page
+    const activePopups = (popups || []).filter(p => 
+      !p?.deleted && 
+      (!p?.target || p.target.includes(page) || p.target === 'both') &&
+      (!p.expiresAt || new Date(p.expiresAt) > new Date())
+    );
+    
+    // Get dismissed popups from localStorage
+    const dismissed = JSON.parse(localStorage.getItem('popups_dismissed') || '[]');
+    
+    // Show non-dismissed popups
+    activePopups.forEach(popup => {
+      if (!dismissed.includes(popup.id)) {
+        setTimeout(() => showPopup(popup), 1500); // Show after 1.5 seconds
+      }
+    });
+    
+  } catch(error) {
+    console.error('Failed to load popups:', error);
+  }
+}
+
+function showPopup(popup) {
+  const popupOverlay = $('#popupOverlay');
+  const popupTitle = $('#popupTitle');
+  const popupText = $('#popupText');
+  const popupIcon = $('#popupIcon');
+  const popupCancel = $('#popupCancel');
+  const popupAction = $('#popupAction');
+  
+  // Set popup content
+  popupTitle.textContent = popup.title || 'Notification';
+  popupText.textContent = popup.text || popup.body || '';
+  
+  // Set icon based on priority
+  if (popup.priority === 1) {
+    popupIcon.innerHTML = '<svg viewBox="0 0 24 24" fill="none"><path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.35 16.5c-.77.833.192 2.5 1.732 2.5z" stroke="currentColor" stroke-width="2"/></svg>';
+    popupIcon.style.background = 'linear-gradient(135deg, #f59e0b, #ef4444)';
+  } else {
+    popupIcon.innerHTML = '<svg viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" stroke-width="2"/></svg>';
+    popupIcon.style.background = 'linear-gradient(135deg, #3b82f6, #8b5cf6)';
+  }
+  
+  // Set button text based on popup type
+  if (popup.link) {
+    popupAction.textContent = 'Learn More';
+    popupCancel.textContent = 'Dismiss';
+  } else {
+    popupAction.textContent = 'OK';
+    popupCancel.textContent = 'Cancel';
+  }
+  
+  // Show popup
+  popupOverlay.classList.add('show');
+  
+  // Set up event listeners
+  const closePopup = () => {
+    popupOverlay.classList.remove('show');
+    // Mark as dismissed
+    const dismissed = JSON.parse(localStorage.getItem('popups_dismissed') || '[]');
+    if (!dismissed.includes(popup.id)) {
+      dismissed.push(popup.id);
+      localStorage.setItem('popups_dismissed', JSON.stringify(dismissed));
+    }
+  };
+  
+  $('#popupClose').onclick = closePopup;
+  popupCancel.onclick = closePopup;
+  
+  popupAction.onclick = () => {
+    if (popup.link) {
+      window.open(popup.link, '_blank');
+    }
+    closePopup();
+  };
+}
+
+// SITE toggles - Force enable QR scanning
+let SITE={ scan_redeem:true };
+(async function(){
+  try{ const r=await fetch('./site.json',{cache:'no-store'}); if(r.ok) SITE=Object.assign(SITE, await r.json()); }catch(e){}
+  // Always show QR scan button regardless of site.json
+  $('#btnScan').style.display='inline-flex';
+  SITE.scan_redeem = true;
+})();
+
+// Prefill from URL or last_ticket
+(function(){
+  const url = new URL(location.href);
+  const t = url.searchParams.get('t') || url.searchParams.get('ticket') || localStorage.getItem('last_ticket') || '';
+  if(t) $('#t').value = t;
+})();
+
+// Copy ticket
+$('#btnCopyTicket')?.addEventListener('click', async ()=>{
+  const v = ($('#t').value||'').trim(); if(!v){ toast('Nothing to copy', 'warning'); return; }
+  try{ await navigator.clipboard.writeText(v); toast('Ticket copied', 'success'); }catch(e){ toast('Copy failed', 'error'); }
+});
+$('#btnClear')?.addEventListener('click', ()=>{ $('#t').value=''; $('#result').style.display='none'; });
+
+// Bottom nav
+$('#bnav').addEventListener('click', (e)=>{
+  const b = e.target.closest('.item'); if(!b) return;
+  const href = b.getAttribute('data-href'); if(href) location.href = href;
+});
+
+// ==================== FIXED QR SCANNER ====================
+
+let html5QrcodeScanner = null;
+let isScannerActive = false;
+
+// Initialize QR Scanner
+function initQRScanner() {
+  return new Html5Qrcode("reader");
+}
+
+// Start QR Scanner
+async function startQRScanner() {
+  const permissionMsg = $('#cameraPermission');
+  
+  try {
+    // Stop any existing scanner
+    if (html5QrcodeScanner && isScannerActive) {
+      await stopQRScanner();
+    }
+    
+    // Initialize new scanner
+    html5QrcodeScanner = initQRScanner();
+    
+    // Start scanning
+    await html5QrcodeScanner.start(
+      { facingMode: "environment" },
+      {
+        fps: 10,
+        qrbox: { width: 250, height: 250 }
+      },
+      onQRScanSuccess,
+      onQRScanFailure
+    );
+    
+    isScannerActive = true;
+    permissionMsg.classList.remove('show');
+    toast('QR Scanner activated', 'success');
+    return true;
+    
+  } catch (err) {
+    console.error('QR Scanner error:', err);
+    permissionMsg.classList.add('show');
+    isScannerActive = false;
+    
+    if (err.name === 'NotAllowedError') {
+      toast('Camera permission denied. Please allow camera access.', 'error');
+    } else if (err.name === 'NotFoundError') {
+      toast('No camera found on this device.', 'error');
+    } else if (err.name === 'NotSupportedError') {
+      toast('QR scanning not supported on this browser.', 'error');
+    } else {
+      toast('Scanner error: ' + err.message, 'error');
+    }
+    return false;
+  }
+}
+
+// QR Scan Success Handler
+async function onQRScanSuccess(decodedText, decodedResult) {
+  console.log('QR Scan Success:', decodedText);
+  
+  let ticketValue = decodedText;
+  
+  // Extract ticket from URL if scanned QR contains URL
+  try {
+    const url = new URL(decodedText);
+    const ticketParam = url.searchParams.get('t') || url.searchParams.get('ticket');
+    if (ticketParam) {
+      ticketValue = ticketParam;
+    }
+  } catch (e) {
+    // Not a URL, use as-is
+  }
+  
+  // Validate ticket format
+  if (ticketValue.match(/^(SUB|TEST)-[A-Z0-9]+$/)) {
+    // Stop scanner immediately to prevent multiple scans
+    await stopQRScanner();
+    $('#t').value = ticketValue;
+    $('#scan').classList.remove('show');
+    toast('QR code scanned successfully!', 'success');
+    
+    // Auto-redeem after short delay
+    setTimeout(() => {
+      $('#btnRedeem').click();
+    }, 500);
+  } else {
+    toast('Invalid ticket format in QR code', 'warning');
+  }
+}
+
+// QR Scan Failure Handler
+function onQRScanFailure(error) {
+  // This is called frequently while scanning, no need to show errors
+}
+
+// Stop QR Scanner
+async function stopQRScanner() {
+  if (html5QrcodeScanner && isScannerActive) {
+    try {
+      await html5QrcodeScanner.stop();
+      await html5QrcodeScanner.clear();
+      html5QrcodeScanner = null;
+      isScannerActive = false;
+    } catch (err) {
+      console.error('Error stopping scanner:', err);
+    }
+  }
+}
+
+// Switch Camera
+$('#switchCamera').addEventListener('click', async () => {
+  if (html5QrcodeScanner) {
+    await stopQRScanner();
+    
+    // Small delay before restarting with different camera
+    setTimeout(async () => {
+      const success = await startQRScanner();
+      if (success) {
+        toast('Camera switched', 'success');
+      }
+    }, 300);
+  }
+});
+
+// Retry Camera
+$('#retryCamera').addEventListener('click', async () => {
+  const success = await startQRScanner();
+  if (success) {
+    toast('Camera reconnected', 'success');
+  }
+});
+
+// Open QR Scanner
+$('#btnScan')?.addEventListener('click', async () => {
+  const box = $('#scan'); 
+  box.classList.add('show');
+  
+  // Small delay to ensure DOM is updated
+  setTimeout(async () => {
+    const success = await startQRScanner();
+    if (!success) {
+      $('#cameraPermission').classList.add('show');
+    }
+  }, 100);
+});
+
+// Close Scanner
+$('#scanClose')?.addEventListener('click', async () => {
+  $('#scan').classList.remove('show');
+  await stopQRScanner();
+});
+
+// ==================== FIXED QR CODE GENERATION & DOWNLOAD ====================
+
+// Generate QR code for sharing
+function generateQRCode(text, containerElement) {
+  containerElement.innerHTML = ''; // Clear previous content
+
+  new QRCode(containerElement, {
+    text: text,
+    width: 200,
+    height: 200,
+    colorDark: "#000000",
+    colorLight: "#FFFFFF",
+    correctLevel: QRCode.CorrectLevel.H
+  });
+}
+
+// Download QR code as PNG
+function downloadQRCode() {
+  const canvas = document.querySelector('#qrCanvas canvas');
+  if (!canvas) {
+    toast('QR code not generated yet', 'error');
+    return;
+  }
+  
+  try {
+    const link = document.createElement('a');
+    link.download = 'ticket-qr-code.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+    toast('QR code downloaded', 'success');
+  } catch (error) {
+    console.error('Download failed:', error);
+    toast('Download failed', 'error');
+  }
+}
+
+// ==================== EMAIL NOTIFICATION SYSTEM ====================
+
+// Email notification functions
+$('#btnSaveRedeemEmail')?.addEventListener('click', ()=>{
+  const em = ($('#redeemEmail').value||'').trim();
+  if(em && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){ 
+    toast('Enter a valid email', 'warning'); 
+    return; 
+  }
+  localStorage.setItem('redeem_notification_email', em);
+  toast('Email preference saved', 'success');
+});
+
+// Load saved email preference
+(function(){
+  const savedEmail = localStorage.getItem('redeem_notification_email');
+  if(savedEmail){
+    $('#redeemEmail').value = savedEmail;
+  }
+  // Always show email section when user is logged in
+  $('#emailNotificationSection').style.display = 'block';
+})();
+
+// ==================== REST OF THE FUNCTIONALITY ====================
+
+// Helpers
+async function redeem(ticket, redeemEmail = null){
+  const payload = { ticket };
+  if (redeemEmail) {
+    payload.redeem_email = redeemEmail;
+  }
+  
+  const r = await fetch('./redeem_ticket.php', { 
+    method:'POST', 
+    headers:{'Content-Type':'application/json'}, 
+    body:JSON.stringify(payload) 
+  });
+  return r.json();
+}
+
+function fmtDate(s){ try{ return new Date(s).toLocaleString(); }catch(e){ return s; } }
+function daysBetween(s){ try{ const ms = (new Date(s)) - new Date(); return Math.max(0, Math.ceil(ms/864e5)); }catch(e){ return '-'; } }
+function isExpiredPayload(res){
+  if(!res) return true;
+  if(res.status && String(res.status).toLowerCase()==='expired') return true;
+  if(res.expired===true) return true;
+  const exp = res.expiresAt || res.expiry || res.until;
+  if(!exp) return false;
+  const t = Date.parse(exp);
+  return !isNaN(t) && t <= Date.now();
+}
+function showBan(until, reason){
+  const pane = $('#ban'); pane.classList.add('show');
+  $('#banReason').textContent = reason || 'This ticket is blocked by admin.';
+  function tick(){
+    const d = Math.max(0, new Date(until).getTime() - Date.now());
+    const h = Math.floor(d/36e5), m = Math.floor((d%36e5)/6e4), s = Math.floor((d%6e4)/1e3);
+    $('#banCount').textContent = `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    if(d<=0){ location.reload(); }
+  }
+  tick(); setInterval(tick, 1000);
+}
+
+// Mobile-optimized credential builder
+function buildKV(creds){
+  const kv = $('#kv'); kv.innerHTML='';
+  const entries = Object.entries(creds||{}).filter(([k,v])=>String(v||'').trim()!=='');
+  if(entries.length===0){ kv.innerHTML = '<div class="mut">No fields.</div>'; return; }
+  entries.forEach(([k,v])=>{
+    const id = 'f_'+k;
+    const row = document.createElement('div');
+    row.className='cred';
+    row.innerHTML = `
+      <div class="lbl">${k.replace(/_/g,' ')}</div>
+      <div class="val">
+        <input id="${id}" data-key="${k}" class="big" type="text" value="${String(v)}" readonly />
+        <button class="copy" type="button" data-for="${id}">Copy</button>
+      </div>
+    `;
+    kv.appendChild(row);
+  });
+  kv.querySelectorAll('.copy').forEach(btn=>{
+    btn.addEventListener('click', async ()=>{
+      const id = btn.getAttribute('data-for'); const inp = document.getElementById(id);
+      if(!inp) return;
+      try{ await navigator.clipboard.writeText(inp.value); toast('Copied', 'success'); }catch(e){ toast('Copy failed', 'error'); }
+    });
+  });
+}
+
+// Email save
+async function saveEmail(ticket, email){
+  const r = await fetch('./set_contact.php', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ ticket, email }) });
+  return r.json();
+}
+
+// Copy all
+$('#btnCopyAll')?.addEventListener('click', async ()=>{
+  const inputs = Array.from(document.querySelectorAll('#kv input.big'));
+  const lines = inputs.map(i=>`${i.dataset.key||i.id.replace(/^f_/,'')}: ${i.value}`).filter(Boolean);
+  const text = lines.join('\n');
+  if(!text){ toast('Nothing to copy', 'warning'); return; }
+  try{ await navigator.clipboard.writeText(text); toast('Copied', 'success'); }catch(e){ toast('Copy failed', 'error'); }
+});
+
+// Purchase again (link to home or pricing)
+$('#btnBuyAgain')?.addEventListener('click', ()=>{ location.href = './index.html#pricing'; });
+
+// Redeem flow with animations and email notifications
+$('#btnRedeem')?.addEventListener('click', async ()=>{
+  const t = ($('#t').value||'').trim();
+  if(!t){ toast('Enter ticket', 'warning'); return; }
+  
+  // Add animation to button
+  const btn = $('#btnRedeem');
+  const originalText = btn.textContent;
+  btn.classList.add('loading', 'pulse');
+  btn.textContent = '';
+  btn.disabled = true;
+  
+  try{
+    // Get notification email if provided
+    const redeemEmail = ($('#redeemEmail').value||'').trim();
+    const res = await redeem(t, redeemEmail);
+
+    // Remove loading state
+    btn.classList.remove('loading', 'pulse');
+    btn.textContent = originalText;
+    btn.disabled = false;
+
+    // BAN?
+    if(res && (res.banned===true || res.ban===true || res.status==='banned' || res.ban_until || (res.until && res.type==='ban'))){
+      const until = res.until || res.ban_until || res.banned_until || res.until_ts;
+      const reason = res.reason || res.ban_reason || 'Policy violation';
+      showBan(until, reason); return;
+    }
+
+    if(!(res && res.ok)){ 
+      toast(res && res.error ? res.error : 'Redeem failed', 'error'); 
+      return; 
+    }
+
+    localStorage.setItem('last_ticket', t);
+
+    // Generate QR code for sharing
+    try {
+      const url = new URL(location.href);
+      url.searchParams.set('t', t);
+      const link = url.toString();
+      
+      document.getElementById('shareBox').style.display = 'block';
+      
+      // Fixed: Properly set up copy link button
+      document.getElementById('btnCopyLink').onclick = async ()=>{
+        try{ 
+          await navigator.clipboard.writeText(link); 
+          toast('Share link copied!', 'success'); 
+        }catch(e){ 
+          toast('Copy failed', 'error'); 
+        }
+      };
+      
+      // Fixed: Set up download QR button
+      document.getElementById('btnDownloadQR').onclick = downloadQRCode;
+      
+      const cvs = $('#qrCanvas');
+      generateQRCode(link, cvs);
+      
+    } catch(qrError) {
+      console.error('QR generation failed:', qrError);
+    }
+
+    // Show result with animation
+    $('#result').style.display = 'block';
+    $('#result').classList.add('fade-in');
+    
+    $('#svcLbl').textContent = res.service_label || res.service || '-';
+    const expVal = res.expiresAt || res.expiry || res.until || '-';
+    $('#expAt').textContent = fmtDate(expVal);
+    $('#daysLeft').textContent = (res.daysLeft != null ? res.daysLeft : daysBetween(expVal));
+
+    // EXPIRED? (hide creds when expired)
+    const expired = isExpiredPayload(res);
+    if (expired) {
+      $('#expiredBox').style.display = 'block';
+      $('#expiredBox').classList.add('fade-in');
+    } else {
+      $('#expiredBox').style.display = 'none';
+    }
+
+    // Email mode
+    const needEmail = !!(res.require_email || res.delivery_mode==='email');
+    if (!expired && needEmail) {
+      $('#needEmail').style.display = 'block';
+      $('#needEmail').classList.add('fade-in');
+      if(res.email){ $('#email').value = res.email; }
+      const chip = $('#emailChip'); 
+      chip.style.display = 'inline-flex';
+      chip.classList.add('fade-in');
+      $('#emailVal').textContent = res.email || '(not set)';
+      $('#emailState').textContent = (res.email_status || 'pending');
+      $('#btnSaveEmail').onclick = async ()=>{
+        const em = ($('#email').value||'').trim();
+        if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){ toast('Enter a valid email', 'warning'); return; }
+        try{
+          const sv = await saveEmail(t, em);
+          if(sv && sv.ok){ toast('Saved', 'success'); $('#emailVal').textContent = em; $('#emailState').textContent='pending'; }
+          else{ toast(sv && sv.error ? sv.error : 'Save failed', 'error'); }
+        }catch(e){ toast('Save failed', 'error'); }
+      };
+      $('#btnResend').onclick = async ()=>{
+        try{ const sv = await saveEmail(t, $('#email').value||''); toast(sv && sv.ok ? 'Verify link sent' : (sv.error||'Failed'), sv && sv.ok ? 'success' : 'error'); }catch(e){ toast('Failed', 'error'); }
+      };
+    } else {
+      $('#emailChip').style.display = 'none';
+      $('#needEmail').style.display = 'none';
+    }
+
+    // Credentials (only if NOT expired)
+    const creds = (!expired) ? (res.creds || res.credentials) : null;
+    if(creds){ 
+      $('#creds').style.display = 'block'; 
+      $('#creds').classList.add('fade-in');
+      buildKV(creds); 
+    } else { 
+      $('#creds').style.display = 'none'; 
+      if(expired) toast('Ticket expired — credentials hidden', 'warning'); 
+    }
+
+    // Show email notification success
+    if (redeemEmail) {
+      toast(`Redemption confirmation sent to ${redeemEmail}`, 'success');
+    } else {
+      toast('Redemption confirmation sent to your account email', 'success');
+    }
+
+  } catch(e){
+    console.error(e); 
+    // Remove loading state on error too
+    btn.classList.remove('loading', 'pulse');
+    btn.textContent = originalText;
+    btn.disabled = false;
+    toast('Something went wrong', 'error');
+  }
+});
+
+// Enter key to redeem
+$('#t')?.addEventListener('keydown', (e)=>{ if(e.key==='Enter'){ e.preventDefault(); $('#btnRedeem').click(); }});
+
+// Auto fetch if param present on load
+window.addEventListener('load', ()=>{
+  const v = ($('#t').value||'').trim();
+  if(v) $('#btnRedeem').click();
+});
+
+// ==================== REMOVED AUTHENTICATION CHECK ON PAGE LOAD ====================
+
+// Remove all authentication checks and login overlays
+// The page will load normally without blocking non-logged-in users
+
+// User button to go to account page
+$('#userBtn').addEventListener('click', () => {
+  window.location.href = 'accounts.html';
+});
+
+// Update bottom nav to maintain session
+$('#bnav').addEventListener('click', e => { 
+  const btn = e.target.closest('.item');
+  if (!btn) return;
+  
+  // Update active state
+  document.querySelectorAll('.bnav .item').forEach(x => x.classList.remove('active'));
+  btn.classList.add('active');
+  
+  const href = btn.getAttribute('data-href');
+  if (href) {
+    if (window.location.pathname.endsWith(href)) {
+      return;
+    }
+    window.location.href = href;
+  }
+});
+
+// Ban refresh
+$('#banRefresh')?.addEventListener('click', ()=>location.reload());
+
+// Load messages and popups when DOM is ready
+document.addEventListener('DOMContentLoaded', function() {
+  loadMessages();
+  showPopupMessages();
+});
+</script>
+</body>
+</html>
